@@ -2115,9 +2115,10 @@ propertye pane
 }
 
 /* 
-RTE toolbar not visible in fullscreen
+RTE and Modern RTE toolbar not visible in fullscreen
 */
-.e-control.e-richtexteditor.e-rte-full-screen {
+.e-control.e-richtexteditor.e-rte-full-screen,
+.e-rte-ui-full-screen-host {
     z-index: 1010;
 }
 
@@ -2881,6 +2882,16 @@ padding: 4px 8px
 
 
 
+.e-dark-mode .sf-axe-title,
+.fluent2-highcontrast .sf-axe-title {
+    color: #ffffff;
+}
+
+.e-dark-mode .sf-axe-desc,
+.fluent2-highcontrast .sf-axe-desc {
+    color: rgba(255, 255, 255, 0.87);
+}
+
 /* Hide SDK settings section by default (desktop/tablet) */
 .sb-setting-sdk-section {
     display: none;
@@ -2959,7 +2970,6 @@ padding: 4px 8px
 .sdk-wrapper {
     width: 200px;
     height: 32px;
-    margin-top: 5px;
     margin-left: 8px;
     cursor: default;
     padding: 0px 10px;
@@ -3010,5 +3020,4 @@ padding: 4px 8px
 }
 
 /* ===== End SDK Samples Dropdown ===== */
-
 

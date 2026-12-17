@@ -1,6 +1,6 @@
 {
   "name": "@syncfusion/ej2-react-samples",
-  "version": "35.2.12",
+  "version": "36.1.28",
   "description": "Examples of React UI Components",
   "author": "Syncfusion Inc.",
   "license": "SEE LICENSE IN license",
@@ -13,6 +13,7 @@
     "@syncfusion/ej2-react-calendars": "*",
     "@syncfusion/ej2-react-charts": "*",
     "@syncfusion/ej2-react-diagrams": "*",
+    "@syncfusion/ej2-react-workflow-designer": "*",
     "@syncfusion/ej2-react-circulargauge": "*",
     "@syncfusion/ej2-react-dropdowns": "*",
     "@syncfusion/ej2-react-filemanager": "*",
@@ -46,6 +47,7 @@
     "@syncfusion/ej2-react-blockeditor": "*",
     "@syncfusion/ej2-react-form-renderer": "*",
     "@syncfusion/ej2-react-form-builder": "*",
+    "@syncfusion/ej2-react-emoji-picker": "*",
     "react": "18.3.0",
     "react-dom": "18.3.0",
     "react-router-dom": "6.16.0"

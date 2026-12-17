@@ -342,11 +342,7 @@ body.bootstrap5_3-dark,
     }
 }
 
-.bootstrap5_3-dark .sf-axe-msg.e-message {
-    background-color: #212529;
-    border: 2px solid #495057;
-}
 
-.bootstrap5_3-dark .sdk-wrapper {
+.bootstrap5_3-dark  .sdk-wrapper {
     background:none;
 }

@@ -1,6 +1,6 @@
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
-import { PivotViewComponent, IDataOptions, IDataSet, Toolbar, PDFExport, ExcelExport, FieldList, Inject } from '@syncfusion/ej2-react-pivotview';
+import { PivotViewComponent, IDataOptions, IDataSet, Toolbar, PDFExport, ExcelExport, HtmlExport, FieldList, Inject } from '@syncfusion/ej2-react-pivotview';
 import { SampleBase } from '../common/sample-base';
 import { SwitchComponent } from '@syncfusion/ej2-react-buttons';
 import { Pivot_Data } from './data-source';
@@ -66,8 +66,8 @@ export class ClassicLayout extends SampleBase<{}, {}> {
                         </div>
                     </div>
                     <div>
-                        <PivotViewComponent id='PivotView' ref={(scope) => { this.pivotObj = scope; }} dataSourceSettings={dataSourceSettings} showFieldList={true} width={'100%'} height={'450'} allowExcelExport={true} allowPdfExport={true} showToolbar={true} toolbar={this.toolbarOptions} gridSettings={{ columnWidth: Browser.isDevice ? 100 : 120, layout: 'Tabular' }}>
-                            <Inject services={[FieldList, Toolbar, PDFExport, ExcelExport,]} />
+                        <PivotViewComponent id='PivotView' ref={(scope) => { this.pivotObj = scope; }} dataSourceSettings={dataSourceSettings} showFieldList={true} width={'100%'} height={'450'} allowExcelExport={true} allowPdfExport={true} allowHtmlExport={true} allowImageExport={true} showToolbar={true} toolbar={this.toolbarOptions} gridSettings={{ columnWidth: Browser.isDevice ? 100 : 120, layout: 'Tabular' }}>
+                            <Inject services={[FieldList, Toolbar, PDFExport, ExcelExport, HtmlExport,]} />
                         </PivotViewComponent>
                     </div>
                 </div>

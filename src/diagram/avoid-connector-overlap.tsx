@@ -283,6 +283,14 @@ export class AvoidConnectorOverlapDiagram extends SampleBase<{}, {}> {
                             nodes={nodes}
                             connectors={connectors}
                             tool={DiagramTools.ZoomPan}
+                            created={() => {
+                                (this as any).diagramCreated = true;
+                            }}
+                            load={() => {
+                                if ((this as any).diagramCreated) {
+                                    diagramInstance.fitToPage();
+                                }
+                            }}
                         >
                             <Inject services={[LineRouting, AvoidLineOverlapping, Snapping]}></Inject>
                         </DiagramComponent>

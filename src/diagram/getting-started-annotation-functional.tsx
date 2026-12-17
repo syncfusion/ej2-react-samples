@@ -323,6 +323,7 @@ function enablePropertyPanel(arg: ISelectionChangeEventArgs): void {
 
 // Sample initialize
 function GettingStartedAnnotation() {
+  const [diagramCreated, setCreated] = React.useState(false);
   // React useEffect hook to run once on component mount
   React.useEffect(() => {
     updateSampleSection();
@@ -376,6 +377,14 @@ function GettingStartedAnnotation() {
             height={"565px"}
             nodes={nodes}
             connectors={connectors}
+            created={() => {
+              setCreated(true);
+            }}
+            load={() => {
+              if (diagramCreated) {
+                diagramInstance.fitToPage();
+              }
+            }}
             selectionChange={(arg: ISelectionChangeEventArgs) => {
               if (arg.state === "Changed") {
                 let selectedElement: HTMLCollection = document.getElementsByClassName(

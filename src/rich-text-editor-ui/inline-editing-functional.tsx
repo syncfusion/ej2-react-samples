@@ -1,7 +1,10 @@
 import * as React from 'react';
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-react-richtexteditor-ui';
-import { updateSampleSection } from '../common/sample-base';
+import { RichTextEditorUIComponent, basicExtension, commentsExtension, subscriptExtension,
+                        superscriptExtension, fontColorExtension, backgroundColorExtension, alignmentExtension,
+                        imageExtension, tableExtension, fontFamilyExtension, findReplaceExtension,
+                        fontSizeExtension, clearFormatExtension,formatPainterExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { INLINE_EDITING_CONTENT } from './inline-editing-content';
+import { updateSampleSection } from '../common/sample-base';
 
 function InlineEditing() {
     React.useEffect(() => {
@@ -9,14 +12,12 @@ function InlineEditing() {
     }, []);
 
     return (
-        <div className='control-pane'>
-            <div className='control-section'>
+        <div className="control-pane">
+            <div className="control-section">
                 <RichTextEditorUIComponent
                     value={INLINE_EDITING_CONTENT}
-                    placeholder='Type something ...'
-                    toolbarSettings={{
-                        enable: false
-                    }}
+                    placeholder="Type something ..."
+                    toolbarSettings={{ enable: false }}
                     quickToolbarSettings={{
                         text: [
                             'Undo', 'Redo', '|',
@@ -25,43 +26,32 @@ function InlineEditing() {
                             'Formats', 'Alignment', '|',
                             'Table', 'Image', 'Link', '|',
                             'FontName', 'FontSize', '|',
-                            'NumberFormatList', 'BulletFormatList', '|',
-                            'Subscript', 'Superscript'
+                            'AddComment', '|', 'FindReplace', '|',
+                            'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
+                            'Subscript', 'Superscript', '|', 'FormatPainter', 'ClearFormat'
                         ]
                     }}
+                    commentSettings={{
+                        user: { id: 'alex-morgan', name: 'Alex Morgan', color: '#6750A4' },
+                        documentId: 'comments-review'
+                    }}
+                    extensions={[basicExtension, commentsExtension, subscriptExtension,
+                        superscriptExtension, fontColorExtension, backgroundColorExtension, alignmentExtension,
+                        imageExtension, tableExtension, fontFamilyExtension, findReplaceExtension,
+                        fontSizeExtension, clearFormatExtension, formatPainterExtension]}
                 />
             </div>
 
             <div id="action-description">
-                <p>
-                    This sample demonstrates inline editing with a quick
-                    toolbar for formatting and content insertion.
-                </p>
+                <p>This sample demonstrates inline editing with a quick toolbar for formatting and content insertion.</p>
             </div>
-
             <div id="description">
-                <p>
-                    Inline mode can be achieved using the following
-                    configuration:
-                </p>
-
+                <p>Inline mode can be achieved using the following configuration:</p>
                 <ol>
-                    <li>
-                        <code>toolbarSettings.enable</code> - Disables the
-                        main toolbar to provide an inline editing experience.
-                    </li>
-                    <li>
-                        <code>quickToolbarSettings.text</code> - Configures
-                        the text quick toolbar that appears when text is
-                        selected.
-                    </li>
+                    <li><code>toolbarSettings.enable</code> - Disables the main toolbar to provide an inline editing experience.</li>
+                    <li><code>quickToolbarSettings.text</code> - Configures the text quick toolbar that appears when text is selected.</li>
                 </ol>
-
-                <p>
-                    Additionally, the <code>placeholder</code> property is
-                    configured to display placeholder text when the editor
-                    is empty.
-                </p>
+                <p>Additionally, the <code>placeholder</code> property is configured to display placeholder text when the editor is empty.</p>
             </div>
         </div>
     );

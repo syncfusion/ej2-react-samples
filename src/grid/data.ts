@@ -21304,285 +21304,6 @@ let purchaseData: string = JSON.stringify([
     }
 ]);
 
-export type VirtualOrder = {
-  OrderID: string;
-  OrderDate: Date;
-  ShipDate: Date;
-  CustomerID: string;
-  CustomerName: string;
-  Email: string;
-  Phone: string;
-  ShipAddress: string;
-  ShipCity: string;
-  ShipState: string;
-  ShipPostalCode: string;
-  ShipCountry: string;
-  ShipDetails: string;
-  ProductID: string;
-  ProductName: string;
-  Category: string;
-  Quantity: number;
-  UnitPrice: number;
-  Discount: number;
-  Tax: number;
-  SubTotal: number;
-  DiscountAmount: number;
-  GrossAmount: number;
-  TaxAmount: number;
-  ShipFee: number;
-  TotalAmount: number;
-  PaymentMethod: string;
-  PaymentStatus: string;
-  Warehouse: string;
-  InventoryCount: number;
-  Priority: string;
-  OrderStatus: string;
-  Rating: number;
-};
-
- 
-export function makeData(count: number): VirtualOrder[] {
-  const virtualOrderData: VirtualOrder[] = [];
- 
-  function pmRandom(seed: number) {
-    let t = seed % 2147483647;
-    if (t <= 0) t += 2147483646;
-    return function () {
-      t = (t * 16807) % 2147483647;
-      return (t - 1) / 2147483646;
-    };
-  }
- 
-  const seed = 123456789;
-  const rand = pmRandom(seed);
- 
-  function randInt(min: number, max: number): number {
-    return Math.floor(rand() * (max - min + 1)) + min;
-  }
- 
-  function randChoice(arr: string[]): string {
-    return arr[Math.floor(rand() * arr.length)];
-  }
- 
-  function pickAvoidTriplet(arr: string[], fieldName: keyof VirtualOrder): string {
-    let v = randChoice(arr);
-    if (virtualOrderData.length >= 2) {
-      const prevItems = virtualOrderData;
-      const a = String(prevItems[virtualOrderData.length - 1][fieldName]);
-      const b = String(prevItems[virtualOrderData.length - 2][fieldName]);
-      if (a === b && a === v) {
-        const alt = arr.filter((s) => s !== v);
-        if (alt.length > 0) {
-          v = randChoice(alt);
-        }
-      }
-    }
-    return v;
-  }
- 
-  const names = [
-    'Maria', 'Ana Trujillo', 'Antonio Moreno', 'Thomas Hardy', 'Christina Berglund', 'Hanna Moos', 'Frederique Citeaux', 'Martin Sommer', 'Laurence Lebihan', 'Elizabeth Lincoln',
-    'Victoria Ashworth', 'Patricio Simpson', 'Francisco Chang', 'Yang Wang', 'Pedro Afonso', 'Elizabeth Brown', 'Sven Ottlieb', 'Janine Labrune', 'Ann Devon', 'Roland Mendel',
-    'Aria Cruz', 'Diego Roel', 'Martine Rance', 'Maria Larsson', 'Peter Franken', 'Carine Schmitt', 'Paolo Accorti', 'Lino Rodriguez', 'Eduardo Saavedra', 'Jose Pedro Freyre',
-    'Andre Fonseca', 'Howard Snyder', 'Manuel Pereira', 'Mario Pontes', 'Carlos Hernández', 'Yoshi Latimer', 'Patricia McKenna', 'Helen Bennett', 'Philip Cramer', 'Daniel Tonini',
-    'Annette Roulet', 'Yoshi Tannamuri', 'John Steel', 'Renate Messner', 'Jaime Yorres', 'Carlos Gonzalez', 'Felipe Izquierdo', 'Fran Wilson', 'Giovanni Rovelli', 'Catherine Dewey',
-    'Jean Fresnière', 'Alexander Feuer', 'Simon Crowther', 'Yvonne Moncada', 'Rene Phillips', 'Henriette Pfalzheim', 'Marie Bertrand', 'Guillermo Fernandez', 'Georg Pipps', 'Isabel de Castro',
-    'Bernardo Batista', 'Lucia Carvalho', 'Horst Kloss', 'Sergio Gutierrez', 'Paula Wilson', 'Maurizio Moroni', 'Janete Limeira', 'Michael Holz', 'Alejandra Camino', 'Jonas Bergulfsen',
-    'Jose Pavarotti', 'Hari Kumar', 'Jytte Petersen', 'Dominique Perrier', 'Art Braunschweiger', 'Pascale Cartrain', 'Liz Nixon', 'Liu Wong', 'Karin Josephs', 'Miguel Angel Paolino',
-    'Anabela Domingues', 'Helvetius Nagy', 'Palle Ibsen', 'Mary Saveley', 'Paul Henriot', 'Rita Muller', 'Pirkko Koskitalo', 'Paula Parente', 'Karl Jablonski', 'Matti Karttunen',
-    'Zbyszek Piestrzeniewicz', 'Juan Martinez', 'Rosa Garcia', 'Miguel Ramirez', 'Teresa Lopez', 'Carlos Flores', 'Dolores Sanchez', 'Fernando Rodriguez', 'Luz Gutierrez', 'Rafael Diaz',
-  ];
- 
-  const products = [
-    'Chai', 'Boysenberry Spread', 'Aniseed Syrup', 'Cajun Seasoning', 'Chang', 'Organic Dried Pears', 'Mishi Kobe Niku', 'Ikura', 'Queso Cabrales', 'Pavlova',
-  ];
- 
-  const categories = ['Beverages', 'Grains/Cereals', 'Confections', 'Dairy Products', 'Condiments', 'Meat/Poultry', 'Seafood'];
-  const paymentMethods = ['Card', 'Digital', 'Cash'];
-  const orderStatuses = ['Ready To Ship', 'In Transit', 'Delivered'];
-  const priorities = ['Low', 'Medium', 'High', 'Critical'];
-  const cityCountryMapping = [
-    { city: 'Seattle', state: 'WA', country: 'USA' },
-    { city: 'Austin', state: 'TX', country: 'USA' },
-    { city: 'Boston', state: 'MA', country: 'USA' },
-    { city: 'Chicago', state: 'IL', country: 'USA' },
-    { city: 'San Francisco', state: 'CA', country: 'USA' },
-    { city: 'New York', state: 'NY', country: 'USA' },
-    { city: 'Toronto', state: 'ON', country: 'Canada' },
-    { city: 'Vancouver', state: 'BC', country: 'Canada' },
-    { city: 'Mexico City', state: 'DF', country: 'Mexico' },
-    { city: 'London', state: 'ENG', country: 'UK' },
-  ];
- 
-  const warehouses = ['WH-A', 'WH-B', 'WH-C', 'WH-D'];
- 
-  const productToCategory: Record<string, string> = {};
-  for (let k = 0; k < products.length; k++) {
-    productToCategory[products[k]] = categories[k % categories.length];
-  }
- 
-  const customerPhoneMap: Record<string, string> = {};
-  const customerShippingMap: Record<
-    string,
-    {
-      shipAddress: string;
-      shipCity: string;
-      shipState: string;
-      shipCountry: string;
-      shipPostalCode: string;
-    }
-  > = {};
-  for (let j = 0; j < names.length; j++) {
-    customerPhoneMap[names[j]] = `+1-${randInt(200, 999)}-${randInt(1000, 9999)}`;
-    const cityLocation = cityCountryMapping[j % cityCountryMapping.length];
-    const shipAddress = `${randInt(10, 999)} ${randChoice(['Main St', 'Market St', '1st Ave', 'Broadway'])}`;
-    const shipPostalCode = String(randInt(10000, 99999));
-    customerShippingMap[names[j]] = {
-      shipAddress: shipAddress,
-      shipCity: cityLocation.city,
-      shipState: cityLocation.state,
-      shipCountry: cityLocation.country,
-      shipPostalCode: shipPostalCode,
-    };
-  }
- 
-  function computeAmounts(
-    qty: number,
-    unitPrice: number,
-    discountPct: number,
-    taxPct: number,
-    shippingFee: number
-  ): { gross: number; subtotal: number; discountAmount: number; taxAmount: number; totalAmount: number } {
-    const gross = Math.round(qty * unitPrice * 100) / 100;
-    const discount = Math.round((gross * discountPct / 100) * 100) / 100;
-    const subtotal = Math.round((gross - discount) * 100) / 100;
-    const tax = Math.round((subtotal * taxPct / 100) * 100) / 100;
-    const total = Math.round((subtotal + tax + shippingFee) * 100) / 100;
-    return {
-      gross,
-      subtotal,
-      discountAmount: discount,
-      taxAmount: tax,
-      totalAmount: total
-    };
-  }
- 
-  const baseOrderDate = new Date(2026, 0, 1);
-  const ordersPerDay = 30;
- 
-  for (let i = 1; i <= count; i++) {
-    const qty = randInt(1, 10);
-    const unitPrice = Math.round((rand() * 500 + 5) * 100) / 100;
-    const discountPct = randInt(0, 20);
-    const taxPct = randInt(0, 18);
-    const shippingFee = Math.round(rand() * 20 * 100) / 100;
-    const amounts = computeAmounts(qty, unitPrice, discountPct, taxPct, shippingFee);
- 
-    const dayIndex = Math.floor(i / ordersPerDay);
-    const totalDaysInRange = 181;
-    const cycleDayIndex = dayIndex % totalDaysInRange;
-    const orderDate = new Date(baseOrderDate);
-    orderDate.setDate(baseOrderDate.getDate() + cycleDayIndex);
- 
-    const shippedDate = new Date(orderDate);
-    shippedDate.setDate(orderDate.getDate() + randInt(1, 5));
- 
-    const customerId = randInt(1000, 9999);
-    const custName = randChoice(names);
-    const email = custName.toLowerCase().replace(/\s+/g, '.') + '@example.com';
-    const rating = randInt(1, 5);
-    const orderStatusVal = pickAvoidTriplet(orderStatuses, 'OrderStatus');
- 
-    let paymentMethod: string;
-    if (orderStatusVal === 'Canceled' || orderStatusVal === 'Shipped') {
-      const nonCashMethods = paymentMethods.filter((m) => m !== 'Cash');
-      paymentMethod = randChoice(nonCashMethods);
-    } else {
-      paymentMethod = pickAvoidTriplet(paymentMethods, 'PaymentMethod');
-    }
- 
-    let priorityVal: string;
-    let paymentStatus: string;
- 
-    // Force ONLY 2 rows to have PaymentStatus='Paid' AND Priority='Critical'
-    if (i === 1 || i === Math.floor(count / 2)) {
-      paymentStatus = 'Paid';
-      priorityVal = 'Critical';
-    } else {
-      // For all other rows, ensure they DON'T have both conditions
-      priorityVal = pickAvoidTriplet(priorities, 'Priority');
-     
-      // Assign payment status based on order status
-      if (orderStatusVal === 'Pending') {
-        paymentStatus = 'Pending';
-      } else if (orderStatusVal === 'Canceled') {
-        paymentStatus = 'Refunded';
-      } else {
-        // For non-Pending, non-Canceled orders, only set 'Paid' if Priority is NOT 'Critical'
-        paymentStatus = priorityVal !== 'Critical' ? 'Paid' : 'Pending';
-      }
-    }
- 
-    const productName = randChoice(products);
-    const derivedCategory = productToCategory[productName] || randChoice(categories);
-    const warehouse = randChoice(warehouses);
-    const inventoryCount = randInt(0, 500);
- 
-    const customerShipping = customerShippingMap[custName];
-    const shipAddress = customerShipping.shipAddress;
-    const shipCity = customerShipping.shipCity;
-    const shipState = customerShipping.shipState;
-    const shipPostalCode = customerShipping.shipPostalCode;
-    const shipCountry = customerShipping.shipCountry;
- 
-    virtualOrderData.push({
-      OrderID: `ORD-${1000 + count - i + 1}`,
-      OrderDate: orderDate,
-      ShipDate: shippedDate,
-      CustomerID: `CUS-${customerId}`,
-      CustomerName: custName,
-      Email: email,
-      Phone: customerPhoneMap[custName],
-      ShipAddress: shipAddress,
-      ShipCity: shipCity,
-      ShipState: shipState,
-      ShipPostalCode: shipPostalCode,
-      ShipCountry: shipCountry,
-      ShipDetails: `${shipAddress},\n${shipCity} - ${shipPostalCode}`,
-      ProductID: `PROD-${randInt(10000, 99999)}`,
-      ProductName: productName,
-      Category: derivedCategory,
-      Quantity: qty,
-      UnitPrice: unitPrice,
-      Discount: discountPct,
-      Tax: taxPct,
-      SubTotal: amounts.subtotal,
-      DiscountAmount: amounts.discountAmount,
-      GrossAmount: amounts.gross,
-      TaxAmount: amounts.taxAmount,
-      ShipFee: shippingFee,
-      TotalAmount: amounts.totalAmount,
-      PaymentMethod: paymentMethod,
-      PaymentStatus: paymentStatus,
-      Warehouse: warehouse,
-      InventoryCount: inventoryCount,
-      Priority: priorityVal,
-      OrderStatus: orderStatusVal,
-      Rating: rating,
-    });
-  }
- 
-  return virtualOrderData;
-}
-export let gridData = makeData(1000).map(({ OrderID, OrderDate, ShipDate, CustomerID, CustomerName, Email, ShipCountry, ProductID, ProductName, Category, Quantity, UnitPrice, TotalAmount, PaymentMethod, OrderStatus }) => ({
-  OrderID,
-  CustomerName,
-  ProductName,
-  UnitPrice,
-  OrderStatus,
-  ShipCountry,
-}));
-
 export function getData(dataCount?: number): object {
     let check: boolean[] = [true, false];
     let Employees: string[] = [
@@ -21788,6 +21509,39 @@ export const orderDataSource: Object[] = JSON.parse(purchaseData, (field: any, v
     }
     return value;
 });
+
+export const projectData = [
+    { projectId: 'PRJ-1001', project: 'Cloud Migration', team: 'Infrastructure', stage: 'Planning', latestUpdate: 'Data assessment completed', owner: 'Maya Patel' },
+    { projectId: 'PRJ-1002', project: 'Design System', team: 'Product Design', stage: 'Design Review', latestUpdate: 'Component library updated', owner: 'Ethan Cole' },
+    { projectId: 'PRJ-1003', project: 'Analytics Workspace', team: 'Data Engineering', stage: 'Testing', latestUpdate: 'Data validation completed', owner: 'Sofia Chen' },
+    { projectId: 'PRJ-1004', project: 'Customer Portal', team: 'Cloud Services', stage: 'In Progress', latestUpdate: 'Design workshop booked', owner: 'Arjun Rao' },
+    { projectId: 'PRJ-1005', project: 'Learning Hub', team: 'Content Design', stage: 'Planning', latestUpdate: 'Data insights reviewed', owner: 'Nina Costa' },
+    { projectId: 'PRJ-1006', project: 'Security Dashboard', team: 'Platform Team', stage: 'Testing', latestUpdate: 'Cloud readiness verified', owner: 'Lucas Meyer' },
+    { projectId: 'PRJ-1007', project: 'Data Studio', team: 'Business Intelligence', stage: 'In Progress', latestUpdate: 'Dashboard design approved', owner: 'Clara Bennett' },
+    { projectId: 'PRJ-1008', project: 'Partner Connect', team: 'Platform Design', stage: 'Design Review', latestUpdate: 'Partner onboarding streamlined', owner: 'Owen Blake' },
+    { projectId: 'PRJ-1009', project: 'Cloud Security Center', team: 'Security', stage: 'Testing', latestUpdate: 'Cloud policy checks completed', owner: 'Jonas Berg' },
+    { projectId: 'PRJ-1010', project: 'Revenue Analytics', team: 'Data Science', stage: 'Planning', latestUpdate: 'Forecast model created', owner: 'Emma Wilson' },
+    { projectId: 'PRJ-1011', project: 'Design Studio', team: 'Creative Design', stage: 'Discovery', latestUpdate: 'Brand assets approved', owner: 'William Scott' },
+    { projectId: 'PRJ-1012', project: 'Cloud Operations', team: 'Infrastructure', stage: 'Development', latestUpdate: 'Cloud monitoring enhanced', owner: 'Ava Cooper' },
+    { projectId: 'PRJ-1013', project: 'Data Quality Hub', team: 'Data Governance', stage: 'Testing', latestUpdate: 'Data anomalies resolved', owner: 'Noah Adams' },
+    { projectId: 'PRJ-1014', project: 'Mobile Commerce', team: 'Growth', stage: 'Design Review', latestUpdate: 'Checkout design finalized', owner: 'Sophia Turner' },
+    { projectId: 'PRJ-1015', project: 'Cloud Insights', team: 'Cloud Services', stage: 'Planning', latestUpdate: 'Usage metrics collected', owner: 'Liam Walker' },
+    { projectId: 'PRJ-1016', project: 'Employee Connect', team: 'People Operations', stage: 'In Progress', latestUpdate: 'Design recommendations submitted', owner: 'James Allen' },
+    { projectId: 'PRJ-1017', project: 'Data Pipeline Manager', team: 'Data Engineering', stage: 'Development', latestUpdate: 'Pipeline stability improved', owner: 'Grace Hall' },
+    { projectId: 'PRJ-1018', project: 'Customer Insights', team: 'Research Design', stage: 'Testing', latestUpdate: 'Survey data analyzed', owner: 'Oliver Reed' },
+    { projectId: 'PRJ-1019', project: 'Cloud Resource Tracker', team: 'Infrastructure', stage: 'Planning', latestUpdate: 'Cloud optimization proposed', owner: 'Ella Morris' },
+    { projectId: 'PRJ-1020', project: 'Data Warehouse Upgrade', team: 'Data Platform', stage: 'In Progress', latestUpdate: 'Migration design approved', owner: 'Daniel Brooks' },
+    { projectId: 'PRJ-1021', project: 'Design Excellence Hub', team: 'Experience Design', stage: 'Planning', latestUpdate: 'Accessibility review completed', owner: 'Chloe Evans' },
+    { projectId: 'PRJ-1022', project: 'Cloud Admin Portal', team: 'Cloud Engineering', stage: 'Testing', latestUpdate: 'Portal performance verified', owner: 'Jack Foster' },
+    { projectId: 'PRJ-1023', project: 'Analytics Dashboard', team: 'Data Science', stage: 'Design Review', latestUpdate: 'Cloud usage charts added', owner: 'Mia Thompson' },
+    { projectId: 'PRJ-1024', project: 'Digital Workspace', team: 'Product Design', stage: 'Development', latestUpdate: 'Design assets published', owner: 'Henry White' },
+    { projectId: 'PRJ-1025', project: 'Data Governance Suite', team: 'Compliance', stage: 'Planning', latestUpdate: 'Data retention policy updated', owner: 'Amelia Green' },
+    { projectId: 'PRJ-1026', project: 'Multi Cloud Platform', team: 'Cloud Architecture', stage: 'Testing', latestUpdate: 'Regional failover validated', owner: 'Benjamin Ross' },
+    { projectId: 'PRJ-1027', project: 'Design Workflow Manager', team: 'Creative Operations', stage: 'In Progress', latestUpdate: 'Approval process automated', owner: 'Harper King' },
+    { projectId: 'PRJ-1028', project: 'Customer Data Hub', team: 'Data Services', stage: 'Planning', latestUpdate: 'Data mapping completed', owner: 'Logan Perry' },
+    { projectId: 'PRJ-1029', project: 'Cloud Cost Optimizer', team: 'Infrastructure', stage: 'Development', latestUpdate: 'Cloud spending reduced', owner: 'Victoria Lee' },
+    { projectId: 'PRJ-1030', project: 'Marketing Analytics', team: 'Business Analytics', stage: 'Design Review', latestUpdate: 'Data visualization approved', owner: 'Nathan Hill' }
+];
 
 export const categoryData: Object[] = [
     {
@@ -22915,6 +22669,285 @@ export const customerData: Object[] = [
         'Country': 'Poland'
     }
 ];
+
+export type VirtualOrder = {
+  OrderID: string;
+  OrderDate: Date;
+  ShipDate: Date;
+  CustomerID: string;
+  CustomerName: string;
+  Email: string;
+  Phone: string;
+  ShipAddress: string;
+  ShipCity: string;
+  ShipState: string;
+  ShipPostalCode: string;
+  ShipCountry: string;
+  ShipDetails: string;
+  ProductID: string;
+  ProductName: string;
+  Category: string;
+  Quantity: number;
+  UnitPrice: number;
+  Discount: number;
+  Tax: number;
+  SubTotal: number;
+  DiscountAmount: number;
+  GrossAmount: number;
+  TaxAmount: number;
+  ShipFee: number;
+  TotalAmount: number;
+  PaymentMethod: string;
+  PaymentStatus: string;
+  Warehouse: string;
+  InventoryCount: number;
+  Priority: string;
+  OrderStatus: string;
+  Rating: number;
+};
+
+ 
+export function makeData(count: number): VirtualOrder[] {
+  const virtualOrderData: VirtualOrder[] = [];
+ 
+  function pmRandom(seed: number) {
+    let t = seed % 2147483647;
+    if (t <= 0) t += 2147483646;
+    return function () {
+      t = (t * 16807) % 2147483647;
+      return (t - 1) / 2147483646;
+    };
+  }
+ 
+  const seed = 123456789;
+  const rand = pmRandom(seed);
+ 
+  function randInt(min: number, max: number): number {
+    return Math.floor(rand() * (max - min + 1)) + min;
+  }
+ 
+  function randChoice(arr: string[]): string {
+    return arr[Math.floor(rand() * arr.length)];
+  }
+ 
+  function pickAvoidTriplet(arr: string[], fieldName: keyof VirtualOrder): string {
+    let v = randChoice(arr);
+    if (virtualOrderData.length >= 2) {
+      const prevItems = virtualOrderData;
+      const a = String(prevItems[virtualOrderData.length - 1][fieldName]);
+      const b = String(prevItems[virtualOrderData.length - 2][fieldName]);
+      if (a === b && a === v) {
+        const alt = arr.filter((s) => s !== v);
+        if (alt.length > 0) {
+          v = randChoice(alt);
+        }
+      }
+    }
+    return v;
+  }
+ 
+  const names = [
+    'Maria', 'Ana Trujillo', 'Antonio Moreno', 'Thomas Hardy', 'Christina Berglund', 'Hanna Moos', 'Frederique Citeaux', 'Martin Sommer', 'Laurence Lebihan', 'Elizabeth Lincoln',
+    'Victoria Ashworth', 'Patricio Simpson', 'Francisco Chang', 'Yang Wang', 'Pedro Afonso', 'Elizabeth Brown', 'Sven Ottlieb', 'Janine Labrune', 'Ann Devon', 'Roland Mendel',
+    'Aria Cruz', 'Diego Roel', 'Martine Rance', 'Maria Larsson', 'Peter Franken', 'Carine Schmitt', 'Paolo Accorti', 'Lino Rodriguez', 'Eduardo Saavedra', 'Jose Pedro Freyre',
+    'Andre Fonseca', 'Howard Snyder', 'Manuel Pereira', 'Mario Pontes', 'Carlos Hernández', 'Yoshi Latimer', 'Patricia McKenna', 'Helen Bennett', 'Philip Cramer', 'Daniel Tonini',
+    'Annette Roulet', 'Yoshi Tannamuri', 'John Steel', 'Renate Messner', 'Jaime Yorres', 'Carlos Gonzalez', 'Felipe Izquierdo', 'Fran Wilson', 'Giovanni Rovelli', 'Catherine Dewey',
+    'Jean Fresnière', 'Alexander Feuer', 'Simon Crowther', 'Yvonne Moncada', 'Rene Phillips', 'Henriette Pfalzheim', 'Marie Bertrand', 'Guillermo Fernandez', 'Georg Pipps', 'Isabel de Castro',
+    'Bernardo Batista', 'Lucia Carvalho', 'Horst Kloss', 'Sergio Gutierrez', 'Paula Wilson', 'Maurizio Moroni', 'Janete Limeira', 'Michael Holz', 'Alejandra Camino', 'Jonas Bergulfsen',
+    'Jose Pavarotti', 'Hari Kumar', 'Jytte Petersen', 'Dominique Perrier', 'Art Braunschweiger', 'Pascale Cartrain', 'Liz Nixon', 'Liu Wong', 'Karin Josephs', 'Miguel Angel Paolino',
+    'Anabela Domingues', 'Helvetius Nagy', 'Palle Ibsen', 'Mary Saveley', 'Paul Henriot', 'Rita Muller', 'Pirkko Koskitalo', 'Paula Parente', 'Karl Jablonski', 'Matti Karttunen',
+    'Zbyszek Piestrzeniewicz', 'Juan Martinez', 'Rosa Garcia', 'Miguel Ramirez', 'Teresa Lopez', 'Carlos Flores', 'Dolores Sanchez', 'Fernando Rodriguez', 'Luz Gutierrez', 'Rafael Diaz',
+  ];
+ 
+  const products = [
+    'Chai', 'Boysenberry Spread', 'Aniseed Syrup', 'Cajun Seasoning', 'Chang', 'Organic Dried Pears', 'Mishi Kobe Niku', 'Ikura', 'Queso Cabrales', 'Pavlova',
+  ];
+ 
+  const categories = ['Beverages', 'Grains/Cereals', 'Confections', 'Dairy Products', 'Condiments', 'Meat/Poultry', 'Seafood'];
+  const paymentMethods = ['Card', 'Digital', 'Cash'];
+  const orderStatuses = ['Ready To Ship', 'In Transit', 'Delivered'];
+  const priorities = ['Low', 'Medium', 'High', 'Critical'];
+  const cityCountryMapping = [
+    { city: 'Seattle', state: 'WA', country: 'USA' },
+    { city: 'Austin', state: 'TX', country: 'USA' },
+    { city: 'Boston', state: 'MA', country: 'USA' },
+    { city: 'Chicago', state: 'IL', country: 'USA' },
+    { city: 'San Francisco', state: 'CA', country: 'USA' },
+    { city: 'New York', state: 'NY', country: 'USA' },
+    { city: 'Toronto', state: 'ON', country: 'Canada' },
+    { city: 'Vancouver', state: 'BC', country: 'Canada' },
+    { city: 'Mexico City', state: 'DF', country: 'Mexico' },
+    { city: 'London', state: 'ENG', country: 'UK' },
+  ];
+ 
+  const warehouses = ['WH-A', 'WH-B', 'WH-C', 'WH-D'];
+ 
+  const productToCategory: Record<string, string> = {};
+  for (let k = 0; k < products.length; k++) {
+    productToCategory[products[k]] = categories[k % categories.length];
+  }
+ 
+  const customerPhoneMap: Record<string, string> = {};
+  const customerShippingMap: Record<
+    string,
+    {
+      shipAddress: string;
+      shipCity: string;
+      shipState: string;
+      shipCountry: string;
+      shipPostalCode: string;
+    }
+  > = {};
+  for (let j = 0; j < names.length; j++) {
+    customerPhoneMap[names[j]] = `+1-${randInt(200, 999)}-${randInt(1000, 9999)}`;
+    const cityLocation = cityCountryMapping[j % cityCountryMapping.length];
+    const shipAddress = `${randInt(10, 999)} ${randChoice(['Main St', 'Market St', '1st Ave', 'Broadway'])}`;
+    const shipPostalCode = String(randInt(10000, 99999));
+    customerShippingMap[names[j]] = {
+      shipAddress: shipAddress,
+      shipCity: cityLocation.city,
+      shipState: cityLocation.state,
+      shipCountry: cityLocation.country,
+      shipPostalCode: shipPostalCode,
+    };
+  }
+ 
+  function computeAmounts(
+    qty: number,
+    unitPrice: number,
+    discountPct: number,
+    taxPct: number,
+    shippingFee: number
+  ): { gross: number; subtotal: number; discountAmount: number; taxAmount: number; totalAmount: number } {
+    const gross = Math.round(qty * unitPrice * 100) / 100;
+    const discount = Math.round((gross * discountPct / 100) * 100) / 100;
+    const subtotal = Math.round((gross - discount) * 100) / 100;
+    const tax = Math.round((subtotal * taxPct / 100) * 100) / 100;
+    const total = Math.round((subtotal + tax + shippingFee) * 100) / 100;
+    return {
+      gross,
+      subtotal,
+      discountAmount: discount,
+      taxAmount: tax,
+      totalAmount: total
+    };
+  }
+ 
+  const baseOrderDate = new Date(2026, 0, 1);
+  const ordersPerDay = 30;
+ 
+  for (let i = 1; i <= count; i++) {
+    const qty = randInt(1, 10);
+    const unitPrice = Math.round((rand() * 500 + 5) * 100) / 100;
+    const discountPct = randInt(0, 20);
+    const taxPct = randInt(0, 18);
+    const shippingFee = Math.round(rand() * 20 * 100) / 100;
+    const amounts = computeAmounts(qty, unitPrice, discountPct, taxPct, shippingFee);
+ 
+    const dayIndex = Math.floor(i / ordersPerDay);
+    const totalDaysInRange = 181;
+    const cycleDayIndex = dayIndex % totalDaysInRange;
+    const orderDate = new Date(baseOrderDate);
+    orderDate.setDate(baseOrderDate.getDate() + cycleDayIndex);
+ 
+    const shippedDate = new Date(orderDate);
+    shippedDate.setDate(orderDate.getDate() + randInt(1, 5));
+ 
+    const customerId = randInt(1000, 9999);
+    const custName = randChoice(names);
+    const email = custName.toLowerCase().replace(/\s+/g, '.') + '@example.com';
+    const rating = randInt(1, 5);
+    const orderStatusVal = pickAvoidTriplet(orderStatuses, 'OrderStatus');
+ 
+    let paymentMethod: string;
+    if (orderStatusVal === 'Canceled' || orderStatusVal === 'Shipped') {
+      const nonCashMethods = paymentMethods.filter((m) => m !== 'Cash');
+      paymentMethod = randChoice(nonCashMethods);
+    } else {
+      paymentMethod = pickAvoidTriplet(paymentMethods, 'PaymentMethod');
+    }
+ 
+    let priorityVal: string;
+    let paymentStatus: string;
+ 
+    // Force ONLY 2 rows to have PaymentStatus='Paid' AND Priority='Critical'
+    if (i === 1 || i === Math.floor(count / 2)) {
+      paymentStatus = 'Paid';
+      priorityVal = 'Critical';
+    } else {
+      // For all other rows, ensure they DON'T have both conditions
+      priorityVal = pickAvoidTriplet(priorities, 'Priority');
+     
+      // Assign payment status based on order status
+      if (orderStatusVal === 'Pending') {
+        paymentStatus = 'Pending';
+      } else if (orderStatusVal === 'Canceled') {
+        paymentStatus = 'Refunded';
+      } else {
+        // For non-Pending, non-Canceled orders, only set 'Paid' if Priority is NOT 'Critical'
+        paymentStatus = priorityVal !== 'Critical' ? 'Paid' : 'Pending';
+      }
+    }
+ 
+    const productName = randChoice(products);
+    const derivedCategory = productToCategory[productName] || randChoice(categories);
+    const warehouse = randChoice(warehouses);
+    const inventoryCount = randInt(0, 500);
+ 
+    const customerShipping = customerShippingMap[custName];
+    const shipAddress = customerShipping.shipAddress;
+    const shipCity = customerShipping.shipCity;
+    const shipState = customerShipping.shipState;
+    const shipPostalCode = customerShipping.shipPostalCode;
+    const shipCountry = customerShipping.shipCountry;
+ 
+    virtualOrderData.push({
+      OrderID: `ORD-${1000 + count - i + 1}`,
+      OrderDate: orderDate,
+      ShipDate: shippedDate,
+      CustomerID: `CUS-${customerId}`,
+      CustomerName: custName,
+      Email: email,
+      Phone: customerPhoneMap[custName],
+      ShipAddress: shipAddress,
+      ShipCity: shipCity,
+      ShipState: shipState,
+      ShipPostalCode: shipPostalCode,
+      ShipCountry: shipCountry,
+      ShipDetails: `${shipAddress},\n${shipCity} - ${shipPostalCode}`,
+      ProductID: `PROD-${randInt(10000, 99999)}`,
+      ProductName: productName,
+      Category: derivedCategory,
+      Quantity: qty,
+      UnitPrice: unitPrice,
+      Discount: discountPct,
+      Tax: taxPct,
+      SubTotal: amounts.subtotal,
+      DiscountAmount: amounts.discountAmount,
+      GrossAmount: amounts.gross,
+      TaxAmount: amounts.taxAmount,
+      ShipFee: shippingFee,
+      TotalAmount: amounts.totalAmount,
+      PaymentMethod: paymentMethod,
+      PaymentStatus: paymentStatus,
+      Warehouse: warehouse,
+      InventoryCount: inventoryCount,
+      Priority: priorityVal,
+      OrderStatus: orderStatusVal,
+      Rating: rating,
+    });
+  }
+ 
+  return virtualOrderData;
+}
+export let gridData = makeData(1000).map(({ OrderID, OrderDate, ShipDate, CustomerID, CustomerName, Email, ShipCountry, ProductID, ProductName, Category, Quantity, UnitPrice, TotalAmount, PaymentMethod, OrderStatus }) => ({
+  OrderID,
+  CustomerName,
+  ProductName,
+  UnitPrice,
+  OrderStatus,
+  ShipCountry,
+}));
 
 type cType = { CustomerID: string, ContactName: string, CustomerName: string };
 export const data: Object[] = orderData.map((item: cType) => {
@@ -43051,4 +43084,1842 @@ export let ticketdata: Object[] =  [
     "CreatedDate": new Date('2025-10-30'),
     "DueDate": new Date('2025-11-01'),
   }
+];
+
+	export interface SensorRecord {
+    SensorID: string;
+    Location: string;
+    Temperature: number;
+    Pressure: number;
+    Humidity: number;
+    Voltage: number;
+    Current: number;
+    SignalStrength: number;
+}
+const sensorLocations: string[] = [
+    'Seattle Hub', 'Austin Node', 'Berlin Relay', 'Toronto Gate', 'London Node',
+    'Bengaluru Hub', 'Sydney Link', 'Chicago Relay', 'Paris Gateway', 'Mumbai Unit',
+    'Denver Station', 'Singapore Core', 'São Paulo Node', 'Tokyo Mesh', 'Phoenix Grid',
+    'New York Hub', 'Melbourne Link', 'Madrid Relay', 'Dallas Node', 'Osaka Core',
+    'Dublin Point', 'Cape Town Link', 'Vancouver Node', 'Dubai Beacon', 'Helsinki Relay',
+    'Kuala Lumpur Core', 'Mexico City Hub', 'Zurich Station', 'Auckland Mesh', 'Riyadh Gateway',
+    'Rome Pulse', 'Lisbon Grid', 'Busan Link', 'Santiago Node', 'Bogotá Beacon',
+    'Manchester Relay', 'Jakarta Core', 'Brisbane Hub', 'Warsaw Station', 'Oslo Link',
+    'Chennai Node', 'Lyon Grid', 'Pretoria Beacon', 'Glasgow Relay', 'Hanoi Core',
+    'Perth Hub', 'Brussels Link', 'Budapest Node', 'Doha Gateway'
+];
+export const sensorData: SensorRecord[] = Array.from({ length: 300 }, (_, index) => {
+    const sensorNumber: number = 1001 + index;
+    const locationIndex: number = (index * 17 + (index % 11) * 7 + Math.floor(index / 4)) % sensorLocations.length;
+    const baseTemperature: number = 16 + ((index * 7) % 18);
+    return {
+        SensorID: `SEN-${sensorNumber}`,
+        Location: sensorLocations[locationIndex],
+        Temperature: parseFloat((baseTemperature + (index % 5) * 0.3).toFixed(1)),
+        Pressure: parseFloat((99.5 + ((index * 13) % 30) / 10).toFixed(1)),
+        Humidity: 35 + (index % 31),
+        Voltage: parseFloat((3.24 + ((index * 9) % 16) / 100).toFixed(2)),
+        Current: parseFloat((0.8 + ((index * 5) % 25) / 100).toFixed(2)),
+        SignalStrength: 72 + (index % 20)
+    };
+});
+
+export interface SalesOrder {
+    OrderID: number;
+    Region: string;
+    Category: string;
+    OrderDate: Date;
+    Amount: number;
+    CustomerName: string;
+    Quantity: number;
+    Status: string;
+    PaymentMethod: string;
+}
+
+export const salesOrderRegions: string[] = ['North America', 'Europe', 'Asia Pacific', 'Latin America', 'Middle East'];
+const salesOrderCategories: string[] = ['Electronics', 'Furniture', 'Office Supplies', 'Apparel', 'Groceries'];
+const salesOrderCustomers: string[] = ['Olivia Carter', 'Liam Bennett', 'Sophia Reed', 'Noah Brooks', 'Emma Foster', 'Mason Hayes', 'Ava Morgan', 'Lucas Price'];
+const salesOrderStatuses: string[] = ['Delivered', 'Shipped', 'Processing', 'Pending'];
+const salesOrderPayments: string[] = ['Credit Card', 'Wire Transfer', 'PayPal', 'Invoice'];
+
+export const salesOrderData: SalesOrder[] = Array.from({ length: 100 }, (_: unknown, i: number): SalesOrder => ({
+    OrderID: 20001 + i,
+    CustomerName: salesOrderCustomers[i % salesOrderCustomers.length],
+    Region: salesOrderRegions[(i * 3 + Math.floor(i / 5)) % salesOrderRegions.length],
+    Category: salesOrderCategories[(i * 7 + Math.floor(i / 3)) % salesOrderCategories.length],
+    OrderDate: new Date(2026, i % 12, 1 + ((i * 5) % 28)),
+    Quantity: 1 + ((i * 3) % 15),
+    Amount: Number((120 + ((i * 137) % 4800) + (i % 10) / 10).toFixed(2)),
+    Status: salesOrderStatuses[(i * 5 + Math.floor(i / 4)) % salesOrderStatuses.length],
+    PaymentMethod: salesOrderPayments[(i * 2 + Math.floor(i / 3)) % salesOrderPayments.length]
+}));
+
+export interface LandBookingItem {
+    BookingID: string;
+    CustomerName: string;
+    PropertyArea: string;
+    Location: string;
+    BookingDate: Date;
+    PaymentStatus: string;
+    PaymentAmount: number;
+    CustomerRating: number;
+}
+export const bookingData: LandBookingItem[] = Array.from({ length: 300 }, (_, i) => ({
+    BookingID: `BK${1001 + i}`,
+    CustomerName: [
+        'John Miller', 'Emily Clark', 'Michael Scott', 'Sophia Adams', 'David Johnson',
+        'Olivia Brown', 'James Wilson', 'Ava Martinez', 'William Taylor', 'Mia Anderson',
+        'Daniel Thomas', 'Charlotte White', 'Matthew Harris', 'Amelia Martin', 'Christopher Lee',
+        'Harper Walker', 'Joshua Hall', 'Evelyn Allen', 'Andrew Young', 'Abigail King'
+    ][i % 20],
+    PropertyArea: [
+        'Grand Canyon Estate', 'Niagara Falls Ridge', 'Lake District Meadows',
+        'Sydney Coastal Plains', 'Bavarian Highlands', 'Provence Fields',
+        'Barcelona Coastline', 'Tuscany Vineyards', 'Amsterdam Canal View',
+        'Stockholm Archipelago', 'Oslo Fjord Lands', 'Swiss Alps Valley',
+        'Vienna Countryside', 'Brussels Green Zone', 'Copenhagen Harbor Side',
+        'Helsinki Forest Edge', 'Dublin Countryside', 'Queenstown Hills',
+        'Mount Fuji Base Lands', 'Jeju Island Estates'
+    ][i % 20],
+    Location: [
+        'USA', 'Canada', 'UK', 'Australia', 'Germany',
+        'France', 'Spain', 'Italy', 'Netherlands', 'Sweden',
+        'Norway', 'Switzerland', 'Austria', 'Belgium', 'Denmark',
+        'Finland', 'Ireland', 'New Zealand', 'Japan', 'South Korea'
+    ][i % 20],
+    BookingDate: new Date(
+        2025 + Math.floor(Math.random() * 2),
+        Math.floor(Math.random() * 12),
+        Math.floor(Math.random() * 28) + 1
+    ),
+    PaymentStatus: ['Paid', 'Pending', 'Failed'][i % 3],
+    PaymentAmount: 250 + ((i * 17) % 450),
+    CustomerRating: Number((3.5 + ((i * 7) % 15) * 0.1).toFixed(1))
+}));
+
+
+export interface AccountRecord {
+    accountId: string;
+    fullName: string;
+    state: string;
+    portfolioType: string;
+    balanceUsd: number;
+    ytdReturnPct: number;
+    riskLevel: string;
+}
+export const bankingPortfolioData: AccountRecord[] = [
+  {
+    accountId: 'ACC-2026-000001',
+    fullName: 'Joshua Torres',
+    state: 'Pennsylvania',
+    portfolioType: 'ESG',
+    balanceUsd: 117666.76,
+    ytdReturnPct: -0.12,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000002',
+    fullName: 'George Roberts',
+    state: 'Missouri',
+    portfolioType: 'Growth',
+    balanceUsd: 135333.52,
+    ytdReturnPct: -0.09,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000003',
+    fullName: 'Linda Wright',
+    state: 'Indiana',
+    portfolioType: 'Dividend',
+    balanceUsd: 153000.28,
+    ytdReturnPct: -0.06,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000004',
+    fullName: 'Steven Hernández',
+    state: 'Florida',
+    portfolioType: 'Index',
+    balanceUsd: 170667.04,
+    ytdReturnPct: -0.03,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000005',
+    fullName: 'Edward Miller',
+    state: 'Tennessee',
+    portfolioType: 'Income',
+    balanceUsd: 188333.80,
+    ytdReturnPct: 0.00,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000006',
+    fullName: 'David Rodriguez',
+    state: 'Hawaii',
+    portfolioType: 'Aggressive',
+    balanceUsd: 206000.56,
+    ytdReturnPct: 0.03,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000007',
+    fullName: 'Isabella Harris',
+    state: 'Texas',
+    portfolioType: 'Balanced',
+    balanceUsd: 221419.69,
+    ytdReturnPct: 0.06,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000008',
+    fullName: 'Laura Schneider',
+    state: 'Arizona',
+    portfolioType: 'Conservative',
+    balanceUsd: 239086.45,
+    ytdReturnPct: 0.09,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000009',
+    fullName: 'Mary Lewis',
+    state: 'Georgia',
+    portfolioType: 'ESG',
+    balanceUsd: 256753.21,
+    ytdReturnPct: 0.12,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000010',
+    fullName: 'Amelia Lee',
+    state: 'West Virginia',
+    portfolioType: 'Growth',
+    balanceUsd: 274419.97,
+    ytdReturnPct: 0.15,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000011',
+    fullName: 'Barbara Carter',
+    state: 'Pennsylvania',
+    portfolioType: 'Dividend',
+    balanceUsd: 292086.73,
+    ytdReturnPct: -0.15,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000012',
+    fullName: 'Donald Mehta',
+    state: 'Missouri',
+    portfolioType: 'Index',
+    balanceUsd: 309753.49,
+    ytdReturnPct: -0.12,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000013',
+    fullName: 'Charles Stewart',
+    state: 'Indiana',
+    portfolioType: 'Income',
+    balanceUsd: 327420.25,
+    ytdReturnPct: -0.09,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000014',
+    fullName: 'Kenneth Thompson',
+    state: 'Florida',
+    portfolioType: 'Aggressive',
+    balanceUsd: 342839.38,
+    ytdReturnPct: -0.06,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000015',
+    fullName: 'Jeffrey Edwards',
+    state: 'Tennessee',
+    portfolioType: 'Balanced',
+    balanceUsd: 360506.14,
+    ytdReturnPct: -0.03,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000016',
+    fullName: 'James Hall',
+    state: 'Hawaii',
+    portfolioType: 'Conservative',
+    balanceUsd: 378172.90,
+    ytdReturnPct: 0.00,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000017',
+    fullName: 'Cynthia OConnor',
+    state: 'Texas',
+    portfolioType: 'ESG',
+    balanceUsd: 395839.66,
+    ytdReturnPct: 0.03,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000018',
+    fullName: 'Kathleen Reyes',
+    state: 'Arizona',
+    portfolioType: 'Growth',
+    balanceUsd: 413506.42,
+    ytdReturnPct: 0.06,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000019',
+    fullName: 'Patricia Taylor',
+    state: 'Georgia',
+    portfolioType: 'Dividend',
+    balanceUsd: 431173.18,
+    ytdReturnPct: 0.09,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000020',
+    fullName: 'Anthony Clark',
+    state: 'West Virginia',
+    portfolioType: 'Index',
+    balanceUsd: 448839.94,
+    ytdReturnPct: 0.12,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000021',
+    fullName: 'Susan Rodrigues',
+    state: 'Pennsylvania',
+    portfolioType: 'Income',
+    balanceUsd: 464259.07,
+    ytdReturnPct: 0.15,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000022',
+    fullName: 'Brian Perez',
+    state: 'Missouri',
+    portfolioType: 'Aggressive',
+    balanceUsd: 481925.83,
+    ytdReturnPct: -0.15,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000023',
+    fullName: 'Angela Jones',
+    state: 'Indiana',
+    portfolioType: 'Balanced',
+    balanceUsd: 499592.59,
+    ytdReturnPct: -0.12,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000024',
+    fullName: 'Olivia Turner',
+    state: 'Florida',
+    portfolioType: 'Conservative',
+    balanceUsd: 517259.35,
+    ytdReturnPct: -0.09,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000025',
+    fullName: 'Rahul Tanaka',
+    state: 'Tennessee',
+    portfolioType: 'ESG',
+    balanceUsd: 534926.11,
+    ytdReturnPct: -0.06,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000026',
+    fullName: 'Yuki Allen',
+    state: 'Hawaii',
+    portfolioType: 'Growth',
+    balanceUsd: 552592.87,
+    ytdReturnPct: -0.03,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000027',
+    fullName: 'Lukas Hernandez',
+    state: 'Texas',
+    portfolioType: 'Dividend',
+    balanceUsd: 570259.63,
+    ytdReturnPct: 0.00,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000028',
+    fullName: 'Camila Collins',
+    state: 'Arizona',
+    portfolioType: 'Index',
+    balanceUsd: 585678.76,
+    ytdReturnPct: 0.03,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000029',
+    fullName: 'Sofia Bennett',
+    state: 'Georgia',
+    portfolioType: 'Income',
+    balanceUsd: 603345.52,
+    ytdReturnPct: 0.06,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000030',
+    fullName: 'Liam Johnson',
+    state: 'West Virginia',
+    portfolioType: 'Aggressive',
+    balanceUsd: 621012.28,
+    ytdReturnPct: 0.09,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000031',
+    fullName: 'Joshua Torres',
+    state: 'Pennsylvania',
+    portfolioType: 'Balanced',
+    balanceUsd: 638679.04,
+    ytdReturnPct: 0.12,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000032',
+    fullName: 'George Roberts',
+    state: 'Missouri',
+    portfolioType: 'Conservative',
+    balanceUsd: 656345.80,
+    ytdReturnPct: 0.15,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000033',
+    fullName: 'Linda Wright',
+    state: 'Indiana',
+    portfolioType: 'ESG',
+    balanceUsd: 674012.56,
+    ytdReturnPct: -0.15,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000034',
+    fullName: 'Steven Hernández',
+    state: 'Florida',
+    portfolioType: 'Growth',
+    balanceUsd: 691679.32,
+    ytdReturnPct: -0.12,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000035',
+    fullName: 'Edward Miller',
+    state: 'Tennessee',
+    portfolioType: 'Dividend',
+    balanceUsd: 707098.45,
+    ytdReturnPct: -0.09,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000036',
+    fullName: 'David Rodriguez',
+    state: 'Hawaii',
+    portfolioType: 'Index',
+    balanceUsd: 724765.21,
+    ytdReturnPct: -0.06,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000037',
+    fullName: 'Isabella Harris',
+    state: 'Texas',
+    portfolioType: 'Income',
+    balanceUsd: 742431.97,
+    ytdReturnPct: -0.03,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000038',
+    fullName: 'Laura Schneider',
+    state: 'Arizona',
+    portfolioType: 'Aggressive',
+    balanceUsd: 760098.73,
+    ytdReturnPct: 0.00,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000039',
+    fullName: 'Mary Lewis',
+    state: 'Georgia',
+    portfolioType: 'Balanced',
+    balanceUsd: 777765.49,
+    ytdReturnPct: 0.03,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000040',
+    fullName: 'Amelia Lee',
+    state: 'West Virginia',
+    portfolioType: 'Conservative',
+    balanceUsd: 795432.25,
+    ytdReturnPct: 0.06,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000041',
+    fullName: 'Barbara Carter',
+    state: 'Pennsylvania',
+    portfolioType: 'ESG',
+    balanceUsd: 813099.01,
+    ytdReturnPct: 0.09,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000042',
+    fullName: 'Donald Mehta',
+    state: 'Missouri',
+    portfolioType: 'Growth',
+    balanceUsd: 828518.14,
+    ytdReturnPct: 0.12,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000043',
+    fullName: 'Charles Stewart',
+    state: 'Indiana',
+    portfolioType: 'Dividend',
+    balanceUsd: 846184.90,
+    ytdReturnPct: 0.15,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000044',
+    fullName: 'Kenneth Thompson',
+    state: 'Florida',
+    portfolioType: 'Index',
+    balanceUsd: 863851.66,
+    ytdReturnPct: -0.15,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000045',
+    fullName: 'Jeffrey Edwards',
+    state: 'Tennessee',
+    portfolioType: 'Income',
+    balanceUsd: 881518.42,
+    ytdReturnPct: -0.12,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000046',
+    fullName: 'James Hall',
+    state: 'Hawaii',
+    portfolioType: 'Aggressive',
+    balanceUsd: 899185.18,
+    ytdReturnPct: -0.09,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000047',
+    fullName: 'Cynthia OConnor',
+    state: 'Texas',
+    portfolioType: 'Balanced',
+    balanceUsd: 916851.94,
+    ytdReturnPct: -0.06,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000048',
+    fullName: 'Kathleen Reyes',
+    state: 'Arizona',
+    portfolioType: 'Conservative',
+    balanceUsd: 934518.70,
+    ytdReturnPct: -0.03,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000049',
+    fullName: 'Patricia Taylor',
+    state: 'Georgia',
+    portfolioType: 'ESG',
+    balanceUsd: 949937.83,
+    ytdReturnPct: 0.00,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000050',
+    fullName: 'Anthony Clark',
+    state: 'West Virginia',
+    portfolioType: 'Growth',
+    balanceUsd: 967604.59,
+    ytdReturnPct: 0.03,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000051',
+    fullName: 'Susan Rodrigues',
+    state: 'Pennsylvania',
+    portfolioType: 'Dividend',
+    balanceUsd: 985271.35,
+    ytdReturnPct: 0.06,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000052',
+    fullName: 'Brian Perez',
+    state: 'Missouri',
+    portfolioType: 'Index',
+    balanceUsd: 1002938.11,
+    ytdReturnPct: 0.09,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000053',
+    fullName: 'Angela Jones',
+    state: 'Indiana',
+    portfolioType: 'Income',
+    balanceUsd: 1020604.87,
+    ytdReturnPct: 0.12,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000054',
+    fullName: 'Olivia Turner',
+    state: 'Florida',
+    portfolioType: 'Aggressive',
+    balanceUsd: 1038271.63,
+    ytdReturnPct: 0.15,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000055',
+    fullName: 'Rahul Tanaka',
+    state: 'Tennessee',
+    portfolioType: 'Balanced',
+    balanceUsd: 1055938.39,
+    ytdReturnPct: -0.15,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000056',
+    fullName: 'Yuki Allen',
+    state: 'Hawaii',
+    portfolioType: 'Conservative',
+    balanceUsd: 1071357.52,
+    ytdReturnPct: -0.12,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000057',
+    fullName: 'Lukas Hernandez',
+    state: 'Texas',
+    portfolioType: 'ESG',
+    balanceUsd: 1089024.28,
+    ytdReturnPct: -0.09,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000058',
+    fullName: 'Camila Collins',
+    state: 'Arizona',
+    portfolioType: 'Growth',
+    balanceUsd: 1106691.04,
+    ytdReturnPct: -0.06,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000059',
+    fullName: 'Sofia Bennett',
+    state: 'Georgia',
+    portfolioType: 'Dividend',
+    balanceUsd: 1124357.80,
+    ytdReturnPct: -0.03,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000060',
+    fullName: 'Liam Johnson',
+    state: 'West Virginia',
+    portfolioType: 'Index',
+    balanceUsd: 1142024.56,
+    ytdReturnPct: 0.00,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000061',
+    fullName: 'Joshua Torres',
+    state: 'Pennsylvania',
+    portfolioType: 'Income',
+    balanceUsd: 1159691.32,
+    ytdReturnPct: 0.03,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000062',
+    fullName: 'George Roberts',
+    state: 'Missouri',
+    portfolioType: 'Aggressive',
+    balanceUsd: 1177358.08,
+    ytdReturnPct: 0.06,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000063',
+    fullName: 'Linda Wright',
+    state: 'Indiana',
+    portfolioType: 'Balanced',
+    balanceUsd: 1192777.21,
+    ytdReturnPct: 0.09,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000064',
+    fullName: 'Steven Hernández',
+    state: 'Florida',
+    portfolioType: 'Conservative',
+    balanceUsd: 1210443.97,
+    ytdReturnPct: 0.12,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000065',
+    fullName: 'Edward Miller',
+    state: 'Tennessee',
+    portfolioType: 'ESG',
+    balanceUsd: 1228110.73,
+    ytdReturnPct: 0.15,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000066',
+    fullName: 'David Rodriguez',
+    state: 'Hawaii',
+    portfolioType: 'Growth',
+    balanceUsd: 1245777.49,
+    ytdReturnPct: -0.15,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000067',
+    fullName: 'Isabella Harris',
+    state: 'Texas',
+    portfolioType: 'Dividend',
+    balanceUsd: 1263444.25,
+    ytdReturnPct: -0.12,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000068',
+    fullName: 'Laura Schneider',
+    state: 'Arizona',
+    portfolioType: 'Index',
+    balanceUsd: 1281111.01,
+    ytdReturnPct: -0.09,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000069',
+    fullName: 'Mary Lewis',
+    state: 'Georgia',
+    portfolioType: 'Income',
+    balanceUsd: 1298777.77,
+    ytdReturnPct: -0.06,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000070',
+    fullName: 'Amelia Lee',
+    state: 'West Virginia',
+    portfolioType: 'Aggressive',
+    balanceUsd: 1314196.90,
+    ytdReturnPct: -0.03,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000071',
+    fullName: 'Barbara Carter',
+    state: 'Pennsylvania',
+    portfolioType: 'Balanced',
+    balanceUsd: 1331863.66,
+    ytdReturnPct: 0.00,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000072',
+    fullName: 'Donald Mehta',
+    state: 'Missouri',
+    portfolioType: 'Conservative',
+    balanceUsd: 1349530.42,
+    ytdReturnPct: 0.03,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000073',
+    fullName: 'Charles Stewart',
+    state: 'Indiana',
+    portfolioType: 'ESG',
+    balanceUsd: 1367197.18,
+    ytdReturnPct: 0.06,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000074',
+    fullName: 'Kenneth Thompson',
+    state: 'Florida',
+    portfolioType: 'Growth',
+    balanceUsd: 1384863.94,
+    ytdReturnPct: 0.09,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000075',
+    fullName: 'Jeffrey Edwards',
+    state: 'Tennessee',
+    portfolioType: 'Dividend',
+    balanceUsd: 1402530.70,
+    ytdReturnPct: 0.12,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000076',
+    fullName: 'James Hall',
+    state: 'Hawaii',
+    portfolioType: 'Index',
+    balanceUsd: 1420197.46,
+    ytdReturnPct: 0.15,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000077',
+    fullName: 'Cynthia OConnor',
+    state: 'Texas',
+    portfolioType: 'Income',
+    balanceUsd: 1435616.59,
+    ytdReturnPct: -0.15,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000078',
+    fullName: 'Kathleen Reyes',
+    state: 'Arizona',
+    portfolioType: 'Aggressive',
+    balanceUsd: 1453283.35,
+    ytdReturnPct: -0.12,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000079',
+    fullName: 'Patricia Taylor',
+    state: 'Georgia',
+    portfolioType: 'Balanced',
+    balanceUsd: 1470950.11,
+    ytdReturnPct: -0.09,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000080',
+    fullName: 'Anthony Clark',
+    state: 'West Virginia',
+    portfolioType: 'Conservative',
+    balanceUsd: 1488616.87,
+    ytdReturnPct: -0.06,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000081',
+    fullName: 'Susan Rodrigues',
+    state: 'Pennsylvania',
+    portfolioType: 'ESG',
+    balanceUsd: 1506283.63,
+    ytdReturnPct: -0.03,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000082',
+    fullName: 'Brian Perez',
+    state: 'Missouri',
+    portfolioType: 'Growth',
+    balanceUsd: 1523950.39,
+    ytdReturnPct: 0.00,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000083',
+    fullName: 'Angela Jones',
+    state: 'Indiana',
+    portfolioType: 'Dividend',
+    balanceUsd: 1541617.15,
+    ytdReturnPct: 0.03,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000084',
+    fullName: 'Olivia Turner',
+    state: 'Florida',
+    portfolioType: 'Index',
+    balanceUsd: 1557036.28,
+    ytdReturnPct: 0.06,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000085',
+    fullName: 'Rahul Tanaka',
+    state: 'Tennessee',
+    portfolioType: 'Income',
+    balanceUsd: 1574703.04,
+    ytdReturnPct: 0.09,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000086',
+    fullName: 'Yuki Allen',
+    state: 'Hawaii',
+    portfolioType: 'Aggressive',
+    balanceUsd: 1592369.80,
+    ytdReturnPct: 0.12,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000087',
+    fullName: 'Lukas Hernandez',
+    state: 'Texas',
+    portfolioType: 'Balanced',
+    balanceUsd: 1610036.56,
+    ytdReturnPct: 0.15,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000088',
+    fullName: 'Camila Collins',
+    state: 'Arizona',
+    portfolioType: 'Conservative',
+    balanceUsd: 1627703.32,
+    ytdReturnPct: -0.15,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000089',
+    fullName: 'Sofia Bennett',
+    state: 'Georgia',
+    portfolioType: 'ESG',
+    balanceUsd: 1645370.08,
+    ytdReturnPct: -0.12,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000090',
+    fullName: 'Liam Johnson',
+    state: 'West Virginia',
+    portfolioType: 'Growth',
+    balanceUsd: 1663036.84,
+    ytdReturnPct: -0.09,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000091',
+    fullName: 'Joshua Torres',
+    state: 'Pennsylvania',
+    portfolioType: 'Dividend',
+    balanceUsd: 1678455.97,
+    ytdReturnPct: -0.06,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000092',
+    fullName: 'George Roberts',
+    state: 'Missouri',
+    portfolioType: 'Index',
+    balanceUsd: 1696122.73,
+    ytdReturnPct: -0.03,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000093',
+    fullName: 'Linda Wright',
+    state: 'Indiana',
+    portfolioType: 'Income',
+    balanceUsd: 1713789.49,
+    ytdReturnPct: 0.00,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000094',
+    fullName: 'Steven Hernández',
+    state: 'Florida',
+    portfolioType: 'Aggressive',
+    balanceUsd: 1731456.25,
+    ytdReturnPct: 0.03,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000095',
+    fullName: 'Edward Miller',
+    state: 'Tennessee',
+    portfolioType: 'Balanced',
+    balanceUsd: 1749123.01,
+    ytdReturnPct: 0.06,
+    riskLevel: 'Low',
+  },
+  {
+    accountId: 'ACC-2026-000096',
+    fullName: 'David Rodriguez',
+    state: 'Hawaii',
+    portfolioType: 'Conservative',
+    balanceUsd: 1766789.77,
+    ytdReturnPct: 0.09,
+    riskLevel: 'High',
+  },
+  {
+    accountId: 'ACC-2026-000097',
+    fullName: 'Isabella Harris',
+    state: 'Texas',
+    portfolioType: 'ESG',
+    balanceUsd: 1784456.53,
+    ytdReturnPct: 0.12,
+    riskLevel: 'Very High',
+  },
+  {
+    accountId: 'ACC-2026-000098',
+    fullName: 'Laura Schneider',
+    state: 'Arizona',
+    portfolioType: 'Growth',
+    balanceUsd: 1799875.66,
+    ytdReturnPct: 0.15,
+    riskLevel: 'Medium',
+  },
+  {
+    accountId: 'ACC-2026-000099',
+    fullName: 'Mary Lewis',
+    state: 'Georgia',
+    portfolioType: 'Dividend',
+    balanceUsd: 1817542.42,
+    ytdReturnPct: -0.15,
+    riskLevel: 'Speculative',
+  },
+  {
+    accountId: 'ACC-2026-000100',
+    fullName: 'Amelia Lee',
+    state: 'West Virginia',
+    portfolioType: 'Index',
+    balanceUsd: 1835209.18,
+    ytdReturnPct: -0.12,
+    riskLevel: 'Low',
+  }
+];
+
+export interface WarehouseShipment {
+  ShipmentID: string;
+  Date: Date;
+  WarehouseLocation: string;
+  ItemDescription: string;
+  Quantity: number;
+  Status: string;
+  CarrierName: string;
+  ShipmentMethod: string;
+  ExpectedDeliveryDate: Date;
+}
+export const shipmentDetails: WarehouseShipment[] = [
+  { ShipmentID: "SHP-0001", Date: new Date(1683849600000), WarehouseLocation: "Chicago", ItemDescription: "Phone Case", Quantity: 34, Status: "In Transit", CarrierName: "UPS", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684454400000) },
+  { ShipmentID: "SHP-0002", Date: new Date(1683849600000), WarehouseLocation: "Seattle", ItemDescription: "Laptop Sleeve", Quantity: 72, Status: "Cancelled", CarrierName: "USPS", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684713600000) },
+  { ShipmentID: "SHP-0003", Date: new Date(1684022400000), WarehouseLocation: "Phoenix", ItemDescription: "Phone Case", Quantity: 11, Status: "Cancelled", CarrierName: "FedEx", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684627200000) },
+  { ShipmentID: "SHP-0004", Date: new Date(1686441600000), WarehouseLocation: "Miami", ItemDescription: "Phone Case", Quantity: 89, Status: "Pending", CarrierName: "DHL", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1686960000000) },
+  { ShipmentID: "SHP-0005", Date: new Date(1685664000000), WarehouseLocation: "Miami", ItemDescription: "Monitor Stand", Quantity: 38, Status: "Delivered", CarrierName: "USPS", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1686096000000) },
+  { ShipmentID: "SHP-0006", Date: new Date(1684368000000), WarehouseLocation: "Chicago", ItemDescription: "Keyboard", Quantity: 50, Status: "Pending", CarrierName: "DHL", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684540800000) },
+  { ShipmentID: "SHP-0007", Date: new Date(1684713600000), WarehouseLocation: "Phoenix", ItemDescription: "Keyboard", Quantity: 92, Status: "Pending", CarrierName: "DHL", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684886400000) },
+  { ShipmentID: "SHP-0008", Date: new Date(1685923200000), WarehouseLocation: "Seattle", ItemDescription: "Laptop Sleeve", Quantity: 88, Status: "In Transit", CarrierName: "USPS", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1686700800000) },
+  { ShipmentID: "SHP-0009", Date: new Date(1686441600000), WarehouseLocation: "Phoenix", ItemDescription: "Phone Case", Quantity: 24, Status: "Pending", CarrierName: "FedEx", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1687046400000) },
+  { ShipmentID: "SHP-0010", Date: new Date(1686096000000), WarehouseLocation: "Phoenix", ItemDescription: "Monitor Stand", Quantity: 11, Status: "In Transit", CarrierName: "DHL", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1686960000000) },
+  { ShipmentID: "SHP-0011", Date: new Date(1684108800000), WarehouseLocation: "Phoenix", ItemDescription: "Keyboard", Quantity: 22, Status: "Delivered", CarrierName: "FedEx", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684368000000) },
+  { ShipmentID: "SHP-0012", Date: new Date(1686009600000), WarehouseLocation: "Seattle", ItemDescription: "Laptop Sleeve", Quantity: 37, Status: "Cancelled", CarrierName: "DHL", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1686441600000) },
+  { ShipmentID: "SHP-0013", Date: new Date(1686355200000), WarehouseLocation: "Miami", ItemDescription: "Phone Case", Quantity: 32, Status: "Cancelled", CarrierName: "DHL", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1686700800000) },
+  { ShipmentID: "SHP-0014", Date: new Date(1684800000000), WarehouseLocation: "Dallas", ItemDescription: "Keyboard", Quantity: 56, Status: "Pending", CarrierName: "DHL", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1685577600000) },
+  { ShipmentID: "SHP-0015", Date: new Date(1684713600000), WarehouseLocation: "Miami", ItemDescription: "Monitor Stand", Quantity: 83, Status: "Pending", CarrierName: "FedEx", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1685577600000) },
+  { ShipmentID: "SHP-0016", Date: new Date(1685404800000), WarehouseLocation: "Dallas", ItemDescription: "Phone Case", Quantity: 77, Status: "Delivered", CarrierName: "DHL", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1685664000000) },
+  { ShipmentID: "SHP-0017", Date: new Date(1685145600000), WarehouseLocation: "Phoenix", ItemDescription: "Laptop Sleeve", Quantity: 61, Status: "Cancelled", CarrierName: "USPS", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1685577600000) },
+  { ShipmentID: "SHP-0018", Date: new Date(1684368000000), WarehouseLocation: "Phoenix", ItemDescription: "Monitor Stand", Quantity: 39, Status: "In Transit", CarrierName: "DHL", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1684540800000) },
+  { ShipmentID: "SHP-0019", Date: new Date(1684627200000), WarehouseLocation: "Miami", ItemDescription: "Monitor Stand", Quantity: 31, Status: "Cancelled", CarrierName: "DHL", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1685059200000) },
+  { ShipmentID: "SHP-0020", Date: new Date(1684022400000), WarehouseLocation: "Seattle", ItemDescription: "Phone Case", Quantity: 11, Status: "Cancelled", CarrierName: "DHL", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684540800000) },
+  { ShipmentID: "SHP-0021", Date: new Date(1684454400000), WarehouseLocation: "Chicago", ItemDescription: "Phone Case", Quantity: 24, Status: "Delivered", CarrierName: "UPS", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1684713600000) },
+  { ShipmentID: "SHP-0022", Date: new Date(1685577600000), WarehouseLocation: "Seattle", ItemDescription: "Laptop Sleeve", Quantity: 94, Status: "In Transit", CarrierName: "UPS", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1685750400000) },
+  { ShipmentID: "SHP-0023", Date: new Date(1683936000000), WarehouseLocation: "Dallas", ItemDescription: "Keyboard", Quantity: 50, Status: "Pending", CarrierName: "DHL", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1684627200000) },
+  { ShipmentID: "SHP-0024", Date: new Date(1685059200000), WarehouseLocation: "Chicago", ItemDescription: "Monitor Stand", Quantity: 53, Status: "Delivered", CarrierName: "FedEx", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1685836800000) },
+  { ShipmentID: "SHP-0025", Date: new Date(1684368000000), WarehouseLocation: "Miami", ItemDescription: "Phone Case", Quantity: 48, Status: "Cancelled", CarrierName: "USPS", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1684886400000) },
+  { ShipmentID: "SHP-0026", Date: new Date(1686441600000), WarehouseLocation: "Seattle", ItemDescription: "Wireless Mouse", Quantity: 43, Status: "Pending", CarrierName: "USPS", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1686960000000) },
+  { ShipmentID: "SHP-0027", Date: new Date(1683849600000), WarehouseLocation: "Dallas", ItemDescription: "Laptop Sleeve", Quantity: 23, Status: "Pending", CarrierName: "USPS", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1684022400000) },
+  { ShipmentID: "SHP-0028", Date: new Date(1685491200000), WarehouseLocation: "Miami", ItemDescription: "Monitor Stand", Quantity: 49, Status: "Delivered", CarrierName: "USPS", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1686355200000) },
+  { ShipmentID: "SHP-0029", Date: new Date(1685923200000), WarehouseLocation: "Chicago", ItemDescription: "Monitor Stand", Quantity: 54, Status: "Cancelled", CarrierName: "USPS", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1686268800000) },
+  { ShipmentID: "SHP-0030", Date: new Date(1684713600000), WarehouseLocation: "Dallas", ItemDescription: "Keyboard", Quantity: 64, Status: "In Transit", CarrierName: "USPS", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684972800000) },
+  { ShipmentID: "SHP-0031", Date: new Date(1686182400000), WarehouseLocation: "Chicago", ItemDescription: "Laptop Sleeve", Quantity: 38, Status: "In Transit", CarrierName: "USPS", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1686528000000) },
+  { ShipmentID: "SHP-0032", Date: new Date(1684540800000), WarehouseLocation: "Dallas", ItemDescription: "Monitor Stand", Quantity: 86, Status: "Cancelled", CarrierName: "FedEx", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684713600000) },
+  { ShipmentID: "SHP-0033", Date: new Date(1685577600000), WarehouseLocation: "Dallas", ItemDescription: "Phone Case", Quantity: 63, Status: "Delivered", CarrierName: "FedEx", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1685836800000) },
+  { ShipmentID: "SHP-0034", Date: new Date(1685923200000), WarehouseLocation: "Chicago", ItemDescription: "Laptop Sleeve", Quantity: 81, Status: "In Transit", CarrierName: "DHL", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1686614400000) },
+  { ShipmentID: "SHP-0035", Date: new Date(1685664000000), WarehouseLocation: "Dallas", ItemDescription: "Phone Case", Quantity: 69, Status: "In Transit", CarrierName: "USPS", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1686009600000) },
+  { ShipmentID: "SHP-0036", Date: new Date(1684195200000), WarehouseLocation: "Dallas", ItemDescription: "Keyboard", Quantity: 81, Status: "Pending", CarrierName: "DHL", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1684713600000) },
+  { ShipmentID: "SHP-0037", Date: new Date(1684108800000), WarehouseLocation: "Seattle", ItemDescription: "Monitor Stand", Quantity: 23, Status: "Pending", CarrierName: "DHL", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1684627200000) },
+  { ShipmentID: "SHP-0038", Date: new Date(1685145600000), WarehouseLocation: "Dallas", ItemDescription: "Keyboard", Quantity: 58, Status: "Cancelled", CarrierName: "DHL", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1685750400000) },
+  { ShipmentID: "SHP-0039", Date: new Date(1685491200000), WarehouseLocation: "Dallas", ItemDescription: "Wireless Mouse", Quantity: 11, Status: "Pending", CarrierName: "UPS", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1685923200000) },
+  { ShipmentID: "SHP-0040", Date: new Date(1684627200000), WarehouseLocation: "Dallas", ItemDescription: "Phone Case", Quantity: 11, Status: "Cancelled", CarrierName: "USPS", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1685232000000) },
+  { ShipmentID: "SHP-0041", Date: new Date(1684281600000), WarehouseLocation: "Phoenix", ItemDescription: "Keyboard", Quantity: 52, Status: "Pending", CarrierName: "UPS", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1684972800000) },
+  { ShipmentID: "SHP-0042", Date: new Date(1685750400000), WarehouseLocation: "Seattle", ItemDescription: "Keyboard", Quantity: 97, Status: "In Transit", CarrierName: "DHL", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1686614400000) },
+  { ShipmentID: "SHP-0043", Date: new Date(1684800000000), WarehouseLocation: "Seattle", ItemDescription: "Wireless Mouse", Quantity: 27, Status: "Cancelled", CarrierName: "UPS", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1685059200000) },
+  { ShipmentID: "SHP-0044", Date: new Date(1685491200000), WarehouseLocation: "Seattle", ItemDescription: "Keyboard", Quantity: 41, Status: "In Transit", CarrierName: "FedEx", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1685664000000) },
+  { ShipmentID: "SHP-0045", Date: new Date(1683849600000), WarehouseLocation: "Seattle", ItemDescription: "Monitor Stand", Quantity: 51, Status: "Delivered", CarrierName: "FedEx", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1684627200000) },
+  { ShipmentID: "SHP-0046", Date: new Date(1684540800000), WarehouseLocation: "Seattle", ItemDescription: "Wireless Mouse", Quantity: 20, Status: "Pending", CarrierName: "DHL", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1685145600000) },
+  { ShipmentID: "SHP-0047", Date: new Date(1684972800000), WarehouseLocation: "Seattle", ItemDescription: "Phone Case", Quantity: 35, Status: "Pending", CarrierName: "FedEx", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1685232000000) },
+  { ShipmentID: "SHP-0048", Date: new Date(1683849600000), WarehouseLocation: "Seattle", ItemDescription: "Laptop Sleeve", Quantity: 32, Status: "Cancelled", CarrierName: "DHL", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684454400000) },
+  { ShipmentID: "SHP-0049", Date: new Date(1685059200000), WarehouseLocation: "Chicago", ItemDescription: "Wireless Mouse", Quantity: 28, Status: "Delivered", CarrierName: "UPS", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1685750400000) },
+  { ShipmentID: "SHP-0050", Date: new Date(1685059200000), WarehouseLocation: "Phoenix", ItemDescription: "Keyboard", Quantity: 100, Status: "Delivered", CarrierName: "DHL", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1685664000000) },
+  { ShipmentID: "SHP-0051", Date: new Date(1686096000000), WarehouseLocation: "Seattle", ItemDescription: "Phone Case", Quantity: 34, Status: "In Transit", CarrierName: "UPS", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1686528000000) },
+  { ShipmentID: "SHP-0052", Date: new Date(1685232000000), WarehouseLocation: "Chicago", ItemDescription: "Keyboard", Quantity: 11, Status: "Pending", CarrierName: "UPS", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1685664000000) },
+  { ShipmentID: "SHP-0053", Date: new Date(1686009600000), WarehouseLocation: "Chicago", ItemDescription: "Keyboard", Quantity: 25, Status: "Pending", CarrierName: "FedEx", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1686614400000) },
+  { ShipmentID: "SHP-0054", Date: new Date(1684281600000), WarehouseLocation: "Miami", ItemDescription: "Wireless Mouse", Quantity: 85, Status: "In Transit", CarrierName: "DHL", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1684454400000) },
+  { ShipmentID: "SHP-0055", Date: new Date(1683849600000), WarehouseLocation: "Dallas", ItemDescription: "Phone Case", Quantity: 55, Status: "In Transit", CarrierName: "UPS", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1684627200000) },
+  { ShipmentID: "SHP-0056", Date: new Date(1685491200000), WarehouseLocation: "Dallas", ItemDescription: "Laptop Sleeve", Quantity: 60, Status: "In Transit", CarrierName: "USPS", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1686268800000) },
+  { ShipmentID: "SHP-0057", Date: new Date(1685923200000), WarehouseLocation: "Seattle", ItemDescription: "Wireless Mouse", Quantity: 15, Status: "Delivered", CarrierName: "UPS", ShipmentMethod: "Ground", ExpectedDeliveryDate: new Date(1686528000000) },
+  { ShipmentID: "SHP-0058", Date: new Date(1686096000000), WarehouseLocation: "Phoenix", ItemDescription: "Phone Case", Quantity: 78, Status: "Delivered", CarrierName: "FedEx", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1686614400000) },
+  { ShipmentID: "SHP-0059", Date: new Date(1686009600000), WarehouseLocation: "Dallas", ItemDescription: "Laptop Sleeve", Quantity: 44, Status: "Delivered", CarrierName: "DHL", ShipmentMethod: "Air", ExpectedDeliveryDate: new Date(1686355200000) },
+  { ShipmentID: "SHP-0060", Date: new Date(1684627200000), WarehouseLocation: "Phoenix", ItemDescription: "Laptop Sleeve", Quantity: 39, Status: "Pending", CarrierName: "FedEx", ShipmentMethod: "Sea", ExpectedDeliveryDate: new Date(1684886400000) }
+];
+
+export const orderRecordsData = [
+    {
+        "OrderID": 1001,
+        "CustomerName": "Eve Green",
+        "Product": "Laptop",
+        "Status": "Shipped",
+        "Region": "North",
+        "OrderDate": new Date("2025-04-25"),
+        "Amount": 148.14
+    },
+    {
+        "OrderID": 1002,
+        "CustomerName": "Jack Black",
+        "Product": "Bag",
+        "Status": "Canceled",
+        "Region": "South",
+        "OrderDate": new Date("2025-01-17"),
+        "Amount": 39.50
+    },
+    {
+        "OrderID": 1003,
+        "CustomerName": "David Brown",
+        "Product": "Shoe",
+        "Status": "Pending",
+        "Region": "East",
+        "OrderDate": new Date("2025-10-15"),
+        "Amount": 206.85
+    },
+    {
+        "OrderID": 1004,
+        "CustomerName": "Olivia Purple",
+        "Product": "Headphone",
+        "Status": "Ready To Ship",
+        "Region": "West",
+        "OrderDate": new Date("2025-10-29"),
+        "Amount": 285.41
+    },
+    {
+        "OrderID": 1005,
+        "CustomerName": "Alice Johnson",
+        "Product": "Tablet",
+        "Status": "In Transit",
+        "Region": "Central",
+        "OrderDate": new Date("2025-05-23"),
+        "Amount": 163.92
+    },
+    {
+        "OrderID": 1006,
+        "CustomerName": "Grace Lee",
+        "Product": "Bag",
+        "Status": "In Transit",
+        "Region": "North",
+        "OrderDate": new Date("2025-02-19"),
+        "Amount": 365.39
+    },
+    {
+        "OrderID": 1007,
+        "CustomerName": "Noah Green",
+        "Product": "Laptop",
+        "Status": "Pending",
+        "Region": "South",
+        "OrderDate": new Date("2025-08-24"),
+        "Amount": 540.87
+    },
+    {
+        "OrderID": 1008,
+        "CustomerName": "Henry Taylor",
+        "Product": "Shoe",
+        "Status": "Pending",
+        "Region": "East",
+        "OrderDate": new Date("2025-11-18"),
+        "Amount": 622.33
+    },
+    {
+        "OrderID": 1009,
+        "CustomerName": "Kelly Gray",
+        "Product": "Headphone",
+        "Status": "Pending",
+        "Region": "West",
+        "OrderDate": new Date("2025-01-24"),
+        "Amount": 664.65
+    },
+    {
+        "OrderID": 1010,
+        "CustomerName": "Henry Taylor",
+        "Product": "Headphone",
+        "Status": "Pending",
+        "Region": "Central",
+        "OrderDate": new Date("2025-07-14"),
+        "Amount": 285.19
+    },
+    {
+        "OrderID": 1011,
+        "CustomerName": "Alice Johnson",
+        "Product": "Phone",
+        "Status": "Out For Delivery",
+        "Region": "North",
+        "OrderDate": new Date("2025-04-18"),
+        "Amount": 673.47
+    },
+    {
+        "OrderID": 1012,
+        "CustomerName": "Noah Green",
+        "Product": "Watch",
+        "Status": "Canceled",
+        "Region": "South",
+        "OrderDate": new Date("2025-03-25"),
+        "Amount": 467.64
+    },
+    {
+        "OrderID": 1013,
+        "CustomerName": "Jack Black",
+        "Product": "Headphone",
+        "Status": "In Transit",
+        "Region": "East",
+        "OrderDate": new Date("2025-01-29"),
+        "Amount": 236.76
+    },
+    {
+        "OrderID": 1014,
+        "CustomerName": "Mia Blue",
+        "Product": "Tablet",
+        "Status": "Ready To Ship",
+        "Region": "West",
+        "OrderDate": new Date("2025-02-03"),
+        "Amount": 218.87
+    },
+    {
+        "OrderID": 1015,
+        "CustomerName": "Carol Davis",
+        "Product": "Camera",
+        "Status": "Delivered",
+        "Region": "Central",
+        "OrderDate": new Date("2025-11-26"),
+        "Amount": 464.26
+    },
+    {
+        "OrderID": 1016,
+        "CustomerName": "Frank Miller",
+        "Product": "Headphone",
+        "Status": "Ready To Ship",
+        "Region": "North",
+        "OrderDate": new Date("2025-10-27"),
+        "Amount": 434.15
+    },
+    {
+        "OrderID": 1017,
+        "CustomerName": "Rose Pink",
+        "Product": "Headphone",
+        "Status": "Shipped",
+        "Region": "South",
+        "OrderDate": new Date("2025-09-18"),
+        "Amount": 498.58
+    },
+    {
+        "OrderID": 1018,
+        "CustomerName": "Grace Lee",
+        "Product": "Watch",
+        "Status": "Shipped",
+        "Region": "East",
+        "OrderDate": new Date("2025-12-15"),
+        "Amount": 427.94
+    },
+    {
+        "OrderID": 1019,
+        "CustomerName": "Quinn Yellow",
+        "Product": "Tablet",
+        "Status": "Ready To Ship",
+        "Region": "West",
+        "OrderDate": new Date("2025-09-28"),
+        "Amount": 258.90
+    },
+    {
+        "OrderID": 1020,
+        "CustomerName": "Grace Lee",
+        "Product": "Shoe",
+        "Status": "Shipped",
+        "Region": "Central",
+        "OrderDate": new Date("2025-11-25"),
+        "Amount": 346.77
+    },
+    {
+        "OrderID": 1021,
+        "CustomerName": "Olivia Purple",
+        "Product": "Watch",
+        "Status": "Shipped",
+        "Region": "North",
+        "OrderDate": new Date("2025-01-02"),
+        "Amount": 954.28
+    },
+    {
+        "OrderID": 1022,
+        "CustomerName": "Ivy White",
+        "Product": "Watch",
+        "Status": "Pending",
+        "Region": "South",
+        "OrderDate": new Date("2025-11-17"),
+        "Amount": 305.46
+    },
+    {
+        "OrderID": 1023,
+        "CustomerName": "Noah Green",
+        "Product": "Headphone",
+        "Status": "Shipped",
+        "Region": "East",
+        "OrderDate": new Date("2025-07-11"),
+        "Amount": 764.89
+    },
+    {
+        "OrderID": 1024,
+        "CustomerName": "Ivy White",
+        "Product": "Shirt",
+        "Status": "Out For Delivery",
+        "Region": "West",
+        "OrderDate": new Date("2025-09-08"),
+        "Amount": 29.28
+    },
+    {
+        "OrderID": 1025,
+        "CustomerName": "Bob Wilson",
+        "Product": "Headphone",
+        "Status": "Pending",
+        "Region": "Central",
+        "OrderDate": new Date("2025-05-04"),
+        "Amount": 879.23
+    },
+    {
+        "OrderID": 1026,
+        "CustomerName": "Henry Taylor",
+        "Product": "Camera",
+        "Status": "Pending",
+        "Region": "North",
+        "OrderDate": new Date("2025-09-30"),
+        "Amount": 768.18
+    },
+    {
+        "OrderID": 1027,
+        "CustomerName": "Paul Orange",
+        "Product": "Shoe",
+        "Status": "Shipped",
+        "Region": "South",
+        "OrderDate": new Date("2025-05-16"),
+        "Amount": 532.40
+    },
+    {
+        "OrderID": 1028,
+        "CustomerName": "Carol Davis",
+        "Product": "Shoe",
+        "Status": "Canceled",
+        "Region": "East",
+        "OrderDate": new Date("2025-06-09"),
+        "Amount": 405.00
+    },
+    {
+        "OrderID": 1029,
+        "CustomerName": "Leo Red",
+        "Product": "Shoe",
+        "Status": "Shipped",
+        "Region": "West",
+        "OrderDate": new Date("2025-03-03"),
+        "Amount": 255.43
+    },
+    {
+        "OrderID": 1030,
+        "CustomerName": "Mia Blue",
+        "Product": "Shirt",
+        "Status": "Shipped",
+        "Region": "Central",
+        "OrderDate": new Date("2025-10-29"),
+        "Amount": 228.02
+    }
+];
+export interface MarketStock {
+  StockId: string;
+  Symbol: string;
+  CompanyName: string;
+  Exchange: string;
+  Country: string;
+  City: string;
+  Sector: string;
+  Price: number;
+  Volume: number;
+  NetChange: number;
+  ChangePercent: number;
+  Rating: string;
+  LastUpdated: Date;
+}
+export const marketStockData: MarketStock[] = [
+    {
+        StockId: 'STK-101',
+        Symbol: 'NVST',
+        CompanyName: 'Northstar Venture Group',
+        Exchange: 'NASDAQ',
+        Country: 'United States',
+        City: 'New York',
+        Sector: 'Financial Services',
+        Price: 184.50,
+        Volume: 42300,
+        NetChange: 2.35,
+        ChangePercent: 1.29,
+        Rating: 'Strong Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-102',
+        Symbol: 'BFRD',
+        CompanyName: 'Bluefjord Logistics',
+        Exchange: 'NYSE',
+        Country: 'United States',
+        City: 'Seattle',
+        Sector: 'Logistics',
+        Price: 92.15,
+        Volume: 28400,
+        NetChange: -1.10,
+        ChangePercent: -1.18,
+        Rating: 'Hold',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-103',
+        Symbol: 'AETR',
+        CompanyName: 'Aether Cloud Systems',
+        Exchange: 'NASDAQ',
+        Country: 'United States',
+        City: 'Austin',
+        Sector: 'Cloud Infrastructure',
+        Price: 310.80,
+        Volume: 51200,
+        NetChange: 4.60,
+        ChangePercent: 1.50,
+        Rating: 'Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-104',
+        Symbol: 'APEX',
+        CompanyName: 'Apex Precision Tools',
+        Exchange: 'NYSE',
+        Country: 'United States',
+        City: 'Chicago',
+        Sector: 'Manufacturing',
+        Price: 64.20,
+        Volume: 19800,
+        NetChange: 0.85,
+        ChangePercent: 1.34,
+        Rating: 'Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-105',
+        Symbol: 'CRST',
+        CompanyName: 'Crestline Medical Labs',
+        Exchange: 'NASDAQ',
+        Country: 'United States',
+        City: 'Boston',
+        Sector: 'Healthcare',
+        Price: 145.75,
+        Volume: 15300,
+        NetChange: -2.40,
+        ChangePercent: -1.62,
+        Rating: 'Underperform',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-106',
+        Symbol: 'SNMS',
+        CompanyName: 'Sunmesa Foods Corp',
+        Exchange: 'NYSE',
+        Country: 'United States',
+        City: 'Denver',
+        Sector: 'Consumer Staples',
+        Price: 78.40,
+        Volume: 22100,
+        NetChange: 1.15,
+        ChangePercent: 1.49,
+        Rating: 'Hold',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-107',
+        Symbol: 'VRDT',
+        CompanyName: 'Verdant Clean Tech',
+        Exchange: 'LSE',
+        Country: 'United Kingdom',
+        City: 'London',
+        Sector: 'Clean Energy',
+        Price: 52.30,
+        Volume: 34100,
+        NetChange: 1.45,
+        ChangePercent: 2.85,
+        Rating: 'Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-108',
+        Symbol: 'INNO',
+        CompanyName: 'InnoTech Automotive',
+        Exchange: 'XETRA',
+        Country: 'Germany',
+        City: 'Munich',
+        Sector: 'Automotive',
+        Price: 118.90,
+        Volume: 17800,
+        NetChange: -0.95,
+        ChangePercent: -0.79,
+        Rating: 'Hold',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-109',
+        Symbol: 'SMRA',
+        CompanyName: 'Samudra Maritime Port',
+        Exchange: 'NSE',
+        Country: 'India',
+        City: 'Mumbai',
+        Sector: 'Maritime',
+        Price: 44.60,
+        Volume: 62400,
+        NetChange: 0.70,
+        ChangePercent: 1.59,
+        Rating: 'Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-110',
+        Symbol: 'KITA',
+        CompanyName: 'Kita Robotics Robotics',
+        Exchange: 'TSE',
+        Country: 'Japan',
+        City: 'Tokyo',
+        Sector: 'Robotics',
+        Price: 205.10,
+        Volume: 39500,
+        NetChange: 3.20,
+        ChangePercent: 1.58,
+        Rating: 'Strong Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-111',
+        Symbol: 'SLAR',
+        CompanyName: 'Solaria Solar Energy',
+        Exchange: 'B3',
+        Country: 'Brazil',
+        City: 'Sao Paulo',
+        Sector: 'Renewable Energy',
+        Price: 38.75,
+        Volume: 27900,
+        NetChange: -0.65,
+        ChangePercent: -1.65,
+        Rating: 'Underperform',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-112',
+        Symbol: 'AURN',
+        CompanyName: 'Aurora BioTherapeutics',
+        Exchange: 'TSX',
+        Country: 'Canada',
+        City: 'Toronto',
+        Sector: 'Biotechnology',
+        Price: 87.60,
+        Volume: 18700,
+        NetChange: 1.80,
+        ChangePercent: 2.10,
+        Rating: 'Strong Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-113',
+        Symbol: 'OASIS',
+        CompanyName: 'Oasis Desalination Systems',
+        Exchange: 'ADX',
+        Country: 'United Arab Emirates',
+        City: 'Abu Dhabi',
+        Sector: 'Utilities',
+        Price: 63.40,
+        Volume: 21300,
+        NetChange: 0.50,
+        ChangePercent: 0.79,
+        Rating: 'Hold',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-114',
+        Symbol: 'KAPL',
+        CompanyName: 'Kalahari Copper Mining',
+        Exchange: 'JSE',
+        Country: 'South Africa',
+        City: 'Johannesburg',
+        Sector: 'Materials',
+        Price: 49.20,
+        Volume: 33800,
+        NetChange: -1.30,
+        ChangePercent: -2.57,
+        Rating: 'Underperform',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-115',
+        Symbol: 'PACF',
+        CompanyName: 'Pacific Rim Freightlines',
+        Exchange: 'ASX',
+        Country: 'Australia',
+        City: 'Sydney',
+        Sector: 'Shipping',
+        Price: 112.50,
+        Volume: 24600,
+        NetChange: 2.10,
+        ChangePercent: 1.90,
+        Rating: 'Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-116',
+        Symbol: 'GRNV',
+        CompanyName: 'Greenvale Energy',
+        Exchange: 'NASDAQ',
+        Country: 'United States',
+        City: 'Portland',
+        Sector: 'Renewable Energy',
+        Price: 76.35,
+        Volume: 31700,
+        NetChange: 1.25,
+        ChangePercent: 1.67,
+        Rating: 'Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-117',
+        Symbol: 'MDRN',
+        CompanyName: 'Modern Materials Group',
+        Exchange: 'NYSE',
+        Country: 'United States',
+        City: 'Houston',
+        Sector: 'Materials',
+        Price: 132.60,
+        Volume: 24600,
+        NetChange: -0.85,
+        ChangePercent: -0.64,
+        Rating: 'Hold',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-118',
+        Symbol: 'CLDX',
+        CompanyName: 'Cloudex Digital Services',
+        Exchange: 'NASDAQ',
+        Country: 'United States',
+        City: 'San Francisco',
+        Sector: 'Cloud Infrastructure',
+        Price: 248.90,
+        Volume: 58700,
+        NetChange: 5.40,
+        ChangePercent: 2.22,
+        Rating: 'Strong Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-119',
+        Symbol: 'NORD',
+        CompanyName: 'Nordic Harbor Systems',
+        Exchange: 'OMX',
+        Country: 'Sweden',
+        City: 'Stockholm',
+        Sector: 'Logistics',
+        Price: 91.25,
+        Volume: 19400,
+        NetChange: 0.60,
+        ChangePercent: 0.66,
+        Rating: 'Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-120',
+        Symbol: 'MEDA',
+        CompanyName: 'Medaxis Research',
+        Exchange: 'LSE',
+        Country: 'United Kingdom',
+        City: 'Cambridge',
+        Sector: 'Biotechnology',
+        Price: 67.80,
+        Volume: 22800,
+        NetChange: -1.35,
+        ChangePercent: -1.95,
+        Rating: 'Underperform',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-121',
+        Symbol: 'VOLT',
+        CompanyName: 'Volterra Mobility',
+        Exchange: 'XETRA',
+        Country: 'Germany',
+        City: 'Berlin',
+        Sector: 'Automotive',
+        Price: 156.40,
+        Volume: 36200,
+        NetChange: 2.75,
+        ChangePercent: 1.79,
+        Rating: 'Strong Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-122',
+        Symbol: 'PACR',
+        CompanyName: 'Pacific Crest Foods',
+        Exchange: 'ASX',
+        Country: 'Australia',
+        City: 'Melbourne',
+        Sector: 'Consumer Staples',
+        Price: 42.15,
+        Volume: 15300,
+        NetChange: 0.25,
+        ChangePercent: 0.60,
+        Rating: 'Hold',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-123',
+        Symbol: 'RIVR',
+        CompanyName: 'Riverstone Water Utilities',
+        Exchange: 'TSX',
+        Country: 'Canada',
+        City: 'Vancouver',
+        Sector: 'Utilities',
+        Price: 58.70,
+        Volume: 28700,
+        NetChange: 1.05,
+        ChangePercent: 1.82,
+        Rating: 'Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-124',
+        Symbol: 'ORBT',
+        CompanyName: 'Orbit Aerospace',
+        Exchange: 'NYSE',
+        Country: 'United States',
+        City: 'Orlando',
+        Sector: 'Aerospace',
+        Price: 203.50,
+        Volume: 41900,
+        NetChange: -3.20,
+        ChangePercent: -1.55,
+        Rating: 'Hold',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-125',
+        Symbol: 'HZNK',
+        CompanyName: 'Horizon Bankshares',
+        Exchange: 'NSE',
+        Country: 'India',
+        City: 'Bengaluru',
+        Sector: 'Financial Services',
+        Price: 36.95,
+        Volume: 73800,
+        NetChange: 0.90,
+        ChangePercent: 2.50,
+        Rating: 'Strong Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-126',
+        Symbol: 'KAIJ',
+        CompanyName: 'Kaiju Robotics',
+        Exchange: 'TSE',
+        Country: 'Japan',
+        City: 'Osaka',
+        Sector: 'Robotics',
+        Price: 174.30,
+        Volume: 30600,
+        NetChange: 2.15,
+        ChangePercent: 1.25,
+        Rating: 'Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-127',
+        Symbol: 'CSTL',
+        CompanyName: 'Castile BioLabs',
+        Exchange: 'BME',
+        Country: 'Spain',
+        City: 'Madrid',
+        Sector: 'Healthcare',
+        Price: 83.10,
+        Volume: 17700,
+        NetChange: -0.70,
+        ChangePercent: -0.84,
+        Rating: 'Hold',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-128',
+        Symbol: 'DELT',
+        CompanyName: 'Delta Maritime Holdings',
+        Exchange: 'SGX',
+        Country: 'Singapore',
+        City: 'Singapore',
+        Sector: 'Shipping',
+        Price: 109.60,
+        Volume: 25600,
+        NetChange: 1.70,
+        ChangePercent: 1.58,
+        Rating: 'Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-129',
+        Symbol: 'AURA',
+        CompanyName: 'Aurora Mining Corporation',
+        Exchange: 'JSE',
+        Country: 'South Africa',
+        City: 'Cape Town',
+        Sector: 'Mining',
+        Price: 47.85,
+        Volume: 33200,
+        NetChange: -1.10,
+        ChangePercent: -2.25,
+        Rating: 'Underperform',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    },
+    {
+        StockId: 'STK-130',
+        Symbol: 'NOVA',
+        CompanyName: 'Novacore Technology Group',
+        Exchange: 'NASDAQ',
+        Country: 'United States',
+        City: 'Raleigh',
+        Sector: 'Technology',
+        Price: 294.75,
+        Volume: 64100,
+        NetChange: 6.25,
+        ChangePercent: 2.16,
+        Rating: 'Strong Buy',
+        LastUpdated: new Date(2026, 2, 14, 9, 30)
+    }
 ];

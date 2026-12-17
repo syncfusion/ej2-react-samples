@@ -604,7 +604,7 @@ export class Default extends SampleBase<{}, {}> {
                 }}
                 textEdit={(args: any): void => {
                   var obj: any = args.element;
-                  if (obj && obj instanceof Node) {
+                  if(obj && obj instanceof Node){
                     obj.annotations[0].style = { color: 'white', fill: 'transparent' }
                   }
                 }}

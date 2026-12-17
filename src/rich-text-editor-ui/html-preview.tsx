@@ -1,7 +1,7 @@
 import * as React from 'react';
 import './html-preview.css';
 import { Browser } from '@syncfusion/ej2-base';
-import { RichTextEditorUIComponent, RichTextEditorUI } from '@syncfusion/ej2-react-richtexteditor-ui';
+import { RichTextEditorUIComponent, RichTextEditorUI, basicExtension, fontFamilyExtension, fontSizeExtension, indentOutdentExtension, backgroundColorExtension, fontColorExtension, imageExtension, tableExtension, checklistExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { Splitter } from '@syncfusion/ej2-react-layouts';
 import { SampleBase } from '../common/sample-base';
 
@@ -58,10 +58,6 @@ export class HtmlPreview extends SampleBase<{}, {}> {
     };
 
     private initializeCodeMirror = (): void => {
-        this.syncEditorToCodeMirror();
-    };
-
-    private onActionComplete = (): void => {
         this.syncEditorToCodeMirror();
     };
 
@@ -137,7 +133,7 @@ export class HtmlPreview extends SampleBase<{}, {}> {
                                     value={this.initialValue}
                                     saveInterval={1}
                                     created={this.initializeCodeMirror}
-                                    actionComplete={this.onActionComplete}
+                                    commandExecuted={this.onChange}
                                     change={this.onChange}
                                     toolbarSettings={{
                                         enableFloating: false,
@@ -146,9 +142,11 @@ export class HtmlPreview extends SampleBase<{}, {}> {
                                             'FontName', 'FontSize', 'FontColor', 'BackgroundColor',
                                             'Formats',
                                             'Outdent', 'Indent',
-                                            'Link', 'Image', 'Table', '|', 'Undo', 'Redo'
+                                            'Link', 'Image', 'Table', '|',
+                                            'NumberedList', 'BulletList', 'Checklist', '|', 'Undo', 'Redo'
                                         ]
                                     }}
+                                    extensions={[basicExtension, fontFamilyExtension, fontSizeExtension, indentOutdentExtension, backgroundColorExtension, fontColorExtension, imageExtension, tableExtension, checklistExtension]}
                                 />
                             </div>
                         </div>
@@ -185,7 +183,7 @@ export class HtmlPreview extends SampleBase<{}, {}> {
                     <p>
                         The Rich Text Editor UI lets users author content in a
                         familiar What-You-See-Is-What-You-Get (WYSIWYG) editor.
-                        The <code>actionComplete</code> and <code>change</code>{' '}
+                        The <code>commandExecuted</code> and <code>change</code>{' '}
                         events sync the latest HTML markup to a CodeMirror
                         instance on the right. Editing the source view updates
                         the editor through the <code>value</code> binding,

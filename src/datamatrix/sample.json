@@ -1,0 +1,22 @@
+{
+  "name": "Data Matrix",
+  "directory": "datamatrix",
+  "category": "Data Visualization",
+  "ftName": "datamatrix",
+  "type": "update",
+  "samples": [
+    {
+      "url": "datamatrix",
+      "name": "Data Matrix",
+      "description": "This sample visualizes a machine-readable barcode that contains information about the item in a compact format.",
+      "category": "Getting Started"
+    },
+    {
+      "url": "gs1-datamatrix",
+      "name": "GS1 Data Matrix",
+      "description": "This sample demonstrates how to generate a GS1 Data Matrix barcode, a compact two-dimensional symbol for item-level identification and traceability.",
+      "category": "Getting Started",
+      "type": "new"
+    }
+  ]
+}

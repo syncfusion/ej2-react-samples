@@ -1,6 +1,6 @@
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
-import { IDataOptions, PivotViewComponent, Inject, FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport, ToolbarArgs, BeforeExportEventArgs, ToolbarItems } from '@syncfusion/ej2-react-pivotview';
+import { IDataOptions, PivotViewComponent, Inject, FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport, HtmlExport, ToolbarArgs, BeforeExportEventArgs, ToolbarItems } from '@syncfusion/ej2-react-pivotview';
 import { SampleBase } from '../common/sample-base';
 import { Browser } from '@syncfusion/ej2-base';
 import './server-side-engine.css';
@@ -187,9 +187,9 @@ export class ServerSideEngine extends SampleBase<{}, {}> {
                 <div className='control-section'>
                     <PivotViewComponent id='PivotView' ref={d => this.pivotObj = d} dataSourceSettings={this.dataSourceSettings} showFieldList={true} showGroupingBar={true}
                         width={'100%'} height={'450'} dataBound={this.onDataBound.bind(this)} allowDataCompression={true} showToolbar={true}
-                        allowPdfExport={true} allowExcelExport={true} gridSettings={{ columnWidth: Browser.isDevice ? 100 : 120, layout: 'Tabular' }} toolbarRender={this.beforeToolbarRender.bind(this)}
+                        allowPdfExport={true} allowHtmlExport={true} allowImageExport={true} allowExcelExport={true} gridSettings={{ columnWidth: Browser.isDevice ? 100 : 120, layout: 'Tabular' }} toolbarRender={this.beforeToolbarRender.bind(this)}
                         toolbar={this.toolbarOptions} beforeExport={this.beforeExport.bind(this)}>
-                        <Inject services={[FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport]} />
+                        <Inject services={[FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport, HtmlExport,]} />
                     </PivotViewComponent>
                 </div>
                 <div id="action-description">

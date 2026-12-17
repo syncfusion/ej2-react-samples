@@ -1,6 +1,6 @@
 import { DatePickerModel, DateRangePickerModel, DateTimePickerModel, TimePickerModel } from '@syncfusion/ej2-calendars';
 import { ChangeEventArgs as DropDownChangeArgs, DropDownListComponent, FieldSettingsModel } from '@syncfusion/ej2-react-dropdowns';
-import { DateRangePicker, Inject, InPlaceEditorComponent, RenderMode, TimePicker } from '@syncfusion/ej2-react-inplace-editor';
+import { DatePicker, DateRangePicker, DateTimePicker, Inject, InPlaceEditorComponent, RenderMode, TimePicker } from '@syncfusion/ej2-react-inplace-editor';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { PropertyPane } from '../common/property-pane';
@@ -106,6 +106,7 @@ function Pickers() {
                                     </td>
                                     <td>
                                         <InPlaceEditorComponent ref={(date) => { dateObj = date }} id='datePickerEle' mode='Inline' type='Date' value={dateValue} model={datePickerModel} >
+                                            <Inject services={[DatePicker]} />
                                         </InPlaceEditorComponent>
                                     </td>
                                 </tr>
@@ -127,6 +128,7 @@ function Pickers() {
                                     </td>
                                     <td>
                                         <InPlaceEditorComponent ref={(dateTime) => { dateTimeObj = dateTime }} id='dateTimePickerEle' mode='Inline' type='DateTime' value={dateTimeValue} model={dateTimePickerModel} >
+                                            <Inject services={[DateTimePicker]} />
                                         </InPlaceEditorComponent>
                                     </td>
                                 </tr>

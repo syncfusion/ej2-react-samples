@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useEffect, useRef, useCallback } from 'react';
-import { AIAssistViewComponent, PromptRequestEventArgs, ToolbarItemClickedEventArgs, ToolbarSettingsModel, FooterToolbarSettingsModel, ResponseToolbarSettingsModel, ViewsDirective, ViewDirective } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs, ConversationEventArgs, ToolbarItemClickedEventArgs, ToolbarSettingsModel, FooterToolbarSettingsModel, ResponseToolbarSettingsModel, ViewsDirective, ViewDirective } from '@syncfusion/ej2-react-interactive-chat';
 import { FabComponent } from '@syncfusion/ej2-react-buttons';
 import { DialogComponent } from '@syncfusion/ej2-react-popups';
 import { DropDownButton, MenuEventArgs } from '@syncfusion/ej2-splitbuttons';
@@ -15,7 +15,6 @@ import { MarkdownConverter } from '@syncfusion/ej2-markdown-converter';
 interface ChatSession {
   id: string;
   title: string;
-  prompts: any[];
 }
 
 const AskAIAssistant = () => {
@@ -57,7 +56,6 @@ const AskAIAssistant = () => {
   // Mutable refs for state shared across callbacks (avoids stale closure issues)
   const sessionChats         = useRef<ChatSession[]>([]);
   const activeSessionId      = useRef<string | null>(null);
-  const isFirstSessionAdded  = useRef<boolean>(false);
   const currentMode          = useRef<string>('Sidebar');
 
   const toggleBackgroundState = useCallback((show: boolean): void => {
@@ -68,7 +66,7 @@ const AskAIAssistant = () => {
   }, []);
 
   const toggleIconClass = useCallback((selectorIconClass: string, replaceIconClass: string): void => {
-    const icon = (assistInstance.current as any)?.toolbarHeader?.querySelector(`.${selectorIconClass}`);
+    const icon = (assistInstance.current as any)?.element?.querySelector(`.e-assist-header-toolbar .${selectorIconClass}`);
     if (icon) {
       icon.className = `e-icons ${replaceIconClass}`;
     }
@@ -85,72 +83,45 @@ const AskAIAssistant = () => {
     }
   }, []);
 
-  const persistActiveSession = useCallback((): void => {
-    if (!activeSessionId.current || !assistInstance.current) return;
-    const session = sessionChats.current.find((s) => s.id === activeSessionId.current);
-    if (session) session.prompts = assistInstance.current.prompts;
+  // The prompts property is not updated as the user chats, so rebuild the pairs from the live messages.
+  const getPrompts = useCallback((): any[] => {
+    const result: any[] = [];
+    const messages = assistInstance.current?.getMessages() || [];
+    messages.forEach((m) => {
+      if (m.role === 'user') {
+        result.push({ prompt: m.content, response: '' });
+      } else if (m.role === 'assistant' && result.length) {
+        result[result.length - 1].response = m.content;
+      }
+    });
+    return result;
   }, []);
 
-  const createNewSession = useCallback((isAuto: boolean = false): void => {
-    const prompts = assistInstance.current?.prompts;
-    if (!prompts || prompts.length === 0) {
-      activeSessionId.current = null;
-      if (assistInstance.current) {
-        assistInstance.current.prompts = [];
-        assistInstance.current.dataBind();
-      }
-      return;
-    }
-    if (activeSessionId.current) {
-      persistActiveSession();
+  // The component reports each conversation here after every prompt and answer, so the list follows its conversations.
+  const onConversationSave = useCallback((args: ConversationEventArgs): void => {
+    const title: string = args.title || 'New chat';
+    const session = sessionChats.current.find((s) => s.id === args.conversationId);
+    if (session) {
+      session.title = title;
     } else {
-      const session: ChatSession = {
-        id: String(Date.now()),
-        title: prompts[0] ? prompts[0].prompt : 'New Chat',
-        prompts
-      };
-      sessionChats.current.push(session);
-      activeSessionId.current = session.id;
-      updateHistoryDropdown(sessionChats.current);
+      sessionChats.current.push({ id: args.conversationId, title: title });
     }
-    if (!isAuto) {
-      activeSessionId.current = null;
-      if (assistInstance.current) {
-        assistInstance.current.prompts = [];
-        assistInstance.current.dataBind();
-      }
-    }
-  }, [persistActiveSession, updateHistoryDropdown]);
-
-  const ensureCurrentChatIsSaved = useCallback((): void => {
-    const prompts = assistInstance.current?.prompts;
-    if (!prompts || prompts.length === 0) return;
-    if (activeSessionId.current) {
-      persistActiveSession();
-      return;
-    }
-    const session: ChatSession = {
-      id: String(Date.now()),
-      title: prompts[0] ? prompts[0].prompt : 'New Chat',
-      prompts
-    };
-    sessionChats.current.push(session);
+    activeSessionId.current = args.conversationId;
     updateHistoryDropdown(sessionChats.current);
-  }, [persistActiveSession, updateHistoryDropdown]);
+  }, [updateHistoryDropdown]);
+
+  const onConversationChanged = useCallback((args: ConversationEventArgs): void => {
+    if (args.action === 'selected' || args.action === 'created') {
+      activeSessionId.current = args.conversationId;
+    }
+  }, []);
 
   const loadSession = useCallback((sessionId: string): void => {
     if (sessionId === activeSessionId.current) return;
-    ensureCurrentChatIsSaved();
-    const session = sessionChats.current.find((s) => s.id === sessionId);
-    if (!session || !assistInstance.current) return;
-    activeSessionId.current = sessionId;
-    assistInstance.current.prompts = session.prompts;
-    assistInstance.current.promptSuggestions = [];
-    assistInstance.current.dataBind();
-  }, [ensureCurrentChatIsSaved]);
+    assistInstance.current?.selectConversation(sessionId);
+  }, []);
 
   const onPromptRequest = useCallback((args: PromptRequestEventArgs): void => {
-    if (assistInstance.current) assistInstance.current.promptSuggestions = [];
         getUserID().then((userID: string) => {
         try {
           abortControllerRef.current = new AbortController();
@@ -262,11 +233,6 @@ const AskAIAssistant = () => {
             }
                 if (assistInstance.current) {
                   assistInstance.current.addPromptResponse(aiResponse);
-                  if (!isFirstSessionAdded.current && !activeSessionId.current) {
-                    createNewSession(true);
-                    isFirstSessionAdded.current = true;
-                  }
-                  assistInstance.current.promptSuggestions = [];
                 }
               }
             })
@@ -279,11 +245,6 @@ const AskAIAssistant = () => {
                 const fallbackResponse: string = 'We could not reach the AI service; please try again later.';
                 if (assistInstance.current) {
                   assistInstance.current.addPromptResponse(fallbackResponse);
-                  if (!isFirstSessionAdded.current && !activeSessionId.current) {
-                    createNewSession(true);
-                    isFirstSessionAdded.current = true;
-                  }
-                  assistInstance.current.promptSuggestions = [];
                 }
               }, 1000);
             });
@@ -291,7 +252,7 @@ const AskAIAssistant = () => {
           //catch error
         }
       });
-  }, [createNewSession]);
+  }, []);
 
   const moveAssistview = useCallback((mode: string): void => {
     currentMode.current = mode;
@@ -346,10 +307,7 @@ const AskAIAssistant = () => {
   }, [moveAssistview, loadSession]);
 
   const toolbarItemClicked = useCallback((args: ToolbarItemClickedEventArgs): void => {
-    if (args.item.iconCss === 'e-icons e-edit-notes') {
-      createNewSession();
-      if (assistInstance.current) assistInstance.current.promptSuggestions = notionSuggestions;
-    } else if (args.item.iconCss === 'e-icons e-horizontal-line') {
+    if (args.item.iconCss === 'e-icons e-horizontal-line') {
       // Move wrapper back to dialogElem before hiding
       const dialogElem = document.querySelector('#dialogElem');
       const wrapper = document.getElementById('assistviewWrapper');
@@ -359,13 +317,13 @@ const AskAIAssistant = () => {
       toggleBackgroundState(true);
       if (fabInstance.current) fabInstance.current.element.style.display = '';
     }
-  }, [createNewSession, notionSuggestions, toggleBackgroundState]);
+  }, [toggleBackgroundState]);
 
   const responseToolbarItemClicked = useCallback((args: ToolbarItemClickedEventArgs): void => {
     if (args.item.iconCss === 'e-icons e-block-add-icon') {
       const dataIndex = (args as any).dataIndex;
       if (dataIndex !== undefined && dataIndex !== null && assistInstance.current) {
-        const prompts = assistInstance.current.prompts;
+        const prompts = getPrompts();
         if (prompts && prompts[dataIndex]) {
           const response = prompts[dataIndex].response || "We could not reach the AI service; please try again later.";
           const currentPrompt: string = prompts[dataIndex].prompt as string;
@@ -384,7 +342,7 @@ const AskAIAssistant = () => {
         }
       }
     }
-  }, []);
+  }, [getPrompts]);
 
   const suggestionItemContent = useCallback((ctx: any): JSX.Element => {
     const iconClass = iconMapByIndex[ctx.index] || '';
@@ -397,14 +355,14 @@ const AskAIAssistant = () => {
   }, [iconMapByIndex]);
 
   const bannerTemplate: string = `<div class="banner-content">
-    <div class="e-icons e-assistview-icon"></div>
+    <div class="e-icons e-ai-chat"></div>
     <h3>How can I help you today ?</h3>
   </div>`;
 
   const assistViewToolbarSettings: ToolbarSettingsModel = {
     items: [
       { iconCss: 'e-icons e-history',         align: 'Right', tooltip: 'Chat History',     cssClass: 'history-icon' },
-      { iconCss: 'e-icons e-edit-notes',      align: 'Right', tooltip: 'Start New chat' },
+      { iconCss: 'e-icons e-assist-edit',     align: 'Right', tooltip: 'Start New chat' },
       { iconCss: 'e-icons e-resize',          align: 'Right', tooltip: 'Switch Chat Mode', cssClass: 'screen-resizer' },
       { iconCss: 'e-icons e-horizontal-line', align: 'Right', tooltip: 'Hide Chat' }
     ],
@@ -412,12 +370,7 @@ const AskAIAssistant = () => {
   };
 
   const footerToolbarSettings: FooterToolbarSettingsModel = {
-    toolbarPosition: 'Bottom',
-    items: [
-      { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left',  tooltip: 'Attach File' },
-      { iconCss: 'e-icons e-assist-speech-to-text',  align: 'Right' },
-      { iconCss: 'e-icons e-assist-send',            align: 'Right' }
-    ]
+    toolbarPosition: 'Bottom'
   };
 
   const responseToolbarSettings: ResponseToolbarSettingsModel = {
@@ -477,9 +430,12 @@ const AskAIAssistant = () => {
             <AIAssistViewComponent
               id="aiAssistView"
               enableStreaming={true}
+              showConversationHistory={false}
               promptSuggestions={notionSuggestions}
               promptSuggestionItemTemplate={suggestionItemContent}
               promptRequest={onPromptRequest}
+              conversationSave={onConversationSave}
+              conversationChanged={onConversationChanged}
               bannerTemplate={bannerTemplate}
               toolbarSettings={assistViewToolbarSettings}
               footerToolbarSettings={footerToolbarSettings}

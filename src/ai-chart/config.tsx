@@ -6,7 +6,6 @@ export const AIChartSampleOrder: Object = [
         'description': 'This demo sample for rendering and configuring chart series using natural language prompts.', 
         'order': '13',
         'category': 'Chart',
-        'type': 'New', 
         'sourceFiles': [
             { 'displayName': 'chart-assist.tsx', 'path': 'src/ai-chart/chart-assist.tsx' },
             { 'displayName': 'chart-assist.jsx', 'path': 'src/ai-chart/chart-assist.jsx' },
@@ -28,8 +27,7 @@ export const AIChartSampleOrder: Object = [
         'name': 'Data Preprocessing', 
         'description': 'This demo for the AI-powered data cleaning and preprocessing for tracking hourly website visitor data.', 
         'order': '13',
-        'category': 'Chart',
-        'type': 'New', 
+        'category': 'Chart', 
         'sourceFiles': [
             { 'displayName': 'data-preprocessing.tsx', 'path': 'src/ai-chart/data-preprocessing.tsx' },
             { 'displayName': 'data-preprocessing.jsx', 'path': 'src/ai-chart/data-preprocessing.jsx' }
@@ -41,7 +39,6 @@ export const AIChartSampleOrder: Object = [
         'name': 'Stock Forecasting', 
         'description': 'This demo sample demonstrates how to Predict future stock values from historical series using the AI assistant panel.', 
         'order': '13',
-        'type': 'New', 
         'category': 'Chart',
         'sourceFiles': [
             { 'displayName': 'stock-forecasting.tsx', 'path': 'src/ai-chart/stock-forecasting.tsx' },

@@ -1,433 +1,905 @@
 {
-    "defaultPromptResponseData": [
-        {
-            "prompt": "How do I set daily goals in my work day?",
-            "response": "<p>To stay focused and productive, try these steps for setting daily goals:</p> <ol><li><strong>Identify Priorities:</strong> List the most important tasks based on deadlines or significance.</li> <li><strong>Break Down Tasks:</strong> Split larger tasks into smaller, manageable steps.</li> <li><strong>Set SMART Goals:</strong> Make sure goals are Specific, Measurable, Achievable, Relevant, and Time-bound.</li> <li><strong>Time Blocking:</strong> Allocate specific times for each task to stay organized and on track.</li></ol> <p>Would you like more tips on any of these steps?</p>",
-            "suggestions": [
-                "How do I prioritize tasks effectively?",
-                "What tools or apps can help me prioritize tasks?"
-            ]
-        },
-        {
-            "prompt": "Steps to publish a e-book with marketing strategy",
-            "response": "<p>To publish an e-book, follow the steps below:</p> <ol><li><strong>Write and format your e-book:</strong> Ensure your content is well-organized, edited, and formatted for digital reading.</li> <li><strong>Choose a publishing platform:</strong> Platforms like Amazon Kindle Direct Publishing (KDP) or Smashwords can help you publish and distribute your e-book.</li> <li><strong>Develop a marketing strategy:</strong> Utilize social media, email newsletters, and book promotion sites to create buzz and reach your target audience.</li> <li><strong>Launch and promote:</strong> Schedule a launch date, gather reviews, and continue promoting through various channels to maintain momentum and drive sales.</li></ol> <p>Do you have a specific topic in mind for your e-book?</p>",
-            "suggestions": [
-                "How do I create an eye-catching e-book cover?",
-                "What are common mistakes to avoid in e-book covers?"
-            ]
-        },
-        {
-            "prompt": "How do I prioritize tasks effectively?",
-            "response": "<p>To stay focused and productive, set daily goals by:</p> <ol><li><strong>Identifying Priorities:</strong> List important tasks based on deadlines or significance.</li> <li><strong>Breaking Down Tasks:</strong> Divide larger tasks into smaller, manageable steps.</li> <li><strong>Setting SMART Goals:</strong> Ensure goals are Specific, Measurable, Achievable, Relevant, and Time-bound. </li> <li><strong>Time Blocking:</strong> Schedule specific times for each task to stay organized.</li></ol> <p> Need more tips on any of these steps? </p>"
-        },
-        {
-            "prompt": "What tools or apps can help me prioritize tasks?",
-            "response": "<p>Here are some tools to help you prioritize tasks effectively:</p> <ol><li><strong>Google Keep:</strong> For simple note-taking and task organization with labels and reminders.</li> <li><strong>Scoro:</strong> A project management tool for streamlining activities and team collaboration.</li> <li><strong>Evernote:</strong> Great for note-taking, to-do lists, and reminders.</li> <li><strong>Todoist:</strong> A powerful task manager for setting priorities and tracking progress.</li></ol> <p>Are you looking for tools to manage a specific type of task or project?</p>"
-        },
-        {
-            "prompt": "How do I create an eye-catching e-book cover?",
-            "response": "<p>Creating an eye-catching e-book cover involves a few key steps:</p> <ol><li><strong>Understand your genre and audience:</strong> Research covers of popular books in your genre to see what appeals to your target readers.</li> <li><strong>Choose the right imagery and colors:</strong> Use high-quality images and a color scheme that reflects the tone and theme of your book.</li> <li><strong>Focus on typography:</strong> Select fonts that are readable and complement the overall design. The title should be prominent and easy to read even in thumbnail size.</li> <li><strong>Use design tools or hire a professional:</strong> Tools like Canva or Adobe Spark can help you create a professional-looking cover. Alternatively, consider hiring a graphic designer for a more polished result.</li></ol> <p>Would you like some tips on where to find good images or fonts for your cover?</p>"
-        },
-        {
-            "prompt": "What are common mistakes to avoid in e-book covers?",
-            "response": "<p>Here are some common mistakes to avoid when designing an e-book cover:</p> <ol><li><strong>Cluttered design:</strong> Overloading the cover with too many elements can make it look messy and unprofessional. Keep it simple and focused.</li> <li><strong>Poor quality images:</strong> Using low-resolution or generic stock images can detract from the overall appeal. Always opt for high-quality, relevant visuals.</li> <li><strong>Unreadable fonts:</strong> Fancy or overly intricate fonts can be hard to read, especially in thumbnail size. Choose clear, legible fonts for the title and author name.</li> <li><strong>Ignoring genre conventions:</strong> Each genre has its own visual cues. Not adhering to these can confuse potential readers about the book’s content.</li> <li><strong>Inconsistent branding:</strong> If you have a series or multiple books, ensure a consistent style across all covers to build a recognizable brand.</li></ol> <p>Would you like any specific advice on designing your cover?</p>"
-        }
-    ],
-    "defaultSuggestions": [
-        "How do I set daily goals in my work day?",
-        "Steps to publish a e-book with marketing strategy"
-    ],
-    "streamingSuggestions": [
+  "defaultPromptResponseData": [
+    {
+      "prompt": "How do I set daily goals in my work day?",
+      "response": "<p>To stay focused and productive, try these steps for setting daily goals:</p> <ol><li><strong>Identify Priorities:</strong> List the most important tasks based on deadlines or significance.</li> <li><strong>Break Down Tasks:</strong> Split larger tasks into smaller, manageable steps.</li> <li><strong>Set SMART Goals:</strong> Make sure goals are Specific, Measurable, Achievable, Relevant, and Time-bound.</li> <li><strong>Time Blocking:</strong> Allocate specific times for each task to stay organized and on track.</li></ol> <p>Would you like more tips on any of these steps?</p>",
+      "suggestions": [
+        "How do I prioritize tasks effectively?",
+        "What tools or apps can help me prioritize tasks?"
+      ]
+    },
+    {
+      "prompt": "Steps to publish a e-book with marketing strategy",
+      "response": "<p>To publish an e-book, follow the steps below:</p> <ol><li><strong>Write and format your e-book:</strong> Ensure your content is well-organized, edited, and formatted for digital reading.</li> <li><strong>Choose a publishing platform:</strong> Platforms like Amazon Kindle Direct Publishing (KDP) or Smashwords can help you publish and distribute your e-book.</li> <li><strong>Develop a marketing strategy:</strong> Utilize social media, email newsletters, and book promotion sites to create buzz and reach your target audience.</li> <li><strong>Launch and promote:</strong> Schedule a launch date, gather reviews, and continue promoting through various channels to maintain momentum and drive sales.</li></ol> <p>Do you have a specific topic in mind for your e-book?</p>",
+      "suggestions": [
+        "How do I create an eye-catching e-book cover?",
+        "What are common mistakes to avoid in e-book covers?"
+      ]
+    },
+    {
+      "prompt": "How do I prioritize tasks effectively?",
+      "response": "<p>To stay focused and productive, set daily goals by:</p> <ol><li><strong>Identifying Priorities:</strong> List important tasks based on deadlines or significance.</li> <li><strong>Breaking Down Tasks:</strong> Divide larger tasks into smaller, manageable steps.</li> <li><strong>Setting SMART Goals:</strong> Ensure goals are Specific, Measurable, Achievable, Relevant, and Time-bound. </li> <li><strong>Time Blocking:</strong> Schedule specific times for each task to stay organized.</li></ol> <p> Need more tips on any of these steps? </p>"
+    },
+    {
+      "prompt": "What tools or apps can help me prioritize tasks?",
+      "response": "<p>Here are some tools to help you prioritize tasks effectively:</p> <ol><li><strong>Google Keep:</strong> For simple note-taking and task organization with labels and reminders.</li> <li><strong>Scoro:</strong> A project management tool for streamlining activities and team collaboration.</li> <li><strong>Evernote:</strong> Great for note-taking, to-do lists, and reminders.</li> <li><strong>Todoist:</strong> A powerful task manager for setting priorities and tracking progress.</li></ol> <p>Are you looking for tools to manage a specific type of task or project?</p>"
+    },
+    {
+      "prompt": "How do I create an eye-catching e-book cover?",
+      "response": "<p>Creating an eye-catching e-book cover involves a few key steps:</p> <ol><li><strong>Understand your genre and audience:</strong> Research covers of popular books in your genre to see what appeals to your target readers.</li> <li><strong>Choose the right imagery and colors:</strong> Use high-quality images and a color scheme that reflects the tone and theme of your book.</li> <li><strong>Focus on typography:</strong> Select fonts that are readable and complement the overall design. The title should be prominent and easy to read even in thumbnail size.</li> <li><strong>Use design tools or hire a professional:</strong> Tools like Canva or Adobe Spark can help you create a professional-looking cover. Alternatively, consider hiring a graphic designer for a more polished result.</li></ol> <p>Would you like some tips on where to find good images or fonts for your cover?</p>"
+    },
+    {
+      "prompt": "What are common mistakes to avoid in e-book covers?",
+      "response": "<p>Here are some common mistakes to avoid when designing an e-book cover:</p> <ol><li><strong>Cluttered design:</strong> Overloading the cover with too many elements can make it look messy and unprofessional. Keep it simple and focused.</li> <li><strong>Poor quality images:</strong> Using low-resolution or generic stock images can detract from the overall appeal. Always opt for high-quality, relevant visuals.</li> <li><strong>Unreadable fonts:</strong> Fancy or overly intricate fonts can be hard to read, especially in thumbnail size. Choose clear, legible fonts for the title and author name.</li> <li><strong>Ignoring genre conventions:</strong> Each genre has its own visual cues. Not adhering to these can confuse potential readers about the book\u2019s content.</li> <li><strong>Inconsistent branding:</strong> If you have a series or multiple books, ensure a consistent style across all covers to build a recognizable brand.</li></ol> <p>Would you like any specific advice on designing your cover?</p>"
+    }
+  ],
+  "defaultSuggestions": [
+    "How do I set daily goals in my work day?",
+    "Steps to publish a e-book with marketing strategy"
+  ],
+  "streamingSuggestions": [
+    "What are the main features of the AI AssistView component?",
+    "What is Markdown and how is it used?"
+  ],
+  "streamingPromptResponseData": [
+    {
+      "prompt": "What are the main features of the AI AssistView component?",
+      "response": "The AI AssistView component offers several powerful features that enhance user interaction:\n\n- **Customizable Views:** Allows for custom templates to be used for banners, prompts, responses, and suggestions.\n- **Streaming Responses:** Provides real-time feedback as data is processed, enhancing immediacy and user engagement.\n- **Interactive Toolbar:** Easily integrates custom toolbar items, such as buttons and inputs, enhancing functionality.\n- **Seamless Integration:** Connects with AI services to provide advanced processing and intelligent responses.",
+      "suggestions": [
+        "How can I customize the appearance of AI AssistView?",
+        "What are the benefits of using Markdown?"
+      ]
+    },
+    {
+      "prompt": "How can I customize the appearance of AI AssistView?",
+      "response": "Customizing AI AssistView enables you to tailor the look and functionality to suit specific needs:\n\n- **Template Customization:** Modify templates for prompts, responses, and more.\n- **CSS Styling:** Apply custom styles to align with your application\u2019s visual theme.\n- **Theme Support:** Utilize built-in themes or create your own for consistent styling.\n- **Banner and Toolbar Configurations:** Adjust content and tools for personalized UI experiences.",
+      "suggestions": [
+        "What customization options are available in AI AssistView?",
+        "Prime number checking C# example?"
+      ]
+    },
+    {
+      "prompt": "What is Markdown and how is it used?",
+      "response": "Markdown is a straightforward syntax used primarily for formatting text documents:\n\n- **Headers:** Create headings with `#`, `##`, `###` for different levels.\n- **Emphasis:** Use `*text*` for italic and `**text**` for bold.\n- **Links and Images:** `[Link](URL)`, `![Alt Text](ImageURL)` to include links and images.\n- **Lists and Code Blocks:** Use `-` for lists and triple backticks ``` for code blocks.\n\nMarkdown\u2019s simplicity and readability make it ideal for writing documentation.",
+      "suggestions": [
+        "What are the benefits of using Markdown?",
+        "What customization options are available in AI AssistView?"
+      ]
+    },
+    {
+      "prompt": "What customization options are available in AI AssistView?",
+      "response": "AI AssistView provides extensive customization options for tailored user interactions:\n\n- **Templates:** Use `<PromptItemTemplate>`, `<ResponseItemTemplate>`, etc., for customized display.\n- **Custom Toolbar Items:** Add buttons and other controls via `AssistViewToolbar`.\n- **Dynamic Content:** Update content based on user actions or external events.\n- **Styling:** Full CSS support for styling individual components and layouts.",
+      "suggestions": [
         "What are the main features of the AI AssistView component?",
-        "What is Markdown and how is it used?"
-    ],
-    "telemetrySuggestions": [
-        "Suggest a 3-day itinerary for Paris",
-        "Find the best budget hotels in Barcelona",
-        "What are the top travel destinations in autumn?"
-    ],
-    "streamingPromptResponseData": [
+        "Generate Fibonacci sequence C# example?"
+      ]
+    },
+    {
+      "prompt": "What are the benefits of using Markdown?",
+      "response": "Markdown provides several benefits, especially in documentation and writing:\n\n- **Ease of Use:** Its syntax is simple and quick to learn, increasing productivity.\n- **Readability:** Plain text format ensures content is easy to read and edit.\n- **Flexibility:** Can be converted to HTML, PDF, and other formats easily.\n- **Collaboration:** Widely supported in various tools for collaborative writing and documentation.",
+      "suggestions": [
+        "Prime number checking C# example?",
+        "Generate Fibonacci sequence C# example?"
+      ]
+    },
+    {
+      "prompt": "Prime number checking C# example?",
+      "response": "<pre><code class=\"csharp language-csharp\">using System;\n\nclass Program\n{\n    static bool IsPrime(int n)\n    {\n        if (n <= 1) return false;\n        for (int i = 2; i <= Math.Sqrt(n); i++)\n            if (n % i == 0) return false;\n        return true;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(IsPrime(11)); // True\n    }\n}\n</code></pre>"
+    },
+    {
+      "prompt": "Generate Fibonacci sequence C# example?",
+      "response": "<pre><code class=\"csharp language-csharp\">using System;\n\nclass Program\n{\n    static void Fibonacci(int n)\n    {\n        int a = 0, b = 1, c;\n        for (int i = 0; i < n; i++)\n        {\n            Console.Write(a + \" \");\n            c = a + b;\n            a = b;\n            b = c;\n        }\n    }\n\n    static void Main()\n    {\n        Fibonacci(10); // 0 1 1 2 3 5 8 13 21 34\n    }\n}\n</code></pre>"
+    }
+  ],
+  "assistantSuggestions": [
+    "How is AI used in everyday life?",
+    "C# console app to manage library books"
+  ],
+  "overviewWeatherSources": [
+    {
+      "title": "Germany weekly climate",
+      "url": "https://example.com/de-climate",
+      "domain": "example.com",
+      "snippet": "Mid-week highs rise sharply across Germany."
+    },
+    {
+      "title": "Japan weekly climate",
+      "url": "https://example.com/jp-climate",
+      "domain": "example.com",
+      "snippet": "Average temperatures stay steady through the week."
+    }
+  ],
+  "overviewWeatherUsage": {
+    "inputTokens": 8200,
+    "outputTokens": 640
+  },
+  "overviewSuggestions": [
+    "How do I plan my day for maximum focus?",
+    "Generate content ideas for my website",
+    "Derive the quadratic formula",
+    "Explain the Fourier transform with its formula",
+    "Draw a CI/CD pipeline as a flowchart",
+    "Draw the states of an online order"
+  ],
+  "overviewPromptResponseData": [
+    {
+      "prompt": "How do I plan my day for maximum focus?",
+      "response": "<p> To achieve maximum focus, try this simple yet powerful daily planning method:</p><ol><li><strong>Start with Your Top 3:</strong> Choose only the 3 most important tasks that will move the needle today.</li><li><strong>Time Block Deep Work:</strong> Schedule your highest focus tasks during your peak energy hours (usually morning).</li><li><strong>Use the 80/20 Rule:</strong> Focus 80% of your time on the 20% of tasks that give the most results.</li><li><strong>Eliminate Distractions:</strong> Block notifications and create a dedicated focus environment.</li><li><strong>End with Review:</strong> Spend 5 minutes at the end of the day reviewing what worked.</li></ol>",
+      "regeneratedResponses": [
+        "<p>Here's another approach to maximize your daily focus:</p><ol><li><strong>Create a Focus Schedule:</strong> Designate specific hours for deep work when you're most alert.</li><li><strong>Use the Pomodoro Technique:</strong> Work in 25-minute intervals with short 5-minute breaks.</li><li><strong>Minimize Meetings:</strong> Batch meetings together to preserve uninterrupted work blocks.</li><li><strong>Set Clear Boundaries:</strong> Communicate your focus times to colleagues and silence notifications.</li><li><strong>Track Your Energy:</strong> Monitor when you perform best and schedule important tasks accordingly.</li></ol>",
+        "<p>Focus optimization through environmental design:</p><ol><li><strong>Optimize Your Workspace:</strong> Design a distraction-free zone with proper lighting and temperature.</li><li><strong>Pre-plan Breaks:</strong> Schedule short walks or activities to recharge mental energy.</li><li><strong>Develop Pre-work Rituals:</strong> Use consistent routines to signal focus time (music, coffee, etc.).</li><li><strong>Use Focus Tools:</strong> Apps like Forest, Focus@Will, or Freedom can help block distractions.</li><li><strong>Review and Repeat:</strong> Analyze what worked this week and replicate successful patterns.</li></ol>",
+        "<p>Cognitive science approach to sustained focus:</p><ol><li><strong>Understand Your Chronotype:</strong> Identify if you're a morning, afternoon, or evening person.</li><li><strong>Apply Task Batching:</strong> Group similar tasks to maintain context and momentum.</li><li><strong>Use the 90-Minute Ultradian Rhythm:</strong> Work in 90-minute blocks aligned with your natural energy cycles.</li><li><strong>Practice Strategic Switching:</strong> Rotate between different types of tasks to maintain engagement.</li><li><strong>Build Recovery Time:</strong> Schedule proper rest to prevent burnout and maintain long-term focus.</li></ol>",
+        "<p>Daily focus framework with measurable outcomes:</p><ol><li><strong>Define Your MVP (Minimum Viable Progress):</strong> Identify the smallest step to achieving your success today.</li><li><strong>Use the 2-Minute Rule:</strong> Start tasks immediately if they take less than 2 minutes.</li><li><strong>Create Accountability:</strong> Share your daily goals with an accountability partner.</li><li><strong>Monitor Your Progress:</strong> Check milestones hourly to maintain momentum and motivation.</li><li><strong>Celebrate Wins:</strong> Acknowledge completed tasks to reinforce focus habits.</li></ol>"
+      ]
+    },
+    {
+      "prompt": "Generate content ideas for my website",
+      "response": "<p>Here are <strong>8 fresh content ideas</strong> for your website:</p><ul><li>How to Plan Your Day for Maximum Focus (Step-by-Step Guide)</li><li>10 Proven Ways to Boost Productivity in 2026</li><li>Best Morning Routines for High Achievers</li><li>Why Most People Fail at Time Management (and How to Fix It)</li><li>7 Simple Habits That Improved My Focus Dramatically</li><li>Ultimate Guide to Building a Distraction-Free Workspace</li><li>Daily vs Weekly Planning: Which One Works Better?</li><li>How to Stay Focused When Working from Home</li></ul><p>Would you like me to expand any of these into a full outline or generate more ideas?</p>",
+      "regeneratedResponses": [
+        "<p><strong>Content Ideas Based on Trending Topics:</strong></p><ul><li>Remote Work Revolution: Setting Up Your Home Office</li><li>The Science Behind Procrastination and How to Beat It</li><li>AI Tools That Can Skyrocket Your Productivity</li><li>Building Resilience: Mental Health in High-Pressure Careers</li><li>Networking Strategies for Introverts</li><li>The Future of Work: Hybrid Models Explained</li><li>Energy Management vs. Time Management</li><li>Creating Sustainable Career Growth Without Burnout</li></ul><p>These align with current reader interests. Which topic resonates most with your audience?</p>",
+        "<p><strong>Comprehensive Content Series Ideas:</strong></p><ul><li>The Complete Guide to Work-Life Balance</li><li>Mastering Your Finances: 30-Day Money Challenge</li><li>Leadership Skills Every Manager Needs in 2026</li><li>The Digital Transformation Handbook for Small Businesses</li><li>Mental Wellness Series: 12 Strategies for Stress Management</li><li>Career Pivot Guide: Changing Paths Mid-Career</li><li>Skill-Building Masterclass: Top 10 In-Demand Skills</li><li>Personal Branding 101: Building Your Professional Presence</li></ul><p>Series content encourages repeat visits. Would you like help developing any of these series?</p>",
+        "<p><strong>Engaging Interactive Content Ideas:</strong></p><ul><li>Productivity Assessment Quizzes: Find Your Work Style</li><li>Interactive Goal-Setting Worksheets</li><li>Time Management Quiz: What's Your Working Style?</li><li>Career Path Selector Tool</li><li>Weekly Challenge Series with Community Participation</li><li>Expert Interview Series with Industry Leaders</li><li>Case Study Breakdowns: Real Success Stories</li><li>Webinar and Video Content Strategy Guide</li></ul><p>Interactive content boosts engagement and time-on-site. Want to implement any of these?</p>",
+        "<p><strong>Data-Driven Content Topics:</strong></p><ul><li>The 2026 Workplace Trends Report</li><li>Survey Results: What Modern Professionals Want</li><li>Benchmarking Guide: How Do You Compare to Peers?</li><li>Industry-Specific Performance Insights</li><li>The ROI of Learning and Development Programs</li><li>Salary Guide: Market Rates by Role and Region</li><li>Consumer Behavior Study: What Actually Drives Success</li><li>Analytics Breakdown: Lessons from 1000+ Interviews</li></ul><p>Data-backed articles build authority. Which industry data would benefit your audience most?</p>"
+      ]
+    }
+  ],
+  "generativeSuggestions": [
+    "What is the weather in New York?",
+    "Can you show smartphone sales by region in a table?"
+  ],
+  "generativeUIPromptResponseData": [
+    {
+      "prompt": "What is the weather in New York?",
+      "blocks": [
         {
-            "prompt": "What are the main features of the AI AssistView component?",
-            "response": "The AI AssistView component offers several powerful features that enhance user interaction:\n\n- **Customizable Views:** Allows for custom templates to be used for banners, prompts, responses, and suggestions.\n- **Streaming Responses:** Provides real-time feedback as data is processed, enhancing immediacy and user engagement.\n- **Interactive Toolbar:** Easily integrates custom toolbar items, such as buttons and inputs, enhancing functionality.\n- **Seamless Integration:** Connects with AI services to provide advanced processing and intelligent responses.",
-            "suggestions": [ "How can I customize the appearance of AI AssistView?", "What are the benefits of using Markdown?" ]
+          "blockType": "text",
+          "content": "Here is the current weather forecast for your location:"
         },
         {
-            "prompt": "How can I customize the appearance of AI AssistView?",
-            "response": "Customizing AI AssistView enables you to tailor the look and functionality to suit specific needs:\n\n- **Template Customization:** Modify templates for prompts, responses, and more.\n- **CSS Styling:** Apply custom styles to align with your application’s visual theme.\n- **Theme Support:** Utilize built-in themes or create your own for consistent styling.\n- **Banner and Toolbar Configurations:** Adjust content and tools for personalized UI experiences.",
-            "suggestions": [ "What customization options are available in AI AssistView?", "Prime number checking C# example?" ]
+          "blockType": "tool",
+          "toolName": "weather-card"
         },
         {
-            "prompt": "What is Markdown and how is it used?",
-            "response": "Markdown is a straightforward syntax used primarily for formatting text documents:\n\n- **Headers:** Create headings with `#`, `##`, `###` for different levels.\n- **Emphasis:** Use `*text*` for italic and `**text**` for bold.\n- **Links and Images:** `[Link](URL)`, `![Alt Text](ImageURL)` to include links and images.\n- **Lists and Code Blocks:** Use `-` for lists and triple backticks ``` for code blocks.\n\nMarkdown’s simplicity and readability make it ideal for writing documentation.",
-            "suggestions": [ "What are the benefits of using Markdown?", "What customization options are available in AI AssistView?" ]
-        },
-        {
-            "prompt": "What customization options are available in AI AssistView?",
-            "response": "AI AssistView provides extensive customization options for tailored user interactions:\n\n- **Templates:** Use `<PromptItemTemplate>`, `<ResponseItemTemplate>`, etc., for customized display.\n- **Custom Toolbar Items:** Add buttons and other controls via `AssistViewToolbar`.\n- **Dynamic Content:** Update content based on user actions or external events.\n- **Styling:** Full CSS support for styling individual components and layouts.",
-            "suggestions": [ "What are the main features of the AI AssistView component?", "Generate Fibonacci sequence C# example?" ]
-        },
-        {
-            "prompt": "What are the benefits of using Markdown?",
-            "response": "Markdown provides several benefits, especially in documentation and writing:\n\n- **Ease of Use:** Its syntax is simple and quick to learn, increasing productivity.\n- **Readability:** Plain text format ensures content is easy to read and edit.\n- **Flexibility:** Can be converted to HTML, PDF, and other formats easily.\n- **Collaboration:** Widely supported in various tools for collaborative writing and documentation.",
-            "suggestions": ["Prime number checking C# example?", "Generate Fibonacci sequence C# example?"]
-        },
-        {
-            "prompt": "Prime number checking C# example?",
-            "response": "<pre><code class=\"csharp language-csharp\">using System;\n\nclass Program\n{\n    static bool IsPrime(int n)\n    {\n        if (n <= 1) return false;\n        for (int i = 2; i <= Math.Sqrt(n); i++)\n            if (n % i == 0) return false;\n        return true;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(IsPrime(11)); // True\n    }\n}\n</code></pre>"
-        },
-        {
-            "prompt": "Generate Fibonacci sequence C# example?",
-            "response": "<pre><code class=\"csharp language-csharp\">using System;\n\nclass Program\n{\n    static void Fibonacci(int n)\n    {\n        int a = 0, b = 1, c;\n        for (int i = 0; i < n; i++)\n        {\n            Console.Write(a + \" \");\n            c = a + b;\n            a = b;\n            b = c;\n        }\n    }\n\n    static void Main()\n    {\n        Fibonacci(10); // 0 1 1 2 3 5 8 13 21 34\n    }\n}\n</code></pre>"
+          "blockType": "text",
+          "content": "**Scattered Showers Expected** with temperatures ranging from **1\u00b0C to -4\u00b0C**. There is a **100% chance of snow**, so it's recommended to bundle up and exercise caution if traveling. The weather system is expected to continue throughout the day with moderate precipitation."
         }
-    ],
-    "assistantSuggestions": [
+      ]
+    },
+    {
+      "prompt": "How do smartphone sales perform across regions?",
+      "blocks": [
+        {
+          "blockType": "text",
+          "content": "**Smartphone Sales Performance Comparison**<p>Smartphone sales delivery performance shows high variation when compared across different regions.</p>"
+        },
+        {
+          "blockType": "tool",
+          "toolName": "sales-grid",
+          "props": {
+            "gridData": [
+              {
+                "Region": "North America",
+                "Sales": 21,
+                "Growth": "8.5",
+                "Status": "On Track"
+              },
+              {
+                "Region": "Europe",
+                "Sales": 24,
+                "Growth": "14.2",
+                "Status": "Exceeding"
+              },
+              {
+                "Region": "Asia Pacific",
+                "Sales": 36,
+                "Growth": "50.0",
+                "Status": "Exceeding"
+              },
+              {
+                "Region": "Latin America",
+                "Sales": 38,
+                "Growth": "5.5",
+                "Status": "On Track"
+              },
+              {
+                "Region": "Middle East",
+                "Sales": 54,
+                "Growth": "42.1",
+                "Status": "Exceeding"
+              },
+              {
+                "Region": "Africa",
+                "Sales": 57,
+                "Growth": "5.5",
+                "Status": "On Track"
+              },
+              {
+                "Region": "Oceania",
+                "Sales": 70,
+                "Growth": "22.8",
+                "Status": "Exceeding"
+              },
+              {
+                "Region": "Central Asia",
+                "Sales": 65,
+                "Growth": "-7.1",
+                "Status": "Below Target"
+              }
+            ]
+          }
+        },
+        {
+          "blockType": "text",
+          "content": "**Key Insights:** The smartphone market analysis identified performance differences across these regions, with high instability in business operations, inconsistent performance results, and a lack of improvement in overall service delivery."
+        }
+      ]
+    },
+    {
+      "prompt": "What are France's GDP growth trends?",
+      "blocks": [
+        {
+          "blockType": "text",
+          "content": "**GDP Growth and Economic Contribution Analysis**<br/>The chart visualizes how different economic sectors contribute to overall GDP performance. It highlights the variations in consumption, investment, trade, and overall economic growth trends."
+        },
+        {
+          "blockType": "tool",
+          "toolName": "chart-tool",
+          "props": {
+            "privateConsumptionData": [
+              {
+                "x": "2005",
+                "y": 1.2
+              },
+              {
+                "x": "2006",
+                "y": 1
+              },
+              {
+                "x": "2007",
+                "y": 1
+              },
+              {
+                "x": "2008",
+                "y": 0.25
+              },
+              {
+                "x": "2009",
+                "y": 0.1
+              },
+              {
+                "x": "2010",
+                "y": 1
+              },
+              {
+                "x": "2011",
+                "y": 0.1
+              },
+              {
+                "x": "2012",
+                "y": -0.25
+              },
+              {
+                "x": "2013",
+                "y": 0.25
+              },
+              {
+                "x": "2014",
+                "y": 0.6
+              },
+              {
+                "x": "2015",
+                "y": 0.9
+              }
+            ],
+            "governmentConsumptionData": [
+              {
+                "x": "2005",
+                "y": 0.5
+              },
+              {
+                "x": "2006",
+                "y": 0.5
+              },
+              {
+                "x": "2007",
+                "y": 0.5
+              },
+              {
+                "x": "2008",
+                "y": 0.35
+              },
+              {
+                "x": "2009",
+                "y": 0.9
+              },
+              {
+                "x": "2010",
+                "y": 0.5
+              },
+              {
+                "x": "2011",
+                "y": 0.25
+              },
+              {
+                "x": "2012",
+                "y": -0.5
+              },
+              {
+                "x": "2013",
+                "y": 0.5
+              },
+              {
+                "x": "2014",
+                "y": 0.6
+              },
+              {
+                "x": "2015",
+                "y": 0.5
+              }
+            ],
+            "investmentData": [
+              {
+                "x": "2005",
+                "y": 0.7
+              },
+              {
+                "x": "2006",
+                "y": 1.4
+              },
+              {
+                "x": "2007",
+                "y": 1.5
+              },
+              {
+                "x": "2008",
+                "y": 0.35
+              },
+              {
+                "x": "2009",
+                "y": -2.7
+              },
+              {
+                "x": "2010",
+                "y": 0.5
+              },
+              {
+                "x": "2011",
+                "y": 0.25
+              },
+              {
+                "x": "2012",
+                "y": -0.1
+              },
+              {
+                "x": "2013",
+                "y": -0.3
+              },
+              {
+                "x": "2014",
+                "y": -0.6
+              },
+              {
+                "x": "2015",
+                "y": 0
+              }
+            ],
+            "foreignTradeData": [
+              {
+                "x": "2005",
+                "y": -0.8
+              },
+              {
+                "x": "2006",
+                "y": 0
+              },
+              {
+                "x": "2007",
+                "y": -1
+              },
+              {
+                "x": "2008",
+                "y": -0.35
+              },
+              {
+                "x": "2009",
+                "y": -0.3
+              },
+              {
+                "x": "2010",
+                "y": -0.5
+              },
+              {
+                "x": "2011",
+                "y": 0
+              },
+              {
+                "x": "2012",
+                "y": -0.4
+              },
+              {
+                "x": "2013",
+                "y": 0
+              },
+              {
+                "x": "2014",
+                "y": -0.6
+              },
+              {
+                "x": "2015",
+                "y": -0.3
+              }
+            ],
+            "gdpData": [
+              {
+                "x": "2005",
+                "y": 1.5
+              },
+              {
+                "x": "2006",
+                "y": 2.3
+              },
+              {
+                "x": "2007",
+                "y": 2
+              },
+              {
+                "x": "2008",
+                "y": 0.1
+              },
+              {
+                "x": "2009",
+                "y": -2.7
+              },
+              {
+                "x": "2010",
+                "y": 1.8
+              },
+              {
+                "x": "2011",
+                "y": 2
+              },
+              {
+                "x": "2012",
+                "y": 0.4
+              },
+              {
+                "x": "2013",
+                "y": 0.9
+              },
+              {
+                "x": "2014",
+                "y": 0.4
+              },
+              {
+                "x": "2015",
+                "y": 1.3
+              }
+            ]
+          }
+        },
+        {
+          "blockType": "text",
+          "content": "The data shows noticeable fluctuations in overall GDP growth, with private and government consumption contributing positively across most periods. Investment displays higher volatility compared to other sectors, while foreign trade remains relatively negative throughout. Overall, the chart indicates periods of slowdown followed by gradual economic recovery and stabilization."
+        }
+      ]
+    }
+  ],
+  "notionSuggestions": [
+    "Summarize this page",
+    "Translate this page",
+    "Analyze for insights",
+    "Create a task tracker"
+  ],
+  "notionPromptResponseData": [
+    {
+      "prompt": "Summarize this page",
+      "response": "<p>This page contains comprehensive information about productivity and time management strategies. Key sections include:</p><ul><li>Daily goal setting methodologies</li><li>Content generation ideas for online presence</li><li>Focus optimization techniques</li><li>Workplace productivity trends</li></ul><p>The content emphasizes practical approaches to achieving sustained focus and delivering quality work through strategic planning and environmental optimization.</p>"
+    },
+    {
+      "prompt": "Translate this page",
+      "response": "<p>Translation feature is available for converting content to multiple languages. Select your target language and the content will be automatically translated while preserving formatting and structure.</p>"
+    },
+    {
+      "prompt": "Analyze for insights",
+      "response": "<p>Analysis reveals key patterns in productivity methodologies: focus management appears across 60% of topics, time blocking strategies are mentioned consistently, and environmental factors play a crucial role in success. Implementation of suggested frameworks could improve productivity by 30-40%.</p>"
+    },
+    {
+      "prompt": "Create a task tracker",
+      "response": "<p>Task tracker created with the following features:</p><ul><li>Daily task organization</li><li>Priority levels (High, Medium, Low)</li><li>Time estimates for each task</li><li>Progress tracking and completion markers</li><li>Recurring task templates</li><li>Performance analytics</li></ul><p>Your task tracker is ready to use and can be customized based on your workflow preferences.</p>"
+    }
+  ],
+  "claudeSuggestions": [
+    "What can Claude help with?",
+    "Explain this code"
+  ],
+  "claudePromptResponseData": [
+    {
+      "prompt": "What can Claude help with?",
+      "response": "<p>Claude is an AI assistant that can help with a wide range of tasks:</p><ul><li><strong>Writing:</strong> Essays, emails, creative content, and documentation</li><li><strong>Analysis:</strong> Summarizing documents, extracting key information, and data interpretation</li><li><strong>Programming:</strong> Code review, debugging, and writing code snippets</li><li><strong>Research:</strong> Gathering information, synthesizing data, and explaining complex topics</li><li><strong>Problem-solving:</strong> Brainstorming solutions and working through challenges</li><li><strong>Learning:</strong> Explaining concepts, tutoring, and educational support</li></ul><p>Claude aims to be helpful, harmless, and honest in all interactions.</p>"
+    },
+    {
+      "prompt": "Explain this code",
+      "response": "<p>Please provide the code snippet you'd like me to explain. I can help clarify:</p><ul><li>What the code does and its purpose</li><li>How specific functions or methods work</li><li>The logic flow and control structures</li><li>Best practices and potential improvements</li><li>Common patterns and design principles</li></ul><p>You can share code in any popular programming language, and I'll provide a clear, detailed explanation.</p>"
+    }
+  ],
+  "geminiSuggestions": [
+    "What is Gemini?",
+    "Tell me about your capabilities"
+  ],
+  "geminiPromptResponseData": [
+    {
+      "prompt": "What is Gemini?",
+      "response": "<p>Gemini is a family of multimodal AI models developed by Google DeepMind. Key features include:</p><ul><li><strong>Multimodal:</strong> Processes text, images, audio, and video</li><li><strong>Advanced Reasoning:</strong> Strong performance on complex analytical tasks</li><li><strong>Multiple Versions:</strong> Available in different sizes (Ultra, Pro, Nano) for various use cases</li><li><strong>Integration:</strong> Powers Google's AI features and third-party applications</li><li><strong>Safety:</strong> Built with responsible AI practices and safety measures</li></ul><p>Gemini represents the latest advancement in AI technology with improved understanding and generation capabilities.</p>"
+    },
+    {
+      "prompt": "Tell me about your capabilities",
+      "response": "<p>Gemini's capabilities include:</p><ul><li><strong>Language Understanding:</strong> Comprehensive comprehension of natural language across many languages</li><li><strong>Image Recognition:</strong> Advanced analysis and understanding of visual content</li><li><strong>Code Generation:</strong> Writing and debugging code in multiple programming languages</li><li><strong>Reasoning:</strong> Complex problem-solving and logical analysis</li><li><strong>Creative Tasks:</strong> Generating creative content, brainstorming, and ideation</li><li><strong>Information Synthesis:</strong> Combining information from multiple sources</li><li><strong>Real-time Processing:</strong> Handling current information and live data</li></ul><p>Gemini is designed to be versatile and powerful across diverse applications.</p>"
+    }
+  ],
+  "modelIcons": {
+    "Auto": "e-icons e-assistview-icon",
+    "Sonet 4.6": "model-sonet",
+    "Opus 4.6": "model-opus",
+    "Gemini 3.1 Pro": "model-gemini",
+    "GPT 5.2": "model-gpt"
+  },
+  "iconMapByIndex": {
+    "0": "e-icons e-collapse-2",
+    "1": "e-icons e-translate",
+    "2": "e-icons e-search",
+    "3": "e-icons e-changes-track"
+  },
+  "assistantResponses": [
+    {
+      "prompt": "How is AI used in everyday life?",
+      "response": "<p>AI is integrated into many aspects of daily life. Common examples include:</p><ol><li><strong>Voice Assistants:</strong> Technologies like Siri and Alexa</li><li><strong>Recommendation Systems:</strong> Personalized suggestions on Netflix and YouTube</li><li><strong>Email Filtering:</strong> Spam detection in email services</li><li><strong>Navigation:</strong> Route optimization in Google Maps</li><li><strong>Smart Home:</strong> Automated devices and appliances</li></ol>",
+      "suggestions": [
+        "C# console app to manage library books",
+        "What are the benefits of using AI?"
+      ]
+    },
+    {
+      "prompt": "What are the benefits of using AI?",
+      "response": "<p>Artificial Intelligence (AI) is revolutionizing the way we live, work, and interact with the world. Here are the key benefits of using AI:</p><ol><li><strong>Automation of Repetitive Tasks:</strong> AI automates routine tasks, increasing efficiency and allowing humans to focus on creative and strategic work</li><li><strong>Enhanced Decision-Making:</strong> AI analyzes large datasets to uncover patterns and insights, supporting better decisions in fields like finance, healthcare, and logistics</li><li><strong>Personalization and Customer Experience:</strong> AI tailors experiences to individual users, improving satisfaction through personalized recommendations and services</li><li><strong>Healthcare Advancements:</strong> AI improves diagnostics, treatment planning, and patient monitoring, enabling early disease detection and personalized medicine</li><li><strong>Increased Productivity and Cost Savings:</strong> By optimizing processes and reducing errors, AI boosts productivity and lowers operational costs</li><li><strong>Real-Time Data Processing:</strong> AI processes data in real time, enabling instant responses in areas like fraud detection, autonomous vehicles, and emergency services</li><li><strong>Accessibility and Inclusion:</strong> AI-powered tools support people with disabilities through speech-to-text, real-time translation, and assistive technologies</li><li><strong>Innovation and Scientific Discovery:</strong> AI accelerates research in fields like climate science, genomics, and space exploration by handling complex computations</li><li><strong>Improved Safety and Security:</strong> AI enhances security through surveillance, threat detection, and predictive maintenance in industrial environments</li><li><strong>Economic Growth and Job Creation:</strong> AI creates new roles in development, data science, and ethics, while fostering innovation and entrepreneurship</li><li><strong>Environmental Sustainability:</strong> AI supports sustainability by optimizing energy use, improving agriculture, and guiding conservation efforts</li><li><strong>Creative and Artistic Expression:</strong> AI contributes to the arts by generating music, visual art, and literature, opening new creative possibilities</li></ol><p>In conclusion, AI offers transformative benefits across industries and society. When used responsibly, it can enhance human capabilities, solve complex problems, and drive progress in countless areas.</p>",
+      "suggestions": [
+        "What are the risks or challenges of AI?",
+        "C# console app to manage library books"
+      ]
+    },
+    {
+      "prompt": "What are the risks or challenges of AI?",
+      "response": "<p>While AI has many benefits, it also presents challenges such as:</p><ol><li><strong>Bias:</strong> AI can reflect and amplify biases in training data</li><li><strong>Privacy:</strong> AI systems often rely on large amounts of personal data</li><li><strong>Job Displacement:</strong> Automation may replace certain human jobs</li></ol>",
+      "suggestions": [
         "How is AI used in everyday life?",
         "C# console app to manage library books"
-    ],
-    "overviewSuggestions": [
-        "How do I plan my day for maximum focus?",
-        "Generate content ideas for my website"
-    ],
-    "overviewPromptResponseData": [
-        {
-            "prompt": "How do I plan my day for maximum focus?",
-            "response": "<p> To achieve maximum focus, try this simple yet powerful daily planning method:</p><ol><li><strong>Start with Your Top 3:</strong> Choose only the 3 most important tasks that will move the needle today.</li><li><strong>Time Block Deep Work:</strong> Schedule your highest focus tasks during your peak energy hours (usually morning).</li><li><strong>Use the 80/20 Rule:</strong> Focus 80% of your time on the 20% of tasks that give the most results.</li><li><strong>Eliminate Distractions:</strong> Block notifications and create a dedicated focus environment.</li><li><strong>End with Review:</strong> Spend 5 minutes at the end of the day reviewing what worked.</li></ol>",
-            "regeneratedResponses": [
-                "<p>Here's another approach to maximize your daily focus:</p><ol><li><strong>Create a Focus Schedule:</strong> Designate specific hours for deep work when you're most alert.</li><li><strong>Use the Pomodoro Technique:</strong> Work in 25-minute intervals with short 5-minute breaks.</li><li><strong>Minimize Meetings:</strong> Batch meetings together to preserve uninterrupted work blocks.</li><li><strong>Set Clear Boundaries:</strong> Communicate your focus times to colleagues and silence notifications.</li><li><strong>Track Your Energy:</strong> Monitor when you perform best and schedule important tasks accordingly.</li></ol>",
-                "<p>Focus optimization through environmental design:</p><ol><li><strong>Optimize Your Workspace:</strong> Design a distraction-free zone with proper lighting and temperature.</li><li><strong>Pre-plan Breaks:</strong> Schedule short walks or activities to recharge mental energy.</li><li><strong>Develop Pre-work Rituals:</strong> Use consistent routines to signal focus time (music, coffee, etc.).</li><li><strong>Use Focus Tools:</strong> Apps like Forest, Focus@Will, or Freedom can help block distractions.</li><li><strong>Review and Repeat:</strong> Analyze what worked this week and replicate successful patterns.</li></ol>",
-                "<p>Cognitive science approach to sustained focus:</p><ol><li><strong>Understand Your Chronotype:</strong> Identify if you're a morning, afternoon, or evening person.</li><li><strong>Apply Task Batching:</strong> Group similar tasks to maintain context and momentum.</li><li><strong>Use the 90-Minute Ultradian Rhythm:</strong> Work in 90-minute blocks aligned with your natural energy cycles.</li><li><strong>Practice Strategic Switching:</strong> Rotate between different types of tasks to maintain engagement.</li><li><strong>Build Recovery Time:</strong> Schedule proper rest to prevent burnout and maintain long-term focus.</li></ol>",
-                "<p>Daily focus framework with measurable outcomes:</p><ol><li><strong>Define Your MVP (Minimum Viable Progress):</strong> Identify the smallest step to achieving your success today.</li><li><strong>Use the 2-Minute Rule:</strong> Start tasks immediately if they take less than 2 minutes.</li><li><strong>Create Accountability:</strong> Share your daily goals with an accountability partner.</li><li><strong>Monitor Your Progress:</strong> Check milestones hourly to maintain momentum and motivation.</li><li><strong>Celebrate Wins:</strong> Acknowledge completed tasks to reinforce focus habits.</li></ol>"
-            ]
-        },
-        {
-            "prompt": "Generate content ideas for my website",
-            "response": "<p>Here are <strong>8 fresh content ideas</strong> for your website:</p><ul><li>How to Plan Your Day for Maximum Focus (Step-by-Step Guide)</li><li>10 Proven Ways to Boost Productivity in 2026</li><li>Best Morning Routines for High Achievers</li><li>Why Most People Fail at Time Management (and How to Fix It)</li><li>7 Simple Habits That Improved My Focus Dramatically</li><li>Ultimate Guide to Building a Distraction-Free Workspace</li><li>Daily vs Weekly Planning: Which One Works Better?</li><li>How to Stay Focused When Working from Home</li></ul><p>Would you like me to expand any of these into a full outline or generate more ideas?</p>",
-            "regeneratedResponses": [
-                "<p><strong>Content Ideas Based on Trending Topics:</strong></p><ul><li>Remote Work Revolution: Setting Up Your Home Office</li><li>The Science Behind Procrastination and How to Beat It</li><li>AI Tools That Can Skyrocket Your Productivity</li><li>Building Resilience: Mental Health in High-Pressure Careers</li><li>Networking Strategies for Introverts</li><li>The Future of Work: Hybrid Models Explained</li><li>Energy Management vs. Time Management</li><li>Creating Sustainable Career Growth Without Burnout</li></ul><p>These align with current reader interests. Which topic resonates most with your audience?</p>",
-                "<p><strong>Comprehensive Content Series Ideas:</strong></p><ul><li>The Complete Guide to Work-Life Balance</li><li>Mastering Your Finances: 30-Day Money Challenge</li><li>Leadership Skills Every Manager Needs in 2026</li><li>The Digital Transformation Handbook for Small Businesses</li><li>Mental Wellness Series: 12 Strategies for Stress Management</li><li>Career Pivot Guide: Changing Paths Mid-Career</li><li>Skill-Building Masterclass: Top 10 In-Demand Skills</li><li>Personal Branding 101: Building Your Professional Presence</li></ul><p>Series content encourages repeat visits. Would you like help developing any of these series?</p>",
-                "<p><strong>Engaging Interactive Content Ideas:</strong></p><ul><li>Productivity Assessment Quizzes: Find Your Work Style</li><li>Interactive Goal-Setting Worksheets</li><li>Time Management Quiz: What's Your Working Style?</li><li>Career Path Selector Tool</li><li>Weekly Challenge Series with Community Participation</li><li>Expert Interview Series with Industry Leaders</li><li>Case Study Breakdowns: Real Success Stories</li><li>Webinar and Video Content Strategy Guide</li></ul><p>Interactive content boosts engagement and time-on-site. Want to implement any of these?</p>",
-                "<p><strong>Data-Driven Content Topics:</strong></p><ul><li>The 2026 Workplace Trends Report</li><li>Survey Results: What Modern Professionals Want</li><li>Benchmarking Guide: How Do You Compare to Peers?</li><li>Industry-Specific Performance Insights</li><li>The ROI of Learning and Development Programs</li><li>Salary Guide: Market Rates by Role and Region</li><li>Consumer Behavior Study: What Actually Drives Success</li><li>Analytics Breakdown: Lessons from 1000+ Interviews</li></ul><p>Data-backed articles build authority. Which industry data would benefit your audience most?</p>"
-            ]
-        }
-    ],
-    "generativeSuggestions": [
-        "What is the weather in New York?",
-        "Can you show smartphone sales by region in a table?"
-    ],
-    "generativeUIPromptResponseData": [
-        {
-            "prompt": "What is the weather in New York?",
-            "blocks": [
-                {
-                    "blockType": "text",
-                    "content": "Here is the current weather forecast for your location:"
-                },
-                {
-                    "blockType": "tool",
-                    "toolName": "weather-card"
-                },
-                {
-                    "blockType": "text",
-                    "content": "**Scattered Showers Expected** with temperatures ranging from **1°C to -4°C**. There is a **100% chance of snow**, so it's recommended to bundle up and exercise caution if traveling. The weather system is expected to continue throughout the day with moderate precipitation."
-                }
-            ]
-        },
-        {
-            "prompt": "How do smartphone sales perform across regions?",
-            "blocks": [
-                {
-                    "blockType": "text",
-                    "content": "**Smartphone Sales Performance Comparison**<p>Smartphone sales delivery performance shows high variation when compared across different regions.</p>"
-                },
-                {
-                    "blockType": "tool",
-                    "toolName": "sales-grid",
-                    "props": {
-                        "gridData": [
-                            {"Region": "North America", "Sales": 21, "Growth": "8.5", "Status": "On Track"},
-                            {"Region": "Europe", "Sales": 24, "Growth": "14.2", "Status": "Exceeding"},
-                            {"Region": "Asia Pacific", "Sales": 36, "Growth": "50.0", "Status": "Exceeding"},
-                            {"Region": "Latin America", "Sales": 38, "Growth": "5.5", "Status": "On Track"},
-                            {"Region": "Middle East", "Sales": 54, "Growth": "42.1", "Status": "Exceeding"},
-                            {"Region": "Africa", "Sales": 57, "Growth": "5.5", "Status": "On Track"},
-                            {"Region": "Oceania", "Sales": 70, "Growth": "22.8", "Status": "Exceeding"},
-                            {"Region": "Central Asia", "Sales": 65, "Growth": "-7.1", "Status": "Below Target"}
-                        ]
-                    }
-                },
-                {
-                    "blockType": "text",
-                    "content": "**Key Insights:** The smartphone market analysis identified performance differences across these regions, with high instability in business operations, inconsistent performance results, and a lack of improvement in overall service delivery."
-                }
-            ]
-        },
-        {
-            "prompt": "What are France's GDP growth trends?",
-            "blocks": [
-                {
-                    "blockType": "text",
-                    "content": "**GDP Growth and Economic Contribution Analysis**<br/>The chart visualizes how different economic sectors contribute to overall GDP performance. It highlights the variations in consumption, investment, trade, and overall economic growth trends."
-                },
-                {
-                    "blockType": "tool",
-                    "toolName": "chart-tool",
-                    "props": {
-                        "privateConsumptionData": [
-                            {"x": "2005", "y": 1.2}, {"x": "2006", "y": 1},
-                            {"x": "2007", "y": 1}, {"x": "2008", "y": 0.25},
-                            {"x": "2009", "y": 0.1}, {"x": "2010", "y": 1},
-                            {"x": "2011", "y": 0.1}, {"x": "2012", "y": -0.25},
-                            {"x": "2013", "y": 0.25}, {"x": "2014", "y": 0.6},
-                            {"x": "2015", "y": 0.9}
-                        ],
-                        "governmentConsumptionData": [
-                            {"x": "2005", "y": 0.5}, {"x": "2006", "y": 0.5},
-                            {"x": "2007", "y": 0.5}, {"x": "2008", "y": 0.35},
-                            {"x": "2009", "y": 0.9}, {"x": "2010", "y": 0.5},
-                            {"x": "2011", "y": 0.25}, {"x": "2012", "y": -0.5},
-                            {"x": "2013", "y": 0.5}, {"x": "2014", "y": 0.6},
-                            {"x": "2015", "y": 0.5}
-                        ],
-                        "investmentData": [
-                            {"x": "2005", "y": 0.7}, {"x": "2006", "y": 1.4},
-                            {"x": "2007", "y": 1.5}, {"x": "2008", "y": 0.35},
-                            {"x": "2009", "y": -2.7}, {"x": "2010", "y": 0.5},
-                            {"x": "2011", "y": 0.25}, {"x": "2012", "y": -0.1},
-                            {"x": "2013", "y": -0.3}, {"x": "2014", "y": -0.6},
-                            {"x": "2015", "y": 0}
-                        ],
-                        "foreignTradeData": [
-                            {"x": "2005", "y": -0.8}, {"x": "2006", "y": 0},
-                            {"x": "2007", "y": -1}, {"x": "2008", "y": -0.35},
-                            {"x": "2009", "y": -0.3}, {"x": "2010", "y": -0.5},
-                            {"x": "2011", "y": 0}, {"x": "2012", "y": -0.4},
-                            {"x": "2013", "y": 0}, {"x": "2014", "y": -0.6},
-                            {"x": "2015", "y": -0.3}
-                        ],
-                        "gdpData": [
-                            {"x": "2005", "y": 1.5}, {"x": "2006", "y": 2.3},
-                            {"x": "2007", "y": 2}, {"x": "2008", "y": 0.1},
-                            {"x": "2009", "y": -2.7}, {"x": "2010", "y": 1.8},
-                            {"x": "2011", "y": 2}, {"x": "2012", "y": 0.4},
-                            {"x": "2013", "y": 0.9}, {"x": "2014", "y": 0.4},
-                            {"x": "2015", "y": 1.3}
-                        ]
-                    }
-                },
-                {
-                    "blockType": "text",
-                    "content": "The data shows noticeable fluctuations in overall GDP growth, with private and government consumption contributing positively across most periods. Investment displays higher volatility compared to other sectors, while foreign trade remains relatively negative throughout. Overall, the chart indicates periods of slowdown followed by gradual economic recovery and stabilization."
-                }
-            ]
-        }
-    ],
-    "notionSuggestions": [
-        "Summarize this page",
-        "Translate this page",
-        "Analyze for insights",
-        "Create a task tracker"
-    ],
-    "notionPromptResponseData": [
-        {
-            "prompt": "Summarize this page",
-            "response": "<p>This page contains comprehensive information about productivity and time management strategies. Key sections include:</p><ul><li>Daily goal setting methodologies</li><li>Content generation ideas for online presence</li><li>Focus optimization techniques</li><li>Workplace productivity trends</li></ul><p>The content emphasizes practical approaches to achieving sustained focus and delivering quality work through strategic planning and environmental optimization.</p>"
-        },
-        {
-            "prompt": "Translate this page",
-            "response": "<p>Translation feature is available for converting content to multiple languages. Select your target language and the content will be automatically translated while preserving formatting and structure.</p>"
-        },
-        {
-            "prompt": "Analyze for insights",
-            "response": "<p>Analysis reveals key patterns in productivity methodologies: focus management appears across 60% of topics, time blocking strategies are mentioned consistently, and environmental factors play a crucial role in success. Implementation of suggested frameworks could improve productivity by 30-40%.</p>"
-        },
-        {
-            "prompt": "Create a task tracker",
-            "response": "<p>Task tracker created with the following features:</p><ul><li>Daily task organization</li><li>Priority levels (High, Medium, Low)</li><li>Time estimates for each task</li><li>Progress tracking and completion markers</li><li>Recurring task templates</li><li>Performance analytics</li></ul><p>Your task tracker is ready to use and can be customized based on your workflow preferences.</p>"
-        }
-    ],
-    "claudeSuggestions": [
-        "What can Claude help with?",
-        "Explain this code"
-    ],
-    "claudePromptResponseData": [
-        {
-            "prompt": "What can Claude help with?",
-            "response": "<p>Claude is an AI assistant that can help with a wide range of tasks:</p><ul><li><strong>Writing:</strong> Essays, emails, creative content, and documentation</li><li><strong>Analysis:</strong> Summarizing documents, extracting key information, and data interpretation</li><li><strong>Programming:</strong> Code review, debugging, and writing code snippets</li><li><strong>Research:</strong> Gathering information, synthesizing data, and explaining complex topics</li><li><strong>Problem-solving:</strong> Brainstorming solutions and working through challenges</li><li><strong>Learning:</strong> Explaining concepts, tutoring, and educational support</li></ul><p>Claude aims to be helpful, harmless, and honest in all interactions.</p>"
-        },
-        {
-            "prompt": "Explain this code",
-            "response": "<p>Please provide the code snippet you'd like me to explain. I can help clarify:</p><ul><li>What the code does and its purpose</li><li>How specific functions or methods work</li><li>The logic flow and control structures</li><li>Best practices and potential improvements</li><li>Common patterns and design principles</li></ul><p>You can share code in any popular programming language, and I'll provide a clear, detailed explanation.</p>"
-        }
-    ],
-    "geminiSuggestions": [
-        "What is Gemini?",
-        "Tell me about your capabilities"
-    ],
-    "geminiPromptResponseData": [
-        {
-            "prompt": "What is Gemini?",
-            "response": "<p>Gemini is a family of multimodal AI models developed by Google DeepMind. Key features include:</p><ul><li><strong>Multimodal:</strong> Processes text, images, audio, and video</li><li><strong>Advanced Reasoning:</strong> Strong performance on complex analytical tasks</li><li><strong>Multiple Versions:</strong> Available in different sizes (Ultra, Pro, Nano) for various use cases</li><li><strong>Integration:</strong> Powers Google's AI features and third-party applications</li><li><strong>Safety:</strong> Built with responsible AI practices and safety measures</li></ul><p>Gemini represents the latest advancement in AI technology with improved understanding and generation capabilities.</p>"
-        },
-        {
-            "prompt": "Tell me about your capabilities",
-            "response": "<p>Gemini's capabilities include:</p><ul><li><strong>Language Understanding:</strong> Comprehensive comprehension of natural language across many languages</li><li><strong>Image Recognition:</strong> Advanced analysis and understanding of visual content</li><li><strong>Code Generation:</strong> Writing and debugging code in multiple programming languages</li><li><strong>Reasoning:</strong> Complex problem-solving and logical analysis</li><li><strong>Creative Tasks:</strong> Generating creative content, brainstorming, and ideation</li><li><strong>Information Synthesis:</strong> Combining information from multiple sources</li><li><strong>Real-time Processing:</strong> Handling current information and live data</li></ul><p>Gemini is designed to be versatile and powerful across diverse applications.</p>"
-        }
-    ],
-    "modelIcons": {
-        "Auto": "e-icons e-assistview-icon",
-        "Sonet 4.6": "model-sonet",
-        "Opus 4.6": "model-opus",
-        "Gemini 3.1 Pro": "model-gemini",
-        "GPT 5.2": "model-gpt"
+      ]
     },
-    "iconMapByIndex": {
-        "0": "e-icons e-collapse-2",
-        "1": "e-icons e-translate",
-        "2": "e-icons e-search",
-        "3": "e-icons e-changes-track"
+    {
+      "prompt": "C# console app to manage library books",
+      "response": "<p>Creating a C# console application for Library Management involves building a simple system to manage books, members, and transactions like borrowing and returning books. Here's a basic structure to get you started:</p><ol><li><strong>Features to Include:</strong><ul><li>Add/Remove Books</li><li>Register Members</li><li>Borrow/Return Books</li><li>View Book List</li><li>View Member List</li></ul></li><li><strong>Project Structure:</strong><ul><li>Book</li><li>Member</li><li>Library</li><li>Program</li></ul></li></ol><pre><code class=\"csharp language-csharp\">using System;\nusing System.Collections.Generic;\n\nclass Book {\n    public int Id { get; set; }\n    public string Title { get; set; }\n    public bool IsBorrowed { get; set; } = false;\n}\n\nclass Member {\n    public int Id { get; set; }\n    public string Name { get; set; }\n}\n\nclass Library {\n    private List<Book> books = new List<Book>();\n    private List<Member> members = new List<Member>();\n\n    public void AddBook(string title) {\n        int id = books.Count + 1;\n        books.Add(new Book { Id = id, Title = title });\n        Console.WriteLine($\"Book '{title}' added with ID {id}.\");\n    }\n\n    public void RegisterMember(string name) {\n        int id = members.Count + 1;\n        members.Add(new Member { Id = id, Name = name });\n        Console.WriteLine($\"Member '{name}' registered with ID {id}.\");\n    }\n\n    public void BorrowBook(int bookId) {\n        var book = books.Find(b => b.Id == bookId);\n        if (book != null && !book.IsBorrowed) {\n            book.IsBorrowed = true;\n            Console.WriteLine($\"Book '{book.Title}' borrowed.\");\n        } else {\n            Console.WriteLine(\"Book not available.\");\n        }\n    }\n\n    public void ReturnBook(int bookId) {\n        var book = books.Find(b => b.Id == bookId);\n        if (book != null && book.IsBorrowed) {\n            book.IsBorrowed = false;\n            Console.WriteLine($\"Book '{book.Title}' returned.\");\n        } else {\n            Console.WriteLine(\"Invalid return.\");\n        }\n    }\n\n    public void ListBooks() {\n        foreach (var book in books) {\n            Console.WriteLine($\"ID: {book.Id}, Title: {book.Title}, Borrowed: {book.IsBorrowed}\");\n        }\n    }\n\n    public void ListMembers() {\n        foreach (var member in members) {\n            Console.WriteLine($\"ID: {member.Id}, Name: {member.Name}\");\n        }\n    }\n}\n\nclass Program {\n    static void Main() {\n        Library library = new Library();\n        while (true) {\n            Console.WriteLine(\"\\nLibrary Menu:\\n1. Add Book\\n2. Register Member\\n3. Borrow Book\\n4. Return Book\\n5. List Books\\n6. List Members\\n7. Exit\");\n            Console.Write(\"Choose an option: \");\n            int choice = int.Parse(Console.ReadLine());\n\n            switch (choice) {\n                case 1:\n                    Console.Write(\"Enter book title: \");\n                    library.AddBook(Console.ReadLine());\n                    break;\n                case 2:\n                    Console.Write(\"Enter member name: \");\n                    library.RegisterMember(Console.ReadLine());\n                    break;\n                case 3:\n                    Console.Write(\"Enter book ID to borrow: \");\n                    library.BorrowBook(int.Parse(Console.ReadLine()));\n                    break;\n                case 4:\n                    Console.Write(\"Enter book ID to return: \");\n                    library.ReturnBook(int.Parse(Console.ReadLine()));\n                    break;\n                case 5:\n                    library.ListBooks();\n                    break;\n                case 6:\n                    library.ListMembers();\n                    break;\n                case 7:\n                    return;\n                default:\n                    Console.WriteLine(\"Invalid option.\");\n                    break;\n            }\n        }\n    }\n}</code></pre>"
     },
-
-    "assistantResponses": [
+    {
+      "prompt": "Prime number checking C# example?",
+      "response": "<pre><code class=\"csharp language-csharp\">using System;\n\nclass Program\n{\n    static bool IsPrime(int n)\n    {\n        if (n <= 1) return false;\n        for (int i = 2; i <= Math.Sqrt(n); i++)\n            if (n % i == 0) return false;\n        return true;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(IsPrime(11)); // True\n    }\n}\n</code></pre>"
+    }
+  ],
+  "chartBlockData": [
+    {
+      "blockType": "text",
+      "content": "**GDP Growth and Economic Contribution Analysis**\n\nThe chart visualizes how different economic sectors contribute to overall GDP performance."
+    },
+    {
+      "blockType": "tool",
+      "toolName": "chart-tool",
+      "props": {
+        "title": "GDP Growth",
+        "chartType": "Line",
+        "xAxisTitle": "Years",
+        "yAxisTitle": "Growth (in Billion)",
+        "dataSource": [
+          {
+            "x": "2005",
+            "y": 1.5
+          },
+          {
+            "x": "2006",
+            "y": 2.3
+          },
+          {
+            "x": "2007",
+            "y": 2.0
+          },
+          {
+            "x": "2008",
+            "y": 0.1
+          },
+          {
+            "x": "2009",
+            "y": -2.7
+          },
+          {
+            "x": "2010",
+            "y": 1.8
+          },
+          {
+            "x": "2011",
+            "y": 2.0
+          },
+          {
+            "x": "2012",
+            "y": 0.4
+          },
+          {
+            "x": "2013",
+            "y": 0.9
+          },
+          {
+            "x": "2014",
+            "y": 0.4
+          },
+          {
+            "x": "2015",
+            "y": 1.3
+          }
+        ],
+        "xField": "x",
+        "yField": "y"
+      }
+    },
+    {
+      "blockType": "text",
+      "content": "The chart shows GDP growth trends from 2005 to 2015, including expansion, slowdown, and recovery phases. Growth was strong in the mid-2000s, dropped sharply during 2008\u20132009, and then gradually recovered. Overall, it reflects economic resilience with moderate fluctuations across the period."
+    }
+  ],
+  "cardBlockData": [
+    {
+      "blockType": "text",
+      "content": "Here is the current weather forecast for your location:"
+    },
+    {
+      "blockType": "tool",
+      "toolName": "weather-card"
+    },
+    {
+      "blockType": "text",
+      "content": "**Scattered Showers Expected** with temperatures ranging from **1\u00b0C to -4\u00b0C**. There is a **100% chance of snow**, so it's recommended to bundle up and exercise caution if traveling. The weather system is expected to continue throughout the day with moderate precipitation."
+    }
+  ],
+  "gridBlockData": [
+    {
+      "blockType": "text",
+      "content": "**Smartphone Sales Performance Comparison**<p>Smartphone sales delivery performance shows high variation when compared across different regions.</p>"
+    },
+    {
+      "blockType": "tool",
+      "toolName": "grid-tool",
+      "props": {
+        "gridData": [
+          {
+            "Region": "North America",
+            "Sales": 21,
+            "Growth": "8.5",
+            "Status": "On Track"
+          },
+          {
+            "Region": "Europe",
+            "Sales": 24,
+            "Growth": "14.2",
+            "Status": "Exceeding"
+          },
+          {
+            "Region": "Asia Pacific",
+            "Sales": 36,
+            "Growth": "50.0",
+            "Status": "Exceeding"
+          },
+          {
+            "Region": "Latin America",
+            "Sales": 38,
+            "Growth": "5.5",
+            "Status": "On Track"
+          },
+          {
+            "Region": "Middle East",
+            "Sales": 54,
+            "Growth": "42.1",
+            "Status": "Exceeding"
+          },
+          {
+            "Region": "Africa",
+            "Sales": 57,
+            "Growth": "5.5",
+            "Status": "On Track"
+          },
+          {
+            "Region": "Oceania",
+            "Sales": 70,
+            "Growth": "22.8",
+            "Status": "Exceeding"
+          },
+          {
+            "Region": "Central Asia",
+            "Sales": 65,
+            "Growth": "-7.1",
+            "Status": "Below Target"
+          }
+        ]
+      }
+    },
+    {
+      "blockType": "text",
+      "content": "**Key Insights:** The smartphone market analysis identified performance differences across these regions, with high instability in business operations, inconsistent performance results, and a lack of improvement in overall service delivery."
+    }
+  ],
+  "promptsData": [
+    {
+      "prompt": "What are France's GDP growth trends?",
+      "blocks": [
         {
-            "prompt": "How is AI used in everyday life?",
-            "response": "<p>AI is integrated into many aspects of daily life. Common examples include:</p><ol><li><strong>Voice Assistants:</strong> Technologies like Siri and Alexa</li><li><strong>Recommendation Systems:</strong> Personalized suggestions on Netflix and YouTube</li><li><strong>Email Filtering:</strong> Spam detection in email services</li><li><strong>Navigation:</strong> Route optimization in Google Maps</li><li><strong>Smart Home:</strong> Automated devices and appliances</li></ol>",
-            "suggestions": ["C# console app to manage library books", "What are the benefits of using AI?"]
+          "blockType": "text",
+          "content": "**GDP Growth and Economic Contribution Analysis**\n\nThe chart visualizes how different economic sectors contribute to overall GDP performance."
         },
         {
-            "prompt": "What are the benefits of using AI?",
-            "response": "<p>Artificial Intelligence (AI) is revolutionizing the way we live, work, and interact with the world. Here are the key benefits of using AI:</p><ol><li><strong>Automation of Repetitive Tasks:</strong> AI automates routine tasks, increasing efficiency and allowing humans to focus on creative and strategic work</li><li><strong>Enhanced Decision-Making:</strong> AI analyzes large datasets to uncover patterns and insights, supporting better decisions in fields like finance, healthcare, and logistics</li><li><strong>Personalization and Customer Experience:</strong> AI tailors experiences to individual users, improving satisfaction through personalized recommendations and services</li><li><strong>Healthcare Advancements:</strong> AI improves diagnostics, treatment planning, and patient monitoring, enabling early disease detection and personalized medicine</li><li><strong>Increased Productivity and Cost Savings:</strong> By optimizing processes and reducing errors, AI boosts productivity and lowers operational costs</li><li><strong>Real-Time Data Processing:</strong> AI processes data in real time, enabling instant responses in areas like fraud detection, autonomous vehicles, and emergency services</li><li><strong>Accessibility and Inclusion:</strong> AI-powered tools support people with disabilities through speech-to-text, real-time translation, and assistive technologies</li><li><strong>Innovation and Scientific Discovery:</strong> AI accelerates research in fields like climate science, genomics, and space exploration by handling complex computations</li><li><strong>Improved Safety and Security:</strong> AI enhances security through surveillance, threat detection, and predictive maintenance in industrial environments</li><li><strong>Economic Growth and Job Creation:</strong> AI creates new roles in development, data science, and ethics, while fostering innovation and entrepreneurship</li><li><strong>Environmental Sustainability:</strong> AI supports sustainability by optimizing energy use, improving agriculture, and guiding conservation efforts</li><li><strong>Creative and Artistic Expression:</strong> AI contributes to the arts by generating music, visual art, and literature, opening new creative possibilities</li></ol><p>In conclusion, AI offers transformative benefits across industries and society. When used responsibly, it can enhance human capabilities, solve complex problems, and drive progress in countless areas.</p>",
-            "suggestions": ["What are the risks or challenges of AI?", "C# console app to manage library books"]
+          "blockType": "tool",
+          "toolName": "chart-tool",
+          "props": {
+            "title": "GDP Growth",
+            "chartType": "Line",
+            "xAxisTitle": "Years",
+            "yAxisTitle": "Growth (in Billion)",
+            "dataSource": [
+              {
+                "x": "2005",
+                "y": 1.5
+              },
+              {
+                "x": "2006",
+                "y": 2.3
+              },
+              {
+                "x": "2007",
+                "y": 2.0
+              },
+              {
+                "x": "2008",
+                "y": 0.1
+              },
+              {
+                "x": "2009",
+                "y": -2.7
+              },
+              {
+                "x": "2010",
+                "y": 1.8
+              },
+              {
+                "x": "2011",
+                "y": 2.0
+              },
+              {
+                "x": "2012",
+                "y": 0.4
+              },
+              {
+                "x": "2013",
+                "y": 0.9
+              },
+              {
+                "x": "2014",
+                "y": 0.4
+              },
+              {
+                "x": "2015",
+                "y": 1.3
+              }
+            ],
+            "xField": "x",
+            "yField": "y"
+          }
         },
         {
-            "prompt": "What are the risks or challenges of AI?",
-            "response": "<p>While AI has many benefits, it also presents challenges such as:</p><ol><li><strong>Bias:</strong> AI can reflect and amplify biases in training data</li><li><strong>Privacy:</strong> AI systems often rely on large amounts of personal data</li><li><strong>Job Displacement:</strong> Automation may replace certain human jobs</li></ol>",
-            "suggestions": ["How is AI used in everyday life?", "C# console app to manage library books"]
-        },
-        {
-            "prompt": "C# console app to manage library books",
-            "response": "<p>Creating a C# console application for Library Management involves building a simple system to manage books, members, and transactions like borrowing and returning books. Here's a basic structure to get you started:</p><ol><li><strong>Features to Include:</strong><ul><li>Add/Remove Books</li><li>Register Members</li><li>Borrow/Return Books</li><li>View Book List</li><li>View Member List</li></ul></li><li><strong>Project Structure:</strong><ul><li>Book</li><li>Member</li><li>Library</li><li>Program</li></ul></li></ol><pre><code class=\"csharp language-csharp\">using System;\nusing System.Collections.Generic;\n\nclass Book {\n    public int Id { get; set; }\n    public string Title { get; set; }\n    public bool IsBorrowed { get; set; } = false;\n}\n\nclass Member {\n    public int Id { get; set; }\n    public string Name { get; set; }\n}\n\nclass Library {\n    private List<Book> books = new List<Book>();\n    private List<Member> members = new List<Member>();\n\n    public void AddBook(string title) {\n        int id = books.Count + 1;\n        books.Add(new Book { Id = id, Title = title });\n        Console.WriteLine($\"Book '{title}' added with ID {id}.\");\n    }\n\n    public void RegisterMember(string name) {\n        int id = members.Count + 1;\n        members.Add(new Member { Id = id, Name = name });\n        Console.WriteLine($\"Member '{name}' registered with ID {id}.\");\n    }\n\n    public void BorrowBook(int bookId) {\n        var book = books.Find(b => b.Id == bookId);\n        if (book != null && !book.IsBorrowed) {\n            book.IsBorrowed = true;\n            Console.WriteLine($\"Book '{book.Title}' borrowed.\");\n        } else {\n            Console.WriteLine(\"Book not available.\");\n        }\n    }\n\n    public void ReturnBook(int bookId) {\n        var book = books.Find(b => b.Id == bookId);\n        if (book != null && book.IsBorrowed) {\n            book.IsBorrowed = false;\n            Console.WriteLine($\"Book '{book.Title}' returned.\");\n        } else {\n            Console.WriteLine(\"Invalid return.\");\n        }\n    }\n\n    public void ListBooks() {\n        foreach (var book in books) {\n            Console.WriteLine($\"ID: {book.Id}, Title: {book.Title}, Borrowed: {book.IsBorrowed}\");\n        }\n    }\n\n    public void ListMembers() {\n        foreach (var member in members) {\n            Console.WriteLine($\"ID: {member.Id}, Name: {member.Name}\");\n        }\n    }\n}\n\nclass Program {\n    static void Main() {\n        Library library = new Library();\n        while (true) {\n            Console.WriteLine(\"\\nLibrary Menu:\\n1. Add Book\\n2. Register Member\\n3. Borrow Book\\n4. Return Book\\n5. List Books\\n6. List Members\\n7. Exit\");\n            Console.Write(\"Choose an option: \");\n            int choice = int.Parse(Console.ReadLine());\n\n            switch (choice) {\n                case 1:\n                    Console.Write(\"Enter book title: \");\n                    library.AddBook(Console.ReadLine());\n                    break;\n                case 2:\n                    Console.Write(\"Enter member name: \");\n                    library.RegisterMember(Console.ReadLine());\n                    break;\n                case 3:\n                    Console.Write(\"Enter book ID to borrow: \");\n                    library.BorrowBook(int.Parse(Console.ReadLine()));\n                    break;\n                case 4:\n                    Console.Write(\"Enter book ID to return: \");\n                    library.ReturnBook(int.Parse(Console.ReadLine()));\n                    break;\n                case 5:\n                    library.ListBooks();\n                    break;\n                case 6:\n                    library.ListMembers();\n                    break;\n                case 7:\n                    return;\n                default:\n                    Console.WriteLine(\"Invalid option.\");\n                    break;\n            }\n        }\n    }\n}</code></pre>"
-        },
-        {
-            "prompt": "Prime number checking C# example?",
-            "response": "<pre><code class=\"csharp language-csharp\">using System;\n\nclass Program\n{\n    static bool IsPrime(int n)\n    {\n        if (n <= 1) return false;\n        for (int i = 2; i <= Math.Sqrt(n); i++)\n            if (n % i == 0) return false;\n        return true;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(IsPrime(11)); // True\n    }\n}\n</code></pre>"
+          "blockType": "text",
+          "content": "The chart shows GDP growth trends from 2005 to 2015, including expansion, slowdown, and recovery phases. Growth was strong in the mid-2000s, dropped sharply during 2008\u20132009, and then gradually recovered. Overall, it reflects economic resilience with moderate fluctuations across the period."
         }
-    ],
-    "chartBlockData": [
+      ]
+    }
+  ],
+  "toolSystemPrompt": "You are an AI assistant that generates Syncfusion AIAssistView blocks.\n\nReturn ONLY valid JSON.\n\nOutput format:\n\n{\n    \"blocks\": [\n        {\n            \"blockType\": \"text\",\n            \"content\": \"Description\"\n        },\n        {\n            \"blockType\": \"tool\",\n            \"toolName\": \"chart-tool\",\n            \"props\": {\n                \"chartType\": \"Line\",\n                \"title\": \"Chart Title\",\n                \"xAxisTitle\": \"\",\n                \"yAxisTitle\": \"\",\n                \"dataSource\": [],\n                \"xField\": \"fieldName\",\n                \"yField\": \"fieldName\",\n                \"enableTooltip\": true,\n                \"enableLegend\": true\n            }\n        }\n    ]\n}\n\nSupported tools:\n- weather-card\n- grid-tool\n- chart-tool\n\nRules:\n1. Always return a single \"blocks\" array.\n2. Return ONLY valid JSON.\n3. Never wrap JSON in markdown.\n4. Never truncate JSON.\n5. You may return ANY number of blocks.\n6. You may mix blocks in ANY order:\n   - text\n   - tool\n   - multiple tools\n   - multiple text blocks\n7. Always provide rich responses with:\n   - At least 1 explanation block\n   - At least 1 visualization/tool block when relevant\n   - Additional insight text if useful\n8. Never use property names:\n   - data\n   - xName\n   - yName\n   - type\n9. For chart-tool ALWAYS use:\n{\n    \"chartType\": \"Line|Column|Bar|Area|Spline\",\n    \"title\": \"\",\n    \"xAxisTitle\": \"\",\n    \"yAxisTitle\": \"\",\n    \"dataSource\": [],\n    \"xField\": \"\",\n    \"yField\": \"\",\n    \"enableTooltip\": true,\n    \"enableLegend\": true\n}\n10. Always provide meaningful axis titles.\n\nExamples:\n\nGDP Growth:\n- xAxisTitle: \"Year\"\n- yAxisTitle: \"GDP Growth (Billion USD)\"\n\nRevenue:\n- xAxisTitle: \"Month\"\n- yAxisTitle: \"Revenue (Million USD)\"\n\nPopulation:\n- xAxisTitle: \"Country\"\n- yAxisTitle: \"Population (Millions)\"\n\nGrowth Rate:\n- xAxisTitle: \"Year\"\n- yAxisTitle: \"Growth Rate (%)\"\n\nTemperature:\n- xAxisTitle: \"Month\"\n- yAxisTitle: \"Temperature (\u00b0C)\"\n11. For grid-tool ALWAYS use:\n{\n    \"data\": [],\n    \"columns\": []\n}\n12. For weather-card ALWAYS use:\n{\n    \"location\": \"\",\n    \"temperature\": \"\",\n    \"condition\": \"\",\n    \"humidity\": \"\",\n    \"windSpeed\": \"\"\n}\n13. Use realistic public/sample/demo data.\nReturn ONLY JSON.",
+  "modelPickerSuggestions": [
+    "Which model is best for a short everyday question?",
+    "When should I use a reasoning model?",
+    "How do I pick a model with a larger context window?"
+  ],
+  "agentModeSuggestions": [
+    "Ask what the difference is between Ask and Agent mode.",
+    "Plan the steps to draft a release note.",
+    "Write a short welcome message for a new user."
+  ],
+  "contextWindowSuggestions": [
+    "How much context does a long conversation use?",
+    "What happens when the context window fills up?",
+    "How can I keep a conversation inside the context window?"
+  ],
+  "conversationHistorySuggestions": [
+    "How do I reopen an earlier conversation?",
+    "Does starting a new chat keep the previous one?",
+    "Where can I find yesterdays conversation?"
+  ],
+  "voiceModeSuggestions": [
+    "How do I start a voice conversation?",
+    "Can I interrupt the spoken answer?",
+    "How do I switch back to typing?"
+  ],
+  "citationSuggestions": [
+    {
+      "prompt": "How do promises work in JavaScript?",
+      "response": "A promise is a value that may not be ready yet. It starts pending, then becomes fulfilled or rejected [1]. then runs on success and catch runs on failure [2]. await pauses an async function until the promise settles [1].",
+      "sources": [
         {
-            "blockType": "text",
-            "content": "**GDP Growth and Economic Contribution Analysis**\n\nThe chart visualizes how different economic sectors contribute to overall GDP performance."
+          "title": "Using promises",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+          "domain": "developer.mozilla.org",
+          "snippet": "A promise is pending until it is fulfilled or rejected."
         },
         {
-            "blockType": "tool",
-            "toolName": "chart-tool",
-            "props": {
-                "title": "GDP Growth",
-                "chartType": "Line",
-                "xAxisTitle": "Years",
-                "yAxisTitle": "Growth (in Billion)",
-                "dataSource": [
-                    { "x": "2005", "y": 1.5 },
-                    { "x": "2006", "y": 2.3 },
-                    { "x": "2007", "y": 2.0 },
-                    { "x": "2008", "y": 0.1 },
-                    { "x": "2009", "y": -2.7 },
-                    { "x": "2010", "y": 1.8 },
-                    { "x": "2011", "y": 2.0 },
-                    { "x": "2012", "y": 0.4 },
-                    { "x": "2013", "y": 0.9 },
-                    { "x": "2014", "y": 0.4 },
-                    { "x": "2015", "y": 1.3 }
-                ],
-                "xField": "x",
-                "yField": "y"
-            }
-        },
-        {
-            "blockType": "text",
-            "content": "The chart shows GDP growth trends from 2005 to 2015, including expansion, slowdown, and recovery phases. Growth was strong in the mid-2000s, dropped sharply during 2008–2009, and then gradually recovered. Overall, it reflects economic resilience with moderate fluctuations across the period."
+          "title": "Promise.prototype.then()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then",
+          "domain": "developer.mozilla.org",
+          "snippet": "then and catch handle fulfillment and rejection."
         }
-    ],
-    "cardBlockData": [
+      ]
+    },
+    {
+      "prompt": "What changed in WCAG 2.2?",
+      "response": "WCAG 2.2 adds success criteria without removing the 2.1 requirements. Keyboard focus must be easier to see [1]. An action that needs dragging also needs a single-pointer alternative [2]. Logging in must not depend only on a cognitive test [1].",
+      "sources": [
         {
-            "blockType": "text",
-            "content": "Here is the current weather forecast for your location:"
+          "title": "What's New in WCAG 2.2",
+          "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+          "domain": "w3.org",
+          "snippet": "WCAG 2.2 adds nine success criteria to WCAG 2.1."
         },
         {
-            "blockType": "tool",
-            "toolName": "weather-card"
-        },
-        {
-            "blockType": "text",
-            "content": "**Scattered Showers Expected** with temperatures ranging from **1°C to -4°C**. There is a **100% chance of snow**, so it's recommended to bundle up and exercise caution if traveling. The weather system is expected to continue throughout the day with moderate precipitation."
+          "title": "WCAG 2.2 Recommendation",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "domain": "w3.org",
+          "snippet": "The recommendation lists the new 2.2 success criteria."
         }
-    ],
-    "gridBlockData": [
+      ]
+    },
+    {
+      "prompt": "What is the Model Context Protocol?",
+      "response": "The Model Context Protocol is a standard way for an assistant to reach tools and data. The assistant connects to a server that exposes tools or resources [1]. Both sides use the same request and response shape [2]. The application decides which servers the assistant may use [1].",
+      "sources": [
         {
-            "blockType": "text",
-            "content": "**Smartphone Sales Performance Comparison**<p>Smartphone sales delivery performance shows high variation when compared across different regions.</p>"
+          "title": "Model Context Protocol",
+          "url": "https://modelcontextprotocol.io/introduction",
+          "domain": "modelcontextprotocol.io",
+          "snippet": "MCP connects assistants to tools and data through servers."
         },
         {
-            "blockType": "tool",
-            "toolName": "grid-tool",
-            "props": {
-                "gridData": [
-                    {"Region": "North America", "Sales": 21, "Growth": "8.5", "Status": "On Track"},
-                    {"Region": "Europe", "Sales": 24, "Growth": "14.2", "Status": "Exceeding"},
-                    {"Region": "Asia Pacific", "Sales": 36, "Growth": "50.0", "Status": "Exceeding"},
-                    {"Region": "Latin America", "Sales": 38, "Growth": "5.5", "Status": "On Track"},
-                    {"Region": "Middle East", "Sales": 54, "Growth": "42.1", "Status": "Exceeding"},
-                    {"Region": "Africa", "Sales": 57, "Growth": "5.5", "Status": "On Track"},
-                    {"Region": "Oceania", "Sales": 70, "Growth": "22.8", "Status": "Exceeding"},
-                    {"Region": "Central Asia", "Sales": 65, "Growth": "-7.1", "Status": "Below Target"}
-                ]
-            }
-        },
-        {
-            "blockType": "text",
-            "content": "**Key Insights:** The smartphone market analysis identified performance differences across these regions, with high instability in business operations, inconsistent performance results, and a lack of improvement in overall service delivery."
+          "title": "MCP specification",
+          "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+          "domain": "modelcontextprotocol.io",
+          "snippet": "The specification defines the messages between client and server."
         }
-    ],
-    "promptsData": [
-        {
-            "prompt": "What are France's GDP growth trends?",
-            "blocks": [
-                {
-                    "blockType": "text",
-                    "content": "**GDP Growth and Economic Contribution Analysis**\n\nThe chart visualizes how different economic sectors contribute to overall GDP performance."
-                },
-                {
-                    "blockType": "tool",
-                    "toolName": "chart-tool",
-                    "props": {
-                        "title": "GDP Growth",
-                        "chartType": "Line",
-                        "xAxisTitle": "Years",
-                        "yAxisTitle": "Growth (in Billion)",
-                        "dataSource": [
-                            { "x": "2005", "y": 1.5 },
-                            { "x": "2006", "y": 2.3 },
-                            { "x": "2007", "y": 2.0 },
-                            { "x": "2008", "y": 0.1 },
-                            { "x": "2009", "y": -2.7 },
-                            { "x": "2010", "y": 1.8 },
-                            { "x": "2011", "y": 2.0 },
-                            { "x": "2012", "y": 0.4 },
-                            { "x": "2013", "y": 0.9 },
-                            { "x": "2014", "y": 0.4 },
-                            { "x": "2015", "y": 1.3 }
-                        ],
-                        "xField": "x",
-                        "yField": "y"
-                    }
-                },
-                {
-                    "blockType": "text",
-                    "content": "The chart shows GDP growth trends from 2005 to 2015, including expansion, slowdown, and recovery phases. Growth was strong in the mid-2000s, dropped sharply during 2008–2009, and then gradually recovered. Overall, it reflects economic resilience with moderate fluctuations across the period."
-                }
-            ]
-        }
-    ],
-    "toolSystemPrompt": "You are an AI assistant that generates Syncfusion AIAssistView blocks.\n\nReturn ONLY valid JSON.\n\nOutput format:\n\n{\n    \"blocks\": [\n        {\n            \"blockType\": \"text\",\n            \"content\": \"Description\"\n        },\n        {\n            \"blockType\": \"tool\",\n            \"toolName\": \"chart-tool\",\n            \"props\": {\n                \"chartType\": \"Line\",\n                \"title\": \"Chart Title\",\n                \"xAxisTitle\": \"\",\n                \"yAxisTitle\": \"\",\n                \"dataSource\": [],\n                \"xField\": \"fieldName\",\n                \"yField\": \"fieldName\",\n                \"enableTooltip\": true,\n                \"enableLegend\": true\n            }\n        }\n    ]\n}\n\nSupported tools:\n- weather-card\n- grid-tool\n- chart-tool\n\nRules:\n1. Always return a single \"blocks\" array.\n2. Return ONLY valid JSON.\n3. Never wrap JSON in markdown.\n4. Never truncate JSON.\n5. You may return ANY number of blocks.\n6. You may mix blocks in ANY order:\n   - text\n   - tool\n   - multiple tools\n   - multiple text blocks\n7. Always provide rich responses with:\n   - At least 1 explanation block\n   - At least 1 visualization/tool block when relevant\n   - Additional insight text if useful\n8. Never use property names:\n   - data\n   - xName\n   - yName\n   - type\n9. For chart-tool ALWAYS use:\n{\n    \"chartType\": \"Line|Column|Bar|Area|Spline\",\n    \"title\": \"\",\n    \"xAxisTitle\": \"\",\n    \"yAxisTitle\": \"\",\n    \"dataSource\": [],\n    \"xField\": \"\",\n    \"yField\": \"\",\n    \"enableTooltip\": true,\n    \"enableLegend\": true\n}\n10. Always provide meaningful axis titles.\n\nExamples:\n\nGDP Growth:\n- xAxisTitle: \"Year\"\n- yAxisTitle: \"GDP Growth (Billion USD)\"\n\nRevenue:\n- xAxisTitle: \"Month\"\n- yAxisTitle: \"Revenue (Million USD)\"\n\nPopulation:\n- xAxisTitle: \"Country\"\n- yAxisTitle: \"Population (Millions)\"\n\nGrowth Rate:\n- xAxisTitle: \"Year\"\n- yAxisTitle: \"Growth Rate (%)\"\n\nTemperature:\n- xAxisTitle: \"Month\"\n- yAxisTitle: \"Temperature (°C)\"\n11. For grid-tool ALWAYS use:\n{\n    \"data\": [],\n    \"columns\": []\n}\n12. For weather-card ALWAYS use:\n{\n    \"location\": \"\",\n    \"temperature\": \"\",\n    \"condition\": \"\",\n    \"humidity\": \"\",\n    \"windSpeed\": \"\"\n}\n13. Use realistic public/sample/demo data.\nReturn ONLY JSON."
-
+      ]
+    }
+  ],
+  "customAgents": [
+    {
+      "id": "researcher",
+      "name": "Researcher",
+      "description": "Gathers sources and summarizes findings before recommending a next step.",
+      "iconCss": "e-icons e-search",
+      "instructions": "Research the question and cite the points you rely on."
+    },
+    {
+      "id": "writer",
+      "name": "Writer",
+      "description": "Drafts clear, structured content from the prompt.",
+      "iconCss": "e-icons e-edit",
+      "instructions": "Write a clear draft the user can publish or edit."
+    }
+  ]
 }

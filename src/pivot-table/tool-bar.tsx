@@ -2,7 +2,7 @@ import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import {
     PivotViewComponent, IDataOptions, Inject, FieldList, CalculatedField,
-    Toolbar, PDFExport, ExcelExport, ConditionalFormatting, SaveReportArgs,
+    Toolbar, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting, SaveReportArgs,
     FetchReportArgs, LoadReportArgs, RemoveReportArgs, RenameReportArgs, ToolbarArgs,
     NumberFormatting
 } from '@syncfusion/ej2-react-pivotview';
@@ -31,7 +31,7 @@ export class PivotToolbar extends SampleBase<{}, {}> {
 
     public pivotObj: any;
     public toolbarOptions: any = ['New', 'Save', 'SaveAs', 'Rename', 'Remove', 'Load',
-        'Grid', 'Chart', 'Export', 'SubTotal', 'GrandTotal', 'Formatting', 'FieldList'];
+        'Grid', 'Chart', 'Export', 'SubTotal', 'GrandTotal', 'Formatting', 'FieldList', 'FullScreen'];
 
 
     saveReport(args: any): void {
@@ -127,10 +127,10 @@ export class PivotToolbar extends SampleBase<{}, {}> {
             <div className='control-pane'>
                 <div className='control-section' id='pivot-table-section' style={{ overflow: 'initial' }}>
                     <PivotViewComponent id='PivotView' ref={(scope) => { this.pivotObj = scope; }} dataSourceSettings={dataSourceSettings} width={'100%'} height={'450'} showFieldList={true} gridSettings={{ columnWidth: 140 }}
-                        allowExcelExport={true} allowNumberFormatting={true} allowConditionalFormatting={true} allowPdfExport={true} showToolbar={true} allowCalculatedField={true} displayOption={{ view: 'Both' }} toolbar={this.toolbarOptions}
+                        allowExcelExport={true} allowNumberFormatting={true} allowConditionalFormatting={true} allowPdfExport={true} allowHtmlExport={true} allowImageExport={true} showToolbar={true} allowCalculatedField={true} displayOption={{ view: 'Both' }} toolbar={this.toolbarOptions}
                         newReport={this.newReport.bind(this)} renameReport={this.renameReport.bind(this)} removeReport={this.removeReport.bind(this)} loadReport={this.loadReport.bind(this)} fetchReport={this.fetchReport.bind(this)}
                         saveReport={this.saveReport.bind(this)} toolbarRender={this.beforeToolbarRender.bind(this)} chartSettings={{ title: 'Sales Analysis', load: this.chartOnLoad.bind(this) }}>
-                        <Inject services={[FieldList, CalculatedField, Toolbar, PDFExport, ExcelExport, ConditionalFormatting, NumberFormatting]} />
+                        <Inject services={[FieldList, CalculatedField, Toolbar, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting, NumberFormatting]} />
                     </PivotViewComponent>
                 </div>
 
@@ -219,6 +219,12 @@ export class PivotToolbar extends SampleBase<{}, {}> {
                                     <code>Field List:</code>
                                 </td>
                                 <td>Provides option to alter the report dynamically through UI.</td>
+                            </tr>
+                            <tr>
+                                <td style={{ verticalAlign: 'top', padding: '4px 0' }}>
+                                    <code>Full Screen:</code>
+                                </td>
+                                <td>Allows user to view the pivot table in full-screen mode.</td>
                             </tr>
                         </tbody>
                     </table><br />

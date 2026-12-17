@@ -2,7 +2,7 @@ import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import {
     PivotViewComponent, Inject, FieldList, CalculatedField, GroupingBar,
-    Toolbar, PDFExport, ExcelExport, ConditionalFormatting, SaveReportArgs,
+    Toolbar, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting, SaveReportArgs,
     FetchReportArgs, LoadReportArgs, RemoveReportArgs, RenameReportArgs, ToolbarArgs
 } from '@syncfusion/ej2-react-pivotview';
 import { updateSampleSection } from '../common/sample-base';
@@ -130,10 +130,10 @@ function OlapSample () {
         <div className='control-pane'>
             <div className='control-section' id='pivot-table-section' style={{ overflow: 'initial' }}>
                 <PivotViewComponent id='PivotView' ref={(scope) => { pivotObj = scope; }} dataSourceSettings={dataSourceSettings} width={'100%'} height={'500'} enableValueSorting={true} showFieldList={true} showGroupingBar={true} gridSettings={{ columnWidth: 140 }}
-                    allowExcelExport={true} allowConditionalFormatting={true} allowPdfExport={true} showToolbar={true} enableFieldSearching={true} allowCalculatedField={true} displayOption={{ view: 'Both' }} toolbar={toolbarOptions}
+                    allowExcelExport={true} allowConditionalFormatting={true} allowPdfExport={true} allowHtmlExport={true} allowImageExport={true} showToolbar={true} enableFieldSearching={true} allowCalculatedField={true} displayOption={{ view: 'Both' }} toolbar={toolbarOptions}
                     newReport={newReport.bind(this)} renameReport={renameReport.bind(this)} removeReport={removeReport.bind(this)} loadReport={loadReport.bind(this)} fetchReport={fetchReport.bind(this)}
                     saveReport={saveReport.bind(this)} toolbarRender={beforeToolbarRender.bind(this)} chartSettings={{ title: 'Sales Analysis', load: chartOnLoad.bind(this) }}>
-                    <Inject services={[FieldList, GroupingBar, CalculatedField, Toolbar, PDFExport, ExcelExport, ConditionalFormatting]} />
+                    <Inject services={[FieldList, GroupingBar, CalculatedField, Toolbar, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting]} />
                 </PivotViewComponent>
             </div>
 

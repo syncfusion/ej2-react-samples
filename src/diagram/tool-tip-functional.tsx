@@ -22,10 +22,12 @@ import { TooltipModel } from '@syncfusion/ej2-react-popups';
  */
 
 const SAMPLE_CSS = `.diagram-tooltip table{
-    border-collapse: separate;
+    border-collapse: separate !important;
+    border-spacing: 5px !important;
 }
-.diagram-tooltip #tooltipDiagramSection {
-    border: 1px solid #D7D7D7;
+#tooltipPropertySection{
+   padding-left: 30px;
+   padding-right: 0px;
 }
 .diagram-tooltip #tooltipPropertySection .property-panel-header {
     margin-left: 10px;
@@ -208,6 +210,7 @@ function getContent(): HTMLElement {
     return tooltipContent;
 }
 function Tooltip() {
+    const [diagramCreated, setCreated] = React.useState(false);
     React.useEffect(() => {
         updateSampleSection();
         rendereComplete();
@@ -232,6 +235,14 @@ function Tooltip() {
                         getConnectorDefaults={getConnectorDefaults}
                         getNodeDefaults={getNodeDefaults}
                         tooltip={{ content: getContent(), position: 'TopLeft', relativeMode: 'Object', animation: { open: { effect: 'FadeZoomIn', delay: 0 }, close: { effect: 'FadeZoomOut', delay: 0 } } }}
+                        created={() => {
+                            setCreated(true);
+                        }}
+                        load={() => {
+                            if (diagramCreated) {
+                                diagramInstance.fitToPage();
+                            }
+                        }}
                     >
                         <Inject services={[BpmnDiagrams]} />
                     </DiagramComponent>

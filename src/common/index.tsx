@@ -1456,7 +1456,6 @@ function handleSdkSelection(e: MouseEvent): void {
     return;
   }
 
-  localStorage.setItem('selectedSdk', sdkKey);
   // Sync mobile SDK dropdown
   if (sdkDropDown && sdkDropDown.value !== sdkKey) {
   sdkDropDown.value = sdkKey;
@@ -1491,7 +1490,6 @@ function handleSdkSelectionMobile(e: any): void {
     return;
   }
 
-  localStorage.setItem('selectedSdk', sdkKey);
   // Update active highlight in the header popup list (keeps desktop & mobile in sync)
   const sdkList = document.getElementById('sdklist');
   if (sdkList) {
@@ -1532,7 +1530,6 @@ function processSdkSelection(sdkKey: string): void {
     }
   }
   sbHeaderClick('closePopup');
-  localStorage.setItem('selectedSdk', sdkKey);
 }
 
 // Canonical URLs Management

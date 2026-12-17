@@ -16,6 +16,12 @@ const radioOptions: Array<{ key: SchemaKey; label: string }> = [
     { key: 'customerService',    label: 'Customer Service' }
 ];
 
+const SAMPLE_CSS = `
+    .e-form-renderer .form-title h1 {
+        font-size: 36px;
+    }
+`;
+
 export class Default extends SampleBase<{}, {}> {
     private selectedSchema: SchemaKey = 'userRegistration';
     private formSchema: Schema = userRegistration;
@@ -37,6 +43,7 @@ export class Default extends SampleBase<{}, {}> {
     public render(): JSX.Element {
         return (
             <main>
+                <style>{SAMPLE_CSS}</style>
                 <div className="col-lg-3 property-section">
                     <div className="property-panel-section">
                         <div className="property-panel-header">Forms example</div>

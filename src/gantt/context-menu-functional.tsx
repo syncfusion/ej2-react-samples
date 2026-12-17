@@ -88,7 +88,7 @@ const ContextMenuItem = () => {
         <GanttComponent id='ContextMenu' ref={ganttInstance} dataSource={contextMenuData} dateFormat={'MMM dd, y'} enableContextMenu={true}
           treeColumnIndex={1} allowSelection={true} showColumnMenu={false} highlightWeekends={true} allowSorting={true} allowResizing={true}
           contextMenuItems={contextMenuItems} contextMenuOpen={contextMenuOpen.bind(this)} contextMenuClick={contextMenuClick.bind(this)}
-          allowUnscheduledTasks={true} projectStartDate={projectStartDate} projectEndDate={projectEndDate}
+          allowUnscheduledTasks={true} allowTaskCopyPaste={true} projectStartDate={projectStartDate} projectEndDate={projectEndDate}
           taskFields={taskFields} timelineSettings={timelineSettings} labelSettings={labelSettings} splitterSettings={splitterSettings}
           height='650px' taskbarHeight={25} rowHeight={46} editSettings={editSettings} gridLines={gridLines} toolbar={toolbar} resourceFields={resourceFields} resources={editingResources}>
           <ColumnsDirective>
@@ -120,10 +120,11 @@ const ContextMenuItem = () => {
       </div>
       <div id="description">
         <p>
-          The Gantt Chart provides a context menu that offers quick access to commonly used operations. Context menu support can be enabled by setting the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/gantt/index-default#contextmenuitems">contextMenuItems</a> property to <code>true</code>.
+          The Gantt Chart provides a context menu that offers quick access to commonly used operations. Context menu support is enabled by setting <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/gantt/index-default#enablecontextmenu">enableContextMenu</a> to true. Use <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/gantt/index-default#contextmenuitems">contextMenuItems</a> to choose which items appear.
         </p>
         <p>Built-in context menu items are available for operations such as task editing, row addition and deletion, sorting, indentation, dependency management, and column auto-fitting. The displayed menu items are automatically adjusted based on the selected target element.</p>
-        <p>When <code>allowUnscheduledTasks</code> is enabled, tasks without StartDate, EndDate, or Duration are rendered without a taskbar. Enabling the <code>allowTaskbarDraw</code>property allows these tasks to be scheduled by drawing a taskbar directly in the chart area, which automatically updates the task's scheduling values</p>
+        <p>When <code>allowUnscheduledTasks</code> is enabled, tasks without StartDate, EndDate, or Duration are rendered without a taskbar. Enabling the <code>editSettings.allowTaskbarDraw</code>property allows these tasks to be scheduled by drawing a taskbar directly in the chart area, which automatically updates the task's scheduling values</p>
+        <p>Additionally, enabling the <code>allowTaskCopyPaste</code> property allows tasks to be copied using <code>Ctrl+C</code> and pasted below the selected task using <code>Ctrl+V</code>.</p>
         <p>Default items:</p>
         <ul>
           <li><code>AutoFitAll</code> - Auto fit all columns.</li>
@@ -146,11 +147,6 @@ const ContextMenuItem = () => {
               <li><code>Milestone</code> - Add a milestone task below to selected row</li>
             </ul>
           </li>
-        </ul>
-        <p>This sample also demonstrates how to add custom context menu items using the <code>contextMenuItems</code> property.</p>
-        <ul>
-          <li><code>Expand the Row</code> - Used to expand the parent row when it is in a collapsed state.</li>
-          <li><code>Collapse the Row</code> - Used to collapse the parent row when it is in an expanded state.</li>
         </ul>
         <p>Gantt component features are segregated into individual feature-wise modules. To use context menu, edit, toolbar, markers, sort, resize, and selection  features, we need to inject <code>ContextMenu</code>, <code>Edit</code>, <code>Toolbar</code>, <code>DayMarkers</code>, <code>Sort</code>, <code>Resize</code>, and <code>Selection</code>  into the <code>Inject Services</code> section.</p>
         <br/>

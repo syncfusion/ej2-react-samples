@@ -1,7 +1,7 @@
 import * as React from 'react';
 import './chat-ui.css';
 import { ChatUIComponent, UserModel } from '@syncfusion/ej2-react-interactive-chat';
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-react-richtexteditor-ui';
+import { RichTextEditorUIComponent, basicExtension, slashCommandExtension, fontSizeExtension, codeBlockExtension, backgroundColorExtension, fontColorExtension, imageExtension, calloutExtension, checklistExtension, collapsibleExtension, tableExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { SampleBase } from '../common/sample-base';
 
 interface IChatMessage {
@@ -110,22 +110,25 @@ export class ChatUi extends SampleBase<{}, {}> {
                 placeholder="Type a message..."
                 valueFormat="html"
                 created={this.onRteCreated}
-                slashCommandSettings={{ enable: true }}
+                dialogSettings={{ target: 'body' }}
+                extensions={[basicExtension, slashCommandExtension, fontSizeExtension, codeBlockExtension, backgroundColorExtension, fontColorExtension, imageExtension, calloutExtension, checklistExtension, collapsibleExtension, tableExtension]}
                 toolbarSettings={{
                     position: 'Bottom',
                     items: [
                         'Bold', 'Italic', 'Underline', 'Strikethrough', '|',
-                        'BulletFormatList', 'NumberFormatList', '|',
+                        'BulletFormatList', 'NumberFormatList', 'Checklist', '|',
                         'Formats', 'FontColor', 'FontSize', 'BackgroundColor', '|',
-                        'Quote', 'Link', 'CodeBlock', 'Image', '|',
+                        'Quote', 'Link', 'CodeBlock', 'Image', 'Table', '|',
                         {
                             align: 'Right',
                             id: 'send_tbar',
                             tooltipText: 'Send Message',
                             actionId: 'sendMessage',
-                            prefixIcon: 'e-icons e-send'
+                            prefixIcon: 'e-icons e-send',
+                            overflow: 'Show'
                         } as any
-                    ]
+                    ],
+                    type: 'Expanded'
                 }}
             />
         </div>
@@ -187,6 +190,21 @@ export class ChatUi extends SampleBase<{}, {}> {
                         correct author, timestamp, and (optional)
                         reply context.
                     </p>
+                    <p>
+                        The Rich Text Editor UI is hosted inside the chat
+                        footer, where the available width is limited by the
+                        chat panel. The built-in dialogs are therefore hosted
+                        on the document body so that they are not clipped by
+                        the narrow footer.
+                    </p>
+                    <ul>
+                        <li>
+                            <code>dialogSettings.target</code> - Set to{' '}
+                            <code>'body'</code> to host the built-in dialogs on{' '}
+                            <code>document.body</code> instead of inside the
+                            editor container.
+                        </li>
+                    </ul>
                 </div>
             </div>
         );

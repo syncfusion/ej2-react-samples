@@ -144,7 +144,7 @@ export const ChartSampleOrder: Object = [
         'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to render and configure the 100 percent stacking column series.'
     },
     {
-        'path': 'chart/stacked-smart-labels', 'component': 'StackedSmartLabels', 'name': 'Stacked Smart Labels', 'order': '04', 'category': 'Bar Charts', 'type': 'new',
+        'path': 'chart/stacked-smart-labels', 'component': 'StackedSmartLabels', 'name': 'Stacked Smart Labels', 'order': '04', 'category': 'Bar Charts',
         'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to render and configure smart labels in the stacked column series.'
     },
     {
@@ -220,7 +220,7 @@ export const ChartSampleOrder: Object = [
         'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to render semi-pie and doughnut charts.'
     },
     {
-        'path': 'chart/smartlabels', 'component': 'SmartLabels', 'name': 'Smart Labels', 'order': '07', 'category': 'Accumulation Charts',
+        'path': 'chart/smartlabels', 'component': 'SmartLabels', 'name': 'Smart Labels', 'order': '07', 'category': 'Accumulation Charts', 'type': 'update',
         'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to arrange the labels smartly without overlapping with each other.'
     },
     {
@@ -322,6 +322,10 @@ export const ChartSampleOrder: Object = [
     {
         'path': 'chart/performance', 'component': 'Performance', 'name': 'Benchmark', 'order': '10', 'category': 'Performance',
         'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to render and configure the performance chart.'
+    },
+    {
+        'path': 'chart/webgl-rendering', 'component': 'WebGLBoost', 'name': 'WebGL Rendering', 'order': '10', 'category': 'Performance', 'type': 'new',
+        'description': 'This demo for Essential JavaScript2 Chart control shows WebGL boosted rendering of up to 25 million simulated vibration samples with selectable points, series type and count.'
     },
     {
         'path': 'chart/update-spline', 'component': 'UpdateSpline', 'name': 'Spline updating each second', 'order': '11', 'category': 'Real-time Charts',
@@ -444,8 +448,16 @@ export const ChartSampleOrder: Object = [
         'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates the behaviour of the axis crossing in chart.'
     },
     {
-        'path': 'chart/multi-axis-combination', 'component': 'MultiAxisCombination', 'name': 'Multi Axis Combination', 'order': '14', 'category': 'Chart Axes', 'type': 'new',
+        'path': 'chart/decimal-intervals', 'component': 'DecimalIntervals', 'name': 'Decimal Intervals', 'order': '14', 'category': 'Chart Axes', 'type': 'new',
+        'description': 'This demo sample for React Chart component demonstrates the allowDecimals property of an axis, which restricts the axis labels to whole numbers.'
+    },
+    {
+        'path': 'chart/multi-axis-combination', 'component': 'MultiAxisCombination', 'name': 'Multi Axis Combination', 'order': '14', 'category': 'Chart Axes',
         'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to render multiple axes in chart.'
+    },
+    {
+        'path': 'chart/axis-break', 'component': 'AxisBreaks', 'name': 'Axis Break', 'order': '14', 'category': 'Chart Axes', 'type': 'new',
+        'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to hide a range of axis values using axis breaks in chart.'
     },
     {
         'path': 'chart/sorting', 'component': 'Sorting', 'name': 'Sorting', 'order': '15', 'category': 'Chart Customization',
@@ -472,6 +484,10 @@ export const ChartSampleOrder: Object = [
         'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to render and configure the data label template.'
     },
     {
+        'path': 'chart/smart-data-labels', 'component': 'SmartDataLabels', 'name': 'Smart Data Labels', 'order': '15', 'category': 'Chart Customization', 'type': 'new',
+        'description': 'This demo for Essential JavaScript2 Chart control shows how smart data labels reposition colliding labels, hide overlaps and skip duplicate labels on a solar share chart.'
+    },
+    {
         'path': 'chart/tooltip-template', 'component': 'ChartTooltipTemplate', 'name' :'Tooltip Template', 'order' : '15','category': 'Chart Customization',
         'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to render and configure the tooltip template.'
     },
@@ -480,8 +496,8 @@ export const ChartSampleOrder: Object = [
         'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to render and configure the vertical chart.'
     },
     {
-        'path': 'chart/empty-point', 'component': 'EmptyPoint', 'name': 'Empty Points', 'order': '15', 'category': 'Chart Customization',
-        'description': 'This demo sample for Essential JavaScript2 Chart control demonstrates how to render and configure the empty points.'
+        'path': 'chart/empty-point', 'component': 'EmptyPoint', 'name': 'Empty Points', 'order': '15', 'category': 'Chart Customization', 'type': 'update',
+        'description': 'This demo shows how the Chart control handles missing X category values and missing Y values using emptyPointSettings in series.'
     },
     {
         'path': 'chart/chart-legend-template', 'component': 'ChartLegendTemplate', 'name': 'Legend Template', 'order': '15', 'category': 'Chart Customization', 

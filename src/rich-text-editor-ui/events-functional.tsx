@@ -1,38 +1,32 @@
 import * as React from 'react';
 import './events.css';
 import { ToolbarItemClickedEventArgs } from '@syncfusion/ej2-richtexteditor-ui/src/richtexteditor-ui/model/toolbar-settings';
+import { BeforeCommandExecuteEventArgs, CommandExecutedEventArgs, BeforeKeyActionEventArgs } from '@syncfusion/ej2-richtexteditor-ui/src/common/command-catalog';
 import {
     RichTextEditorUIComponent,
-    Inject,
-    SlashCommand,
     BeforeDialogCloseEventArgs,
     BeforeDialogOpenEventArgs,
     BeforeFileDropEventArgs,
     BeforeFileUploadEventArgs,
     BlurEventArgs,
     ChangeEventArgs,
+    FileRemovingEventArgs,
+    FileSelectedEventArgs,
+    FileUploadFailedEventArgs,
+    FileUploadSuccessEventArgs,
+    FileUploadingEventArgs,
     FocusEventArgs,
-    SlashCommandItemSelectArgs
+    SlashCommandItemSelectArgs,
+    standardExtension
 } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
 import { updateSampleSection } from '../common/sample-base';
 import { PropertyPane } from '../common/property-pane';
 
-// ActionBegin and ActionComplete event args are internal to the controller layer
-// and not part of the public typings, so we declare them locally.
-interface ActionBeginEventArgs {
-    action?: string;
-    cancel?: boolean;
-    [key: string]: unknown;
-}
-
-interface ActionCompleteEventArgs {
-    action?: string;
-    [key: string]: unknown;
-}
-
 function Events() {
     const rteRef = React.useRef<RichTextEditorUIComponent | null>(null);
+
+    const hostUrl: string = 'https://services.syncfusion.com/js/production/';
 
     React.useEffect(() => {
         updateSampleSection();
@@ -59,11 +53,14 @@ function Events() {
     const onBlur = (_args: BlurEventArgs): void => {
         appendElement('Rich Text Editor UI <b>blur</b> event called<hr>');
     };
-    const onActionBegin = (args: ActionBeginEventArgs): void => {
-        appendElement('<b>' + (args.action || '') + '</b> action is called<hr>');
+    const onBeforeCommandExecute = (args: BeforeCommandExecuteEventArgs): void => {
+        appendElement('<b>' + args.command + '</b> command is about to execute<hr>');
     };
-    const onActionComplete = (args: ActionCompleteEventArgs): void => {
-        appendElement('<b>' + (args.action || '') + '</b> action is completed<hr>');
+    const onCommandExecuted = (args: CommandExecutedEventArgs): void => {
+        appendElement('<b>' + args.command + '</b> command is executed with status <b>' + args.status + '</b><hr>');
+    };
+    const onBeforeKeyAction = (args: BeforeKeyActionEventArgs): void => {
+        appendElement('<b>' + args.key + '</b> key action is about to run<hr>');
     };
     const onChange = (_args: ChangeEventArgs): void => {
         appendElement('Rich Text Editor UI <b>change</b> event called<hr>');
@@ -86,6 +83,37 @@ function Events() {
     const onSlashCommandItemSelect = (_args: SlashCommandItemSelectArgs): void => {
         appendElement('Rich Text Editor UI <b>slashCommanditemSelect</b> event called<hr>');
     };
+    const onFileSelected = (_args: FileSelectedEventArgs): void => {
+        appendElement('Rich Text Editor UI <b>fileSelected</b> event called<hr>');
+    };
+    const onFileUploading = (_args: FileUploadingEventArgs): void => {
+        appendElement('Rich Text Editor UI <b>fileUploading</b> event called<hr>');
+    };
+    const onFileUploadSuccess = (_args: FileUploadSuccessEventArgs): void => {
+        appendElement('Rich Text Editor UI <b>fileUploadSuccess</b> event called<hr>');
+    };
+    const onFileUploadFailed = (_args: FileUploadFailedEventArgs): void => {
+        appendElement('Rich Text Editor UI <b>fileUploadFailed</b> event called<hr>');
+    };
+    const onFileRemoving = (_args: FileRemovingEventArgs): void => {
+        appendElement('Rich Text Editor UI <b>fileRemoving</b> event called<hr>');
+    };
+
+    const onResizeStart = (): void => {
+        appendElement('Rich Text Editor UI <b>resizeStart</b> event called<hr>');
+    };
+    const onResizing = (): void => {
+        appendElement('Rich Text Editor UI <b>resizing</b> event called<hr>');
+    };
+    const onResizeStop = (): void => {
+        appendElement('Rich Text Editor UI <b>resizeStop</b> event called<hr>');
+    };
+    const onBeforePasteCleanup = (): void => {
+        appendElement('Rich Text Editor UI <b>beforePasteCleanup</b> event called<hr>');
+    };
+    const onAfterPasteCleanup = (): void => {
+        appendElement('Rich Text Editor UI <b>afterPasteCleanup</b> event called<hr>');
+    };
 
     const onClearClick = (): void => {
         const log = document.getElementById('EventLog');
@@ -97,28 +125,42 @@ function Events() {
             <div className="control-section">
                 <div className="col-lg-9">
                    <RichTextEditorUIComponent
-                       id="defaultRTE"
+                       id="editor"
                        ref={rteRef}
                        toolbarSettings={{
-                           items: ['Bold', 'Italic', 'Underline', '|', 'FontColor', 'BackgroundColor', '|', 'FontName', 'FontSize', '|', 'Table', 'Image', 'Link', '|', 'Formats', 'Alignment', 'NumberFormatList', 'BulletFormatList', '|', 'Undo', 'Redo'
-                           ],
+                           items: ['Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', 'Strikethrough', 'InlineCode', '|', 'Link', 'Image', 'Video', 'Audio', 'Table', 'CodeBlock', 'HorizontalLine', 'Quote', '|', 'Formats', 'Alignment', 'LineHeight', 'Callout', '|', 'BulletFormatList', 'NumberFormatList', 'Checklist', '|', 'Outdent', 'Indent', '|', 'FontColor', 'BackgroundColor', 'FontName', 'FontSize', '|', 'LowerCase', 'UpperCase', '|', 'Superscript', 'Subscript', '|', 'ClearFormat'],
                            itemClicked: onItemClick as any
                        }}
-                       slashCommandSettings={{ enable: true, itemSelect: onSlashCommandItemSelect as any }}
+                       slashCommandSettings={{ itemSelect: onSlashCommandItemSelect as any }}
                        created={onCreated}
                        destroyed={onDestroyed}
                        focus={onFocus}
                        blur={onBlur}
-                       actionBegin={onActionBegin as any}
-                       actionComplete={onActionComplete as any}
                        change={onChange}
+                       beforeCommandExecute={onBeforeCommandExecute}
+                       commandExecuted={onCommandExecuted}
+                       beforeKeyAction={onBeforeKeyAction}
                        beforeDialogOpen={onBeforeDialogOpen}
                        beforeDialogClose={onBeforeDialogClose}
                        beforeFileUpload={onBeforeFileUpload}
                        beforeFileDrop={onBeforeFileDrop}
-                   >
-                       <Inject services={[SlashCommand]} />
-                   </RichTextEditorUIComponent>
+                       fileSelected={onFileSelected}
+                       fileUploading={onFileUploading}
+                       fileUploadSuccess={onFileUploadSuccess}
+                       fileUploadFailed={onFileUploadFailed}
+                       fileRemoving={onFileRemoving}
+                       resizeStart={onResizeStart}
+                       resizing={onResizing}
+                       resizeStop={onResizeStop}
+                       beforePasteCleanup={onBeforePasteCleanup}
+                       afterPasteCleanup={onAfterPasteCleanup}
+                       imageSettings={{
+                           uploadUrl: hostUrl + 'api/RichTextEditor/SaveFile',
+                           removeUrl: hostUrl + 'api/RichTextEditor/DeleteFile',
+                           imageUrl: hostUrl + 'RichTextEditor/'
+                       }}
+                       extensions={[standardExtension]}
+                   />
                 </div>
                 <div className="col-lg-3 property-section">
                     <PropertyPane title="Event Trace">
@@ -176,47 +218,41 @@ function Events() {
                 </div>
             </div>
             <div id="action-description">
-                <p>This sample demonstrates the events that trigger on every action of the Rich Text Editor. The event details are
-                    showcased in the event trace panel.
-                </p>
+                <p>This sample demonstrates the events that trigger on every action of the Rich Text Editor UI. The event details are
+                    showcased in the event trace panel.</p>
             </div>
             <div id="description">
                 <p>The Rich Text Editor triggers the events based on its actions.
                     The events can be used as an extension point to perform custom operations.</p>
                 <ul>
-                    <li><code>change</code> - Triggers when the editor gets blurred and changes are made to the content.</li>
+                    <li><code>created</code> - Triggers when the control is created.</li>
+                    <li><code>destroyed</code> - Triggers when the control is destroyed.</li>
                     <li><code>focus</code> - Triggers when the editor is in focus.</li>
                     <li><code>blur</code> - Triggers when focused out of the editor.</li>
-                    <li><code>actionBegin</code> - Triggers before the execution of command.</li>
-                    <li><code>actionComplete</code> - Triggers after the execution of command.</li>
-                    <li><code>created</code> - Triggers when the control is created.</li>
-                    <li><code>beforeDialogOpen</code> &ndash; Event triggers when the dialog is being opened..</li>
-                    <li><code>dialogOpen</code> &ndash; Event triggers when a dialog is opened.</li>
-                    <li><code>dialogClose</code> &ndash; Event triggers after the dialog has been closed.</li>
-                    <li><code>beforeQuickToolbarOpen</code> &ndash; Event triggers when the quick toolbar is being opened.</li>
-                    <li><code>quickToolbarOpen</code> &ndash; Event triggers when a quick toolbar is opened.</li>
-                    <li><code>quickToolbarClose</code> &ndash; Event triggers after the quick toolbar has been closed.</li>
-                    <li><code>imageSelected</code> &ndash; Event triggers when the image is selected or dragged into the insert image
-                        dialog</li>
-                    <li><code>imageUploading</code> &ndash; Event triggers when the selected image begins to upload in the insert image
-                        dialog</li>
-                    <li><code>imageUploadSuccess</code> &ndash; Event triggers when the image is successfully uploaded to the server side
-                    </li>
-                    <li><code>imageUploadFailed</code> &ndash; Event triggers when there is an error in the image upload</li>
-                    <li><code>imageRemoving</code> &ndash; Event triggers when the selected image is cleared from the insert image dialog
-                    </li>
-                    <li><code>destroyed</code> &ndash; Triggers when the control is destroyed.</li>
-                    <li><code>beforeSanitizeHtml</code> &ndash; Event triggers before sanitize the value. It's only applicable to
-                        editorMode as `HTML`</li>
-                    <li><code>resizing</code> &ndash; Triggers only when resizing the image</li>
-                    <li><code>resizeStart</code> &ndash;Triggers only when start resize the image</li>
-                    <li><code>resizeStop</code> &ndash; Triggers only when stop resize the image</li>
-                    <li><code>selectionChanged</code> &ndash; Triggers only when the selection within the editor is modified.</li>
+                    <li><code>change</code> - Triggers when the content of the editor is changed.</li>
+                    <li><code>beforeCommandExecute</code> - Triggers before every command runs.</li>
+                    <li><code>commandExecuted</code> - Triggers after every command that ran, with its status.</li>
+                    <li><code>beforeKeyAction</code> - Triggers before the editor handles Enter, Backspace or Delete.</li>
+                    <li><code>beforeDialogOpen</code> - Triggers before a built-in dialog is opened.</li>
+                    <li><code>beforeDialogClose</code> - Triggers before a built-in dialog is closed.</li>
+                    <li><code>beforeFileUpload</code> - Triggers before a file is uploaded.</li>
+                    <li><code>beforeFileDrop</code> - Triggers when a file is dropped into the editor.</li>
+                    <li><code>fileSelected</code> - Triggers when a file is selected for upload.</li>
+                    <li><code>fileUploading</code> - Triggers when the selected file begins to upload.</li>
+                    <li><code>fileUploadSuccess</code> - Triggers when the file is successfully uploaded.</li>
+                    <li><code>fileUploadFailed</code> - Triggers when there is an error during the file upload.</li>
+                    <li><code>fileRemoving</code> - Triggers when the selected file is removed.</li>
+<li><code>resizeStart</code> - Triggers when the resize operation starts. The event arguments are of type <code>ResizeStartEventArgs</code>.</li>
+<li><code>resizing</code> - Triggers continuously while the editor is being resized. The event arguments are of type <code>ResizingEventArgs</code>.</li>
+<li><code>resizeStop</code> - Triggers when the resize operation is completed. The event arguments are of type <code>ResizeStopEventArgs</code>.</li>
+<li><code>beforePasteCleanup</code> - Triggers before the pasted content is cleaned up. The event arguments are of type <code>BeforePasteCleanupEventArgs</code>.</li>
+<li><code>afterPasteCleanup</code> - Triggers after the pasted content is cleaned up. The event arguments are of type <code>AfterPasteCleanupEventArgs</code>.</li>
                 </ul>
-                <p><b>Injecting Module</b></p>
-                <p>The above features built as modules have to be included in your application. For example, to use image and link,
-                    inject the specific module using
-                    <code>RichTextEditor.Inject (Toolbar, Link, Image, HtmlEditor, QuickToolbar, Table, EmojiPicker, PasteCleanup, Audio ,Video, FormatPainter, FileManager)</code>.
+                <p><b>Enabling Extensions</b></p>
+                <p>The above features are provided as extensions and have to be included in your application. To use them,
+                    add the required extensions to the <code>extensions</code> collection of the editor. For example, to use
+                    image and link, use <code>standardExtension</code> or list the individual extensions using
+                    <code>extensions: [imageExtension, linkExtension]</code>.
                 </p>
             </div>
         </div>

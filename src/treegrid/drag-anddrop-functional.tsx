@@ -23,7 +23,7 @@ const DragAndDropBetween = () => {
                             allowPaging={true}
                             pageSettings={{ pageCount: 2 }}
                             allowRowDragAndDrop={true}
-                            rowDropSettings={{ targetID: 'DestGrid' }}
+                            rowDropSettings={{ targetID: ['DestGrid'] }}
                             selectionSettings={{ type: 'Multiple' }}>
                             <ColumnsDirective>
                                 <ColumnDirective field='taskID'  isPrimaryKey={true} headerText='Task ID' width='100' textAlign='Right'></ColumnDirective>
@@ -42,7 +42,7 @@ const DragAndDropBetween = () => {
                             allowPaging={true}
                             pageSettings={{ pageCount: 2 }}
                             allowRowDragAndDrop={true}
-                            rowDropSettings={{ targetID: 'TreeGrid' }}
+                            rowDropSettings={{ targetID: ['TreeGrid'] }}
                             selectionSettings={{ type: 'Multiple' }}>
                             <ColumnsDirective>
                                 <ColumnDirective field='taskID' isPrimaryKey={true} headerText='Task ID' width='100' textAlign='Right'></ColumnDirective>
@@ -71,7 +71,7 @@ const DragAndDropBetween = () => {
             </a></code> component's <code>
                 <a target="_blank"
                 href="https://ej2.syncfusion.com/react/documentation/api/treegrid/rowDropSettings/#targetid">
-                targetID </a></code> property specifies the target onto which the Tree Grid rows should be dropped.</p>
+                targetID </a></code> property accepts an array of TreeGrid IDs. This demo uses <code>['destTree']</code> as its target; additional IDs can be provided to support multiple drop targets.</p>
           <p>For the row drag and drop feature to function correctly, it's essential to have a primary key column. To define this primary key, ensure that <code><a target="_blank"
             href="https://ej2.syncfusion.com/react/documentation/api/treegrid/column/#isprimarykey">
             isPrimaryKey

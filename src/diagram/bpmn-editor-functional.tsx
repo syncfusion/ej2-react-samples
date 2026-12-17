@@ -1,421 +1,617 @@
-// Import React and necessary components from React Diagram library for building the BPMN editor.
 import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-    SymbolPaletteComponent,
-    SymbolInfo,
-    Diagram,
-    NodeModel,
-    ConnectorModel,
-    NodeConstraints,
-    BpmnShapeModel,
-    ContextMenuSettingsModel,
-    DiagramComponent,
-    BpmnShape,
-    BpmnLoops,
-    BpmnTriggers,
-    DiagramBeforeMenuOpenEventArgs,
-    BpmnBoundary,
-    BpmnDataObjects,
-    BpmnTasks,
-    BpmnEvents,
-    BpmnGateways,
-    IDragEnterEventArgs,
-    Inject,
-    BpmnDiagrams,
-    UndoRedo,
-    DiagramContextMenu,
-    DataBinding,
-    Segments,
+    DiagramComponent, SymbolPaletteComponent, Inject, BpmnDiagrams, UndoRedo, ImportAndExportBPMN, PrintAndExport,
+    DiagramTools, SnapConstraints, NodeModel, ConnectorModel, Node, Connector, SymbolInfo, PaletteModel,
+    ISelectionChangeEventArgs, ContextMenuSettingsModel, DiagramContextMenu, DiagramBeforeMenuOpenEventArgs, BpmnLoops, BpmnTriggers,
+    BpmnBoundary, BpmnDataObjects, BpmnTasks, BpmnEvents, BpmnGateways, BpmnImportResult, BpmnImportDiagnostic, BpmnExportResult,
+    BpmnExportDiagnostic, BpmnShapeModel, SwimLaneModel, Diagram, NodeConstraints
 } from "@syncfusion/ej2-react-diagrams";
+import { ButtonComponent, CheckBoxComponent, ChangeEventArgs as CheckChangeArgs } from "@syncfusion/ej2-react-buttons";
+import { MenuEventArgs } from "@syncfusion/ej2-react-splitbuttons";
+import { DropDownListComponent, ChangeEventArgs as ListChangeArgs } from "@syncfusion/ej2-react-dropdowns";
+import { TextBoxComponent } from "@syncfusion/ej2-react-inputs";
+import { DialogComponent } from "@syncfusion/ej2-react-popups";
 import { updateSampleSection } from "../common/sample-base";
-import { MenuEventArgs } from "@syncfusion/ej2-navigations";
-import "./bpmn-icons.css"; // Importing CSS for BPMN icons
+import { bpmnExamples, BpmnExample } from './bpmn-editor-data';
+import "./bpmn-editor.css";
 
-let diagram: Diagram;
-let paletteIconInstance: HTMLElement;
-let paletteSpaceInstance: HTMLElement;
+/**
+ * BPMN editor: open a BPMN 2.0 file from another modeler, edit it, and save it back as BPMN.
+ */
 
-// Function to initialize a node
-const createNode = (id: string, width: number, height: number, offsetX: number, offsetY: number,
-    shape: any, annotations: any[] = [], margin: any = {}, style: any = {}, constraints: any = NodeConstraints.Default): NodeModel => ({
-      id: id,
-      width: width,
-      height: height,
-      offsetX: offsetX,
-      offsetY: offsetY,
-      shape: shape,
-      annotations,
-      margin: margin,
-      style: style,
-      constraints: constraints
+// ---------- Palette ----------
+
+// Symbol ids are used as CSS selectors by the palette, so they have no spaces; the label is what people see.
+const flowNode = (id: string, label: string, width: number, height: number, shape: BpmnShapeModel): NodeModel =>
+    ({ id: id, width: width, height: height, shape: shape, tooltip: { content: label }, addInfo: { label: label } });
+const flow = (id: string, label: string, shape: object): ConnectorModel =>
+    ({ id: id, type: 'Orthogonal', sourcePoint: { x: 0, y: 0 }, targetPoint: { x: 50, y: 50 }, shape: shape, tooltip: { content: label },
+       addInfo: { label: label } } as ConnectorModel);
+
+const palettes: PaletteModel[] = [
+    {
+        id: 'events', title: 'Events', expanded: true, symbols: [
+            flowNode('StartEvent', 'Start', 40, 40, { type: 'Bpmn', shape: 'Event', event: { event: 'Start' } }),
+            flowNode('IntermediateEvent', 'Intermediate', 40, 40, { type: 'Bpmn', shape: 'Event', event: { event: 'Intermediate' } }),
+            flowNode('EndEvent', 'End', 40, 40, { type: 'Bpmn', shape: 'Event', event: { event: 'End' } }),
+            flowNode('NonInterruptingStartEvent', 'NonInterruptingStart', 40, 40, { type: 'Bpmn', shape: 'Event',
+                event: { event: 'NonInterruptingStart'} })
+        ]
+    },
+    {
+        id: 'activities', title: 'Activities', expanded: true, symbols: [
+            flowNode('Task', 'Task', 96, 64, { type: 'Bpmn', shape: 'Activity', activity: { activity: 'Task' } }),
+            flowNode('SubProcess', 'Sub-process', 96, 64, {
+                type: 'Bpmn', shape: 'Activity', activity: { activity: 'SubProcess', subProcess: { collapsed: true } }
+            }),
+            flowNode('CallActivity', 'Call activity', 96, 64, { type: 'Bpmn', shape: 'Activity', activity: { activity: 'Task', task: { call: true } } }),
+            flowNode('UserTask', 'User task', 96, 64, { type: 'Bpmn', shape: 'Activity',
+                activity: { activity: 'Task', task: { type: 'User' } } })
+        ]
+    },
+    {
+        id: 'gateways', title: 'Gateways', expanded: true, symbols: [
+            flowNode('ExclusiveGateway', 'Exclusive', 50, 50, { type: 'Bpmn', shape: 'Gateway', gateway: { type: 'Exclusive' } }),
+            flowNode('ParallelGateway', 'Parallel', 50, 50, { type: 'Bpmn', shape: 'Gateway', gateway: { type: 'Parallel' } }),
+            flowNode('InclusiveGateway', 'Inclusive', 50, 50, { type: 'Bpmn', shape: 'Gateway', gateway: { type: 'Inclusive' } }),
+            flowNode('EventBasedGateway', 'Event-based', 50, 50, { type: 'Bpmn', shape: 'Gateway', gateway: { type: 'EventBased' } })
+        ]
+    },
+    {
+        id: 'data', title: 'Data and artifacts', expanded: true, symbols: [
+            flowNode('DataObject', 'Data object', 40, 50, { type: 'Bpmn', shape: 'DataObject', dataObject: { type: 'None' } }),
+            flowNode('DataStore', 'Data store', 50, 50, { type: 'Bpmn', shape: 'DataSource' }),
+            flowNode('TextAnnotation', 'Annotation', 90, 50, { type: 'Bpmn', shape: 'TextAnnotation' })
+        ]
+    },
+    {
+        id: 'flows', title: 'Flows', expanded: true, symbols: [
+            flow('SequenceFlow', 'Sequence', { type: 'Bpmn', flow: 'Sequence', sequence: 'Normal' }),
+            flow('MessageFlow', 'Message', { type: 'Bpmn', flow: 'Message', message: 'Default' }),
+            flow('AssociationFlow', 'Association', { type: 'Bpmn', flow: 'Association', association: 'Directional' })
+        ]
+    }
+];
+
+// Hotel booking template: declare the BPMN nodes and connectors directly in this sample.
+const hotelBookingNodes: NodeModel[] = [
+    { id: 'Start_BookingRequested', width: 40, height: 40, offsetX: 35, offsetY: 230,
+        shape: { type: 'Bpmn', shape: 'Event', event: { event: 'Start' } } },
+    { id: 'HazardEnd', width: 40, height: 40, offsetX: 305, offsetY: 420,
+        annotations: [{ content: 'Hazard', verticalAlignment: 'Top', margin: { top: 20 } }],
+        shape: { type: 'Bpmn', shape: 'Event', event: { event: 'End' } } },
+    { id: 'CancelledEnd', width: 40, height: 40, offsetX: 545, offsetY: 420,
+        annotations: [{ content: 'Cancelled', verticalAlignment: 'Top', margin: { top: 20 } }],
+        shape: { type: 'Bpmn', shape: 'Event', event: { event: 'End', trigger: 'Cancel' } } },
+    { id: 'End_TripBooked', width: 40, height: 40, offsetX: 665, offsetY: 230,
+        annotations: [{ content: 'Trip booked', verticalAlignment: 'Top', margin: { top: 20 } }],
+        shape: { type: 'Bpmn', shape: 'Event', event: { event: 'End' } } },
+    { id: 'Start_Tx', width: 30, height: 30, margin: { left: 40, top: 80 },
+        shape: { type: 'Bpmn', shape: 'Event', event: { event: 'Start' } } },
+    { id: 'Task_BookHotel', width: 95, height: 70, margin: { left: 110, top: 20 },
+        annotations: [{ content: 'Book hotel', offset: { x: 0.5, y: 0.6 } }],
+        shape: { type: 'Bpmn', shape: 'Activity',
+            activity: { activity: 'Task', task: { type: 'Service', loop: 'ParallelMultiInstance' } } } },
+    { id: 'Boundary_Compensate', width: 30, height: 30, margin: { left: 170, top: 100 },
+        shape: { type: 'Bpmn', shape: 'Event', event: { event: 'Intermediate', trigger: 'Compensation' } } },
+    { id: 'Task_ChargeCard', width: 95, height: 70, margin: { left: 290, top: 20 },
+        annotations: [{ content: 'Charge credit card', offset: { x: 0.5, y: 0.6 } }],
+        shape: { type: 'Bpmn', shape: 'Activity',
+            activity: { activity: 'Task', task: { type: 'Service' } } } },
+    { id: 'Boundary_CardDeclined', width: 30, height: 30, margin: { left: 350, top: 100 },
+        shape: { type: 'Bpmn', shape: 'Event', event: { event: 'Intermediate', trigger: 'Error' } } },
+    { id: 'End_TxDone', width: 30, height: 30, margin: { left: 440, top: 80 },
+        shape: { type: 'Bpmn', shape: 'Event', event: { event: 'End' } } },
+    { id: 'Task_CancelHotel', width: 90, height: 80, margin: { left: 240, top: 160 },
+        annotations: [{ content: 'Cancel hotel reservation', offset: { x: 0.5, y: 0.6 } }],
+        shape: { type: 'Bpmn', shape: 'Activity',
+            activity: { activity: 'Task', task: { type: 'User', compensation: true } } } },
+    { id: 'End_PaymentFailed', width: 30, height: 30, margin: { left: 440, top: 210 },
+        shape: { type: 'Bpmn', shape: 'Event', event: { event: 'End', trigger: 'Cancel' } } },
+    { id: 'Tx_BookTrip', width: 520, height: 250, offsetX: 355, offsetY: 230,
+        constraints: NodeConstraints.Default | NodeConstraints.AllowDrop,
+        shape: { type: 'Bpmn', shape: 'Activity', activity: { activity: 'SubProcess',
+            subProcess: { type: 'Transaction', collapsed: false,
+                processes: ['Start_Tx', 'Task_BookHotel', 'Boundary_Compensate', 'Task_ChargeCard',
+                    'Boundary_CardDeclined', 'End_TxDone', 'Task_CancelHotel', 'End_PaymentFailed'] } } } }
+];
+
+const hotelBookingConnectors: ConnectorModel[] = [
+    { id: 'Flow_ToTransaction', type: 'Orthogonal', sourceID: 'Start_BookingRequested', targetID: 'Tx_BookTrip',
+        shape: { type: 'Bpmn', flow: 'Sequence', sequence: 'Normal' } },
+    { id: 'Flow_ToTripBooked', type: 'Orthogonal', sourceID: 'Tx_BookTrip', targetID: 'End_TripBooked',
+        sourcePortID: 'success', shape: { type: 'Bpmn', flow: 'Sequence', sequence: 'Normal' } },
+    { id: 'Flow_FailureToHazard', type: 'Orthogonal', sourceID: 'Tx_BookTrip', targetID: 'HazardEnd',
+        sourcePortID: 'failure', annotations: [{ content: 'Booking system failure', offset: 0.5 }],
+        segments: [{ type: 'Orthogonal', length: 50, direction: 'Bottom' }],
+        shape: { type: 'Bpmn', flow: 'Sequence', sequence: 'Normal' } },
+    { id: 'Flow_CancelToCancelled', type: 'Orthogonal', sourceID: 'Tx_BookTrip', targetID: 'CancelledEnd',
+        sourcePortID: 'cancel', segments: [{ type: 'Orthogonal', length: 50, direction: 'Bottom' }],
+        shape: { type: 'Bpmn', flow: 'Sequence', sequence: 'Normal' } },
+    { id: 'Flow_TxToBook', type: 'Orthogonal', sourceID: 'Start_Tx', targetID: 'Task_BookHotel',
+        shape: { type: 'Bpmn', flow: 'Sequence', sequence: 'Normal' } },
+    { id: 'Flow_BookToCharge', type: 'Orthogonal', sourceID: 'Task_BookHotel', targetID: 'Task_ChargeCard',
+        shape: { type: 'Bpmn', flow: 'Sequence', sequence: 'Normal' } },
+    { id: 'Flow_ChargeToDone', type: 'Orthogonal', sourceID: 'Task_ChargeCard', targetID: 'End_TxDone',
+        shape: { type: 'Bpmn', flow: 'Sequence', sequence: 'Normal' } },
+    { id: 'Assoc_Compensate', type: 'Orthogonal', sourceID: 'Boundary_Compensate', targetID: 'Task_CancelHotel',
+        shape: { type: 'Bpmn', flow: 'Association', association: 'Directional' },
+        style: { strokeDashArray: '2,2' },
+        segments: [{ type: 'Orthogonal', length: 30, direction: 'Bottom' }, { type: 'Orthogonal', length: 80, direction: 'Right' }] },
+    { id: 'Flow_CannotChargeCard', type: 'Orthogonal', sourceID: 'Boundary_CardDeclined', targetID: 'End_PaymentFailed',
+        annotations: [{ content: 'Cannot charge card', offset: 0.5 }],
+        segments: [{ type: 'Orthogonal', length: 50, direction: 'Bottom' }],
+        shape: { type: 'Bpmn', flow: 'Sequence', sequence: 'Normal' } }
+];
+
+// ---------- Context menu for BPMN shapes ----------
+
+//Initializes the context menu for shapes.
+const contextMenu: ContextMenuSettingsModel = {
+  show: true, items: [
+    {
+      text: 'Ad-Hoc', id: 'Adhoc',
+      items: [{ text: 'None', iconCss: 'e-adhocs e-bpmn-event e-bpmn-icons e-None', id: 'AdhocNone' },
+      { iconCss: 'e-adhocs e-bpmn-icons e-adhoc', text: 'Ad-Hoc', id: 'AdhocAdhoc' }]
+    }, {
+      text: 'Loop', id: 'Loop',
+      items: [{ text: 'None', iconCss: 'e-loop e-bpmn-icons e-None', id: 'LoopNone' },
+      { text: 'Standard', iconCss: 'e-loop e-bpmn-icons e-Loop', id: 'Standard' },
+      { text: 'Parallel Multi-Instance', iconCss: 'e-loop e-bpmn-icons e-ParallelMI', id: 'ParallelMultiInstance' },
+      { text: 'Sequence Multi-Instance', iconCss: 'e-loop e-bpmn-icons e-SequentialMI', id: 'SequenceMultiInstance' }]
+    }, {
+      text: 'Compensation', id: 'taskCompensation',
+      items: [{ text: 'None', iconCss: 'e-compensation e-bpmn-icons e-None', id: 'CompensationNone' },
+      { iconCss: 'e-compensation e-bpmn-icons e-Compensation', text: 'Compensation', id: 'CompensationCompensation' }]
+    }, {
+      text: 'Activity-Type', id: 'Activity-Type',
+      items: [{ text: 'Collapsed sub-process', iconCss: 'e-bpmn-icons e-SubProcess', id: 'CollapsedSubProcess' },
+      { iconCss: 'e-bpmn-icons e-Task', text: 'Expanded sub-process', id: 'ExpandedSubProcess' }]
+    }, {
+      text: 'Boundry', id: 'Boundry',
+      items: [{ text: 'Default', iconCss: 'e-boundry e-bpmn-icons e-Default', id: 'Default' },
+      { text: 'Call', iconCss: 'e-boundry e-bpmn-icons e-Call', id: 'BoundryCall' },
+      { text: 'Event', iconCss: 'e-boundry e-bpmn-icons e-Event', id: 'BoundryEvent' }]
+    }, {
+      text: 'Data Object', id: 'DataObject',
+      items: [{ text: 'None', iconCss: 'e-data e-bpmn-icons e-None', id: 'DataObjectNone' },
+      { text: 'Input', iconCss: 'e-data e-bpmn-icons e-DataInput', id: 'Input' },
+      { text: 'Output', iconCss: 'e-data e-bpmn-icons e-DataOutput', id: 'Output' }]
+    }, {
+      text: 'Collection', id: 'collection',
+      items: [{ text: 'None', iconCss: 'e-collection e-bpmn-icons e-None', id: 'collectionNone' },
+      { text: 'Collection', iconCss: 'e-collection e-bpmn-icons e-ParallelMI', id: 'Collectioncollection' }]
+    }, {
+      text: 'Call', id: 'DeftCall',
+      items: [{ text: 'None', iconCss: 'e-call e-bpmn-icons e-None', id: 'CallNone' },
+      { text: 'Call', iconCss: 'e-call e-bpmn-icons e-CallActivity', id: 'CallCall' }]
+    }, {
+      text: 'Trigger Result', id: 'TriggerResult',
+      items: [{ text: 'None', id: 'TriggerNone', iconCss: 'e-trigger e-bpmn-icons e-None' },
+      { text: 'Message', id: 'Message', iconCss: 'e-trigger e-bpmn-icons e-InMessage' },
+      { text: 'Multiple', id: 'Multiple', iconCss: 'e-trigger e-bpmn-icons e-InMultiple' },
+      { text: 'Parallel', id: 'Parallel', iconCss: 'e-trigger e-bpmn-icons e-InParallelMultiple' },
+      { text: 'Signal', id: 'Signal', iconCss: 'e-trigger e-bpmn-icons e-InSignal' },
+      { text: 'Timer', id: 'Timer', iconCss: 'e-trigger e-bpmn-icons e-InTimer' },
+      { text: 'Cancel', id: 'Cancel', iconCss: 'e-trigger e-bpmn-icons e-CancelEnd' },
+      { text: 'Escalation', id: 'Escalation', iconCss: 'e-trigger e-bpmn-icons e-InEscalation' },
+      { text: 'Error', id: 'Error', iconCss: 'e-trigger e-bpmn-icons e-InError' },
+      { text: 'Compensation', id: 'triggerCompensation', iconCss: 'e-trigger e-bpmn-icons e-InCompensation' },
+      { text: 'Terminate', id: 'Terminate', iconCss: 'e-trigger e-bpmn-icons e-TerminateEnd' },
+      { text: 'Conditional', id: 'Conditional', iconCss: 'e-trigger e-bpmn-icons e-InConditional' },
+      { text: 'Link', id: 'Link', iconCss: 'e-trigger e-bpmn-icons e-ThrowLinkin' }
+      ]
+    },
+    {
+      text: 'Event Type', id: 'EventType',
+      items: [{ text: 'Start', id: 'Start', iconCss: 'e-event e-bpmn-icons e-NoneStart', },
+      { text: 'Intermediate', id: 'Intermediate', iconCss: 'e-event e-bpmn-icons e-InterruptingNone' },
+      { text: 'NonInterruptingStart', id: 'NonInterruptingStart', iconCss: 'e-event e-bpmn-icons e-Noninterruptingstart' },
+      { text: 'ThrowingIntermediate', id: 'ThrowingIntermediate', iconCss: 'e-event e-bpmn-icons e-ThrowingIntermediate' },
+      {
+        text: 'NonInterruptingIntermediate', id: 'NonInterruptingIntermediate',
+        iconCss: 'e-event e-bpmn-icons e-NoninterruptingIntermediate'
+      },
+      { text: 'End', id: 'End', iconCss: 'e-event e-bpmn-icons e-NoneEnd' }]
+    }, {
+      text: 'Task Type', id: 'TaskType',
+      items: [
+        { text: 'None', id: 'TaskNone', iconCss: 'e-task e-bpmn-icons e-None' },
+        { text: 'Service', id: 'Service', iconCss: 'e-task e-bpmn-icons e-ServiceTask' },
+        { text: 'BusinessRule', id: 'BusinessRule', iconCss: 'e-task e-bpmn-icons e-BusinessRule' },
+        { text: 'InstantiatingReceive', id: 'InstantiatingReceive', iconCss: 'e-task e-bpmn-icons e-InstantiatingReceive' },
+        { text: 'Manual', id: 'Manual', iconCss: 'e-task e-bpmn-icons e-ManualCall' },
+        { text: 'Receive', id: 'Receive', iconCss: 'e-task e-bpmn-icons e-InMessage' },
+        { text: 'Script', id: 'Script', iconCss: 'e-task e-bpmn-icons e-ScriptCall' },
+        { text: 'Send', id: 'Send', iconCss: 'e-task e-bpmn-icons e-OutMessage' },
+        { text: 'User', id: 'User', iconCss: 'e-task e-bpmn-icons e-UserCall' },
+      ]
+    }, {
+      text: 'GateWay', id: 'GateWay',
+      iconCss: 'e-bpmn-icons e-Gateway', items: [
+        { text: 'None', id: 'GatewayNone', iconCss: 'e-gate e-bpmn-icons e-None' },
+        { text: 'Exclusive', iconCss: 'e-gate e-bpmn-icons e-ExclusiveGatewayWithMarker', id: 'Exclusive' },
+        { text: 'Inclusive', iconCss: 'e-gate e-bpmn-icons e-InclusiveGateway', id: 'Inclusive' },
+        { text: 'Parallel', iconCss: 'e-gate e-bpmn-icons e-ParallelGateway', id: 'GatewayParallel' },
+        { text: 'Complex', iconCss: 'e-gate e-bpmn-icons e-ComplexGateway', id: 'Complex' },
+        { text: 'EventBased', iconCss: 'e-gate e-bpmn-icons e-EventBasedGateway', id: 'EventBased' },
+        { text: 'ExclusiveEventBased', iconCss: 'e-gate e-bpmn-icons e-ExclusiveEventBased', id: 'ExclusiveEventBased' },
+        { text: 'ParallelEventBased', iconCss: 'e-gate e-bpmn-icons e-ParallelEventBasedGatewaytostart', id: 'ParallelEventBased' }
+      ]
+    },
+  ],
+  showCustomMenuOnly: true,
+};
+
+// ---------- Import and export notes ----------
+
+type NoteKind = 'Check' | 'Kept' | 'Error';
+interface NoteRow { kind: NoteKind; code: string; text: string; ids: string[]; }
+interface Report { title: string; fileName: string; source: string; status: string; rows: NoteRow[]; shapes: number; flows: number; }
+
+// Plain-language text for the import codes; codes not listed use the library's own message.
+const importNotes: { [code: string]: { kind: NoteKind; text: (count: number) => string } } = {
+    BoundaryEventNotAttached: { kind: 'Check', text: (count: number) => plural(count, 'boundary event is', 'boundary events are') +
+        ' drawn in place but won’t move with the activity they’re attached to.' },
+    NodeRepositioned: { kind: 'Check', text: (count: number) => plural(count, 'shape was', 'shapes were') + ' moved slightly to fit inside its lane.' },
+    LaneMembershipConflict: { kind: 'Check', text: (count: number) => plural(count, 'shape is', 'shapes are') +
+        ' drawn in a different lane from the one the file lists.' },
+    DanglingReference: { kind: 'Check', text: (count: number) => plural(count, 'connection points', 'connections point') +
+        ' to something that isn’t in the file, so it wasn’t drawn.' },
+    FlattenedLane: { kind: 'Check', text: (count: number) => plural(count, 'nested lane is', 'nested lanes are') +
+        ' shown as a top-level lane. The nesting is saved back.' },
+    MissingDiagramInfo: { kind: 'Kept', text: (count: number) => plural(count, 'element belongs', 'elements belong') +
+        ' to another diagram in the file. It isn’t shown here and is saved back unchanged.' },
+    UnsupportedElement: { kind: 'Kept', text: (count: number) => plural(count, 'element has', 'elements have') +
+        ' no Syncfusion shape. It’s kept and saved back unchanged.' },
+    UnsupportedAttribute: { kind: 'Kept', text: (count: number) => plural(count, 'setting isn’t', 'settings aren’t') +
+        ' editable here. They’re saved back unchanged.' },
+    UnsupportedExtension: { kind: 'Kept', text: (count: number) => 'Vendor settings (' + plural(count, 'namespace', 'namespaces') +
+        ') aren’t editable here. They’re saved back unchanged.' }
+};
+
+function plural(count: number, singularText: string, pluralText: string): string {
+    return count + ' ' + (count === 1 ? singularText : pluralText);
+}
+
+function groupNotes(diagnostics: (BpmnImportDiagnostic | BpmnExportDiagnostic)[], forImport: boolean): NoteRow[] {
+    const rows: { [code: string]: NoteRow } = {};
+    diagnostics.forEach((diagnostic: BpmnImportDiagnostic | BpmnExportDiagnostic) => {
+        const known: { kind: NoteKind; text: (count: number) => string } = forImport ? importNotes[diagnostic.code] : undefined;
+        const kind: NoteKind = diagnostic.severity === 'Error' ? 'Error' : known ? known.kind : 'Check';
+        const row: NoteRow = rows[diagnostic.code] || (rows[diagnostic.code] = { kind: kind, code: diagnostic.code, text: diagnostic.message, ids: [] });
+        if (diagnostic.elementId && row.ids.indexOf(diagnostic.elementId) < 0) { row.ids.push(diagnostic.elementId); }
+        const extension: string = (diagnostic as BpmnImportDiagnostic).namespace;
+        if (extension && row.ids.indexOf(extension) < 0) { row.ids.push(extension); }
     });
-      
-  
-  //Initializes the nodes for the diagram.
-  let nodes: NodeModel[] = [    
-  
-    createNode('start', 40, 40, 35, 180, { type: 'Bpmn', shape: 'Event', event: { event: 'Start' } }),
-  
-    createNode('subProcess', 520, 250, 355, 180, { shape: 'Activity', type: 'Bpmn', activity: { activity: 'SubProcess',
-      subProcess: { type: 'Transaction', collapsed: false, processes: ['processesStart', 'service', 'compensation', 
-      'error','processesTask', 'processesEnd', 'user', 'subProcessesEnd']}}},[],{},{},
-      NodeConstraints.Default | NodeConstraints.AllowDrop,
-    ),
-    
-    createNode('hazardEnd', 40, 40, 305, 370, { type: 'Bpmn', shape: 'Event', event: { event: 'End' } }, [
-      { id: 'label2', content: 'Hazard', verticalAlignment: 'Top', style: { fill: 'white', color: 'black' }, margin: { top: 20 } }
-    ]),
-    
-    createNode('cancelledEnd', 40, 40, 545, 370, { type: 'Bpmn', shape: 'Event', event: { event: 'End' } }, [
-      { id: 'cancelledEndLabel2', content: 'Cancelled', verticalAlignment: 'Top', style: { fill: 'white', color: 'black' }, margin: { top: 20 } }
-    ]),
-    
-    createNode('end', 40, 40, 665, 180, { type: 'Bpmn', shape: 'Event', event: { event: 'End' } }),
-    
-    createNode('processesStart', 30, 30, 0, 0, { type: 'Bpmn', shape: 'Event', event: { event: 'Start' } }, [], { left: 40, top: 80 }),
-    
-    createNode('service', 95, 70, 0, 0, {
-      type: 'Bpmn', shape: 'Activity', activity: { activity: 'Task', task: { type: 'Service', loop: 'ParallelMultiInstance' } } },
-      [{ id: 'serviceLabel2', content: 'Book hotel', style: { color: 'white' }, offset: { x: 0.5, y: 0.5 } }],
-      { left: 110, top: 20 }, { fill: '#6FAAB0' }
-    ),
-    
-    createNode('compensation', 30, 30, 0, 0, { type: 'Bpmn', shape: 'Event', event: { event: 'Intermediate', trigger: 'Compensation' } }, [], { left: 170, top: 100 }),
-    
-    createNode('processesTask', 95, 70, 0, 0, {
-      type: 'Bpmn', shape: 'Activity', activity: { activity: 'Task', task: { type: 'Service' } } }, 
-      [{ id: 'serviceLabel2', content: 'Charge credit card', style: { color: 'white' }, offset: { x: 0.5, y: 0.6 } } ],
-      { left: 290, top: 20 }, { fill: '#F6B53F' }
-    ),
-    
-    createNode('error', 30, 30, 0, 0, { type: 'Bpmn', shape: 'Event', event: { event: 'Intermediate', trigger: 'Error' } }, [], { left: 350, top: 100 }),
-    
-    createNode('processesEnd', 30, 30, 0, 0, { type: 'Bpmn', shape: 'Event', event: { event: 'End' } },[], { left: 440, top: 80 }),
-    
-    createNode('user', 90, 80, 0, 0, {
-      type: 'Bpmn', shape: 'Activity', activity: { activity: 'Task', task: { type: 'User', compensation: true } } }, 
-      [ { id: 'serviceLabel2', content: 'Cancel hotel reservation', style: { color: 'white' }, offset: { x: 0.5, y: 0.6 } } ], 
-      { left: 30, top: 160 }, { fill: '#E94649' }
-    ),
-    
-    createNode('subProcessesEnd', 30, 30, 0, 0, { type: 'Bpmn', shape: 'Event', event: { event: 'End' } }, [], { left: 440, top: 210 }),
-  ];
-  
-  
-  // Function to create a connector
-  const createConnector = (id: string, sourceID: string, targetID: string, sourcePortID = " ", targetPortID = "", type: Segments = "Orthogonal",
-      segments: any[] = [], annotations: any[] = [], shape: any = {}, style: any = {}): ConnectorModel => ({
-          id: id,
-          sourceID: sourceID,
-          targetID: targetID,
-          sourcePortID: sourcePortID,
-          targetPortID: targetPortID,
-          type: type,
-          segments: segments,
-          annotations: annotations,
-          shape: shape,
-          style: style
-      });
-  
-      
-  //Initializes the connectors for the diagram.
-  let connectors: ConnectorModel[] = [
-    createConnector('connector1', 'start', 'subProcess'),
-    createConnector('connector2', 'subProcess', 'end', 'success'),
-    createConnector('connector3', 'subProcess', 'hazardEnd', 'failure',"", 'Orthogonal', 
-      [{ type: 'Orthogonal', length: 50, direction: 'Bottom' }],
-      [{ id: 'connector3Label2', content: 'Booking system failure', offset: 0.50, style: { fill: 'white' }}]
-    ),
-    createConnector('connector4', 'subProcess', 'cancelledEnd', 'cancel',"", 'Orthogonal', 
-      [{ type: 'Orthogonal', length: 50, direction: 'Bottom' }]
-    ),
-    createConnector('connector5', 'processesStart', 'service', "", "", 'Orthogonal'),
-    createConnector('connector6', 'service', 'processesTask'),
-    createConnector('connector7', 'processesTask', 'processesEnd', "", "", 'Orthogonal'),
-    createConnector('connector8', 'compensation', 'user', "", "", 'Orthogonal', 
-      [{ type: 'Orthogonal', length: 30, direction: 'Bottom' },{ type: 'Orthogonal', length: 80, direction: 'Left' }],
-      [],{ type: 'Bpmn', flow: 'Association', association: 'Directional'},{ strokeDashArray: '2,2'}
-    ),
-    createConnector('connector9', 'error', 'subProcessesEnd', null, null, 'Orthogonal', 
-      [{ type: 'Orthogonal', length: 50, direction: 'Bottom' }],
-      [{ id: 'connector9Label2', content: 'Cannot charge card', offset: 0.5,
-        style: { fill: 'white', color: 'black' } } ]
-    )
-  ];
-  
-  
-  //Initializes the bpmn shapes for the symbol pallete.
-  let bpmnShapes: NodeModel[] = [
-    {
-      id: 'Start', width: 35, height: 35, shape: {
-        type: 'Bpmn', shape: 'Event',
-        event: { event: 'Start' }
-      }
-    },
-    {
-      id: 'NonInterruptingIntermediate', width: 35, height: 35, shape: {
-        type: 'Bpmn', shape: 'Event',
-        event: { event: 'NonInterruptingIntermediate' }
-      },
-    },
-    {
-      id: 'End', width: 35, height: 35, shape: {
-        type: 'Bpmn', shape: 'Event',
-        event: { event: 'End' }
-      },
-    },
-    {
-      id: 'Task', width: 35, height: 35, shape: {
-        type: 'Bpmn', shape: 'Activity', activity: {
-          activity: 'Task',
-        },
-      }
-    },
-    {
-      id: 'Transaction', width: 35, height: 35, shape: {
-        type: 'Bpmn', shape: 'Activity',
-        activity: {
-          activity: 'SubProcess', subProcess: {
-            type: 'Transaction', transaction: {
-              cancel: { visible: false }, failure: { visible: false }, success: { visible: false }
-            }
-          }
+    const order: NoteKind[] = ['Error', 'Check', 'Kept'];
+    return Object.keys(rows).map((code: string) => {
+        const row: NoteRow = rows[code];
+        const known: { kind: NoteKind; text: (count: number) => string } = forImport ? importNotes[code] : undefined;
+        if (known) { row.text = known.text(Math.max(1, row.ids.length)); }
+        return row;
+    }).sort((first: NoteRow, second: NoteRow) => order.indexOf(first.kind) - order.indexOf(second.kind));
+}
+
+// The tool a file came from, read from its exporter attribute or its namespaces.
+function sourceOf(xml: string): string {
+    const exporter: RegExpMatchArray = /\bexporter\s*=\s*"([^"]+)"/.exec(xml);
+    if (exporter) { return exporter[1]; }
+    const hints: [RegExp, string][] = [[/camunda\.org\/schema/, 'Camunda'], [/signavio\.com/, 'Signavio'], [/bizagi/i, 'Bizagi'],
+        [/trisotech\.com/, 'Trisotech'], [/softwareag\.com|aris/i, 'ARIS'], [/boc-group\.com/, 'ADONIS']];
+    const hit: [RegExp, string] = hints.filter((hint: [RegExp, string]) => hint[0].test(xml))[0];
+    return hit ? hit[1] : 'BPMN 2.0';
+}
+
+// ---------- What the properties panel shows ----------
+
+interface Selection {
+    id: string; isConnector: boolean; kind: string; label: string; name: string;
+    taskType?: string; loop?: string; compensation?: boolean; eventType?: string; trigger?: string; gatewayType?: string;
+    collection?: boolean; flow?: string; sequence?: string; kept: string[];
+}
+
+const taskTypes: string[] = ['None', 'User', 'Service', 'Manual', 'Script', 'BusinessRule', 'Send', 'Receive', 'InstantiatingReceive'];
+const loopTypes: { text: string; value: string }[] = [{ text: 'None', value: 'None' }, { text: 'Standard', value: 'Standard' },
+    { text: 'Parallel multi-instance', value: 'ParallelMultiInstance' }, { text: 'Sequential multi-instance', value: 'SequenceMultiInstance' }];
+const eventTypes: { text: string; value: string }[] = [{ text: 'Start', value: 'Start' },
+    { text: 'Start (non-interrupting)', value: 'NonInterruptingStart' }, { text: 'Intermediate catch', value: 'Intermediate' },
+    { text: 'Intermediate (non-interrupting)', value: 'NonInterruptingIntermediate' },
+    { text: 'Intermediate throw', value: 'ThrowingIntermediate' }, { text: 'End', value: 'End' }];
+const triggers: string[] = ['None', 'Message', 'Timer', 'Conditional', 'Signal', 'Error', 'Escalation', 'Compensation', 'Cancel', 'Link',
+    'Multiple', 'Parallel', 'Terminate'];
+const gatewayTypes: { text: string; value: string }[] = [{ text: 'Exclusive', value: 'Exclusive' }, { text: 'Parallel', value: 'Parallel' },
+    { text: 'Inclusive', value: 'Inclusive' }, { text: 'Complex', value: 'Complex' }, { text: 'Event-based', value: 'EventBased' },
+    { text: 'Exclusive event-based', value: 'ExclusiveEventBased' }, { text: 'Parallel event-based', value: 'ParallelEventBased' }];
+const sequenceTypes: { text: string; value: string }[] = [{ text: 'Normal', value: 'Normal' }, { text: 'Default', value: 'Default' },
+    { text: 'Conditional', value: 'Conditional' }];
+
+// Short property names are the keys of the preserved-node structure produced by the BPMN import, so they are kept as is.
+interface PreservedNode { k: string; ns?: string; ln?: string; p?: string; v?: string; a?: string[][]; c?: PreservedNode[]; }
+
+// Lists what the import kept for an element that the diagram can't show: vendor attributes, documentation, conditions and extensions.
+function keptFromImport(info: { preserved?: { a?: string[][]; c?: PreservedNode[] } }): string[] {
+    const lines: string[] = [];
+    const preserved: { a?: string[][]; c?: PreservedNode[] } = info && info.preserved;
+    if (!preserved) { return lines; }
+    const text: (node: PreservedNode) => string = (node: PreservedNode): string =>
+        (node.c || []).map((child: PreservedNode) => child.k === 't' ? child.v : text(child)).join('').trim();
+    (preserved.a || []).forEach((attribute: string[]) => { lines.push((attribute[3] ? attribute[3] + ':' : '') + attribute[1] + ' = ' + attribute[2]); });
+    (preserved.c || []).forEach((child: PreservedNode) => {
+        if (child.k !== 'e') { return; }
+        if (child.ln === 'documentation') { lines.push('Documentation: ' + text(child)); } else if (child.ln === 'conditionExpression') {
+            lines.push('Condition: ' + text(child));
+        } else if (child.ln === 'extensionElements') {
+            (child.c || []).filter((extensionNode: PreservedNode) => extensionNode.k === 'e').forEach((extensionNode: PreservedNode) => {
+                const readAttribute: (name: string) => string = (name: string): string =>
+                    ((extensionNode.a || []).filter((attribute: string[]) => attribute[1] === name)[0] || [])[2];
+                const key: string = readAttribute('metaKey') || readAttribute('name');
+                const value: string = readAttribute('metaValue') || readAttribute('value') || text(extensionNode);
+                lines.push((extensionNode.p ? extensionNode.p + ':' : '') + extensionNode.ln + (key ? ' ' + key : '') + (value ? ' = ' + value : ''));
+            });
+        } else if (child.ln !== 'property') {
+            lines.push((child.p ? child.p + ':' : 'bpmn:') + child.ln);
         }
-      }
-    },
-    {
-      id: 'Task_Service', width: 35, height: 35, shape: {
-        type: 'Bpmn', shape: 'Activity', activity: {
-          activity: 'Task', task: { type: 'Service' }
-        },
-      }
-    },
-    {
-      id: 'Gateway', width: 35, height: 35, shape: { type: 'Bpmn', shape: 'Gateway', gateway: { type: 'Exclusive' } },
-    },
-    {
-      id: 'DataObject', width: 35, height: 35, shape: { type: 'Bpmn', shape: 'DataObject', dataObject: { collection: false, type: 'None' } }
-    },
-    {
-      id: 'subProcess', width: 520, height: 250, 
-      constraints: NodeConstraints.Default | NodeConstraints.AllowDrop,
-      shape: {
-        shape: 'Activity', type: 'Bpmn',
-        activity: {
-          activity: 'SubProcess', subProcess: {
-            type: 'Transaction', collapsed: false,
-            processes: [], transaction: {
-              cancel: { visible: false }, failure: { visible: false }, success: { visible: false }
-            }
-          }
-        }
-      }
-    },
-  ];
-  
-  //Initializes the context menu for shapes.
-  let contextMenu: ContextMenuSettingsModel = {
-    show: true, items: [
-      {
-        text: 'Ad-Hoc', id: 'Adhoc',
-        items: [{ text: 'None', iconCss: 'e-adhocs e-bpmn-event e-bpmn-icons e-None', id: 'AdhocNone' },
-        { iconCss: 'e-adhocs e-bpmn-icons e-adhoc', text: 'Ad-Hoc', id: 'AdhocAdhoc' }]
-      }, {
-        text: 'Loop', id: 'Loop',
-        items: [{ text: 'None', iconCss: 'e-loop e-bpmn-icons e-None', id: 'LoopNone' },
-        { text: 'Standard', iconCss: 'e-loop e-bpmn-icons e-Loop', id: 'Standard' },
-        { text: 'Parallel Multi-Instance', iconCss: 'e-loop e-bpmn-icons e-ParallelMI', id: 'ParallelMultiInstance' },
-        { text: 'Sequence Multi-Instance', iconCss: 'e-loop e-bpmn-icons e-SequentialMI', id: 'SequenceMultiInstance' }]
-      }, {
-        text: 'Compensation', id: 'taskCompensation',
-        items: [{ text: 'None', iconCss: 'e-compensation e-bpmn-icons e-None', id: 'CompensationNone' },
-        { iconCss: 'e-compensation e-bpmn-icons e-Compensation', text: 'Compensation', id: 'CompensationCompensation' }]
-      }, {
-        text: 'Activity-Type', id: 'Activity-Type',
-        items: [{ text: 'Collapsed sub-process', iconCss: 'e-bpmn-icons e-SubProcess', id: 'CollapsedSubProcess' },
-        { iconCss: 'e-bpmn-icons e-Task', text: 'Expanded sub-process', id: 'ExpandedSubProcess' }]
-      }, {
-        text: 'Boundry', id: 'Boundry',
-        items: [{ text: 'Default', iconCss: 'e-boundry e-bpmn-icons e-Default', id: 'Default' },
-        { text: 'Call', iconCss: 'e-boundry e-bpmn-icons e-Call', id: 'BoundryCall' },
-        { text: 'Event', iconCss: 'e-boundry e-bpmn-icons e-Event', id: 'BoundryEvent' }]
-      }, {
-        text: 'Data Object', id: 'DataObject',
-        items: [{ text: 'None', iconCss: 'e-data e-bpmn-icons e-None', id: 'DataObjectNone' },
-        { text: 'Input', iconCss: 'e-data e-bpmn-icons e-DataInput', id: 'Input' },
-        { text: 'Output', iconCss: 'e-data e-bpmn-icons e-DataOutput', id: 'Output' }]
-      }, {
-        text: 'Collection', id: 'collection',
-        items: [{ text: 'None', iconCss: 'e-collection e-bpmn-icons e-None', id: 'collectionNone' },
-        { text: 'Collection', iconCss: 'e-collection e-bpmn-icons e-ParallelMI', id: 'Collectioncollection' }]
-      }, {
-        text: 'Call', id: 'DeftCall',
-        items: [{ text: 'None', iconCss: 'e-call e-bpmn-icons e-None', id: 'CallNone' },
-        { text: 'Call', iconCss: 'e-call e-bpmn-icons e-CallActivity', id: 'CallCall' }]
-      }, {
-        text: 'Trigger Result', id: 'TriggerResult',
-        items: [{ text: 'None', id: 'TriggerNone', iconCss: 'e-trigger e-bpmn-icons e-None' },
-        { text: 'Message', id: 'Message', iconCss: 'e-trigger e-bpmn-icons e-InMessage' },
-        { text: 'Multiple', id: 'Multiple', iconCss: 'e-trigger e-bpmn-icons e-InMultiple' },
-        { text: 'Parallel', id: 'Parallel', iconCss: 'e-trigger e-bpmn-icons e-InParallelMultiple' },
-        { text: 'Signal', id: 'Signal', iconCss: 'e-trigger e-bpmn-icons e-InSignal' },
-        { text: 'Timer', id: 'Timer', iconCss: 'e-trigger e-bpmn-icons e-InTimer' },
-        { text: 'Cancel', id: 'Cancel', iconCss: 'e-trigger e-bpmn-icons e-CancelEnd' },
-        { text: 'Escalation', id: 'Escalation', iconCss: 'e-trigger e-bpmn-icons e-InEscalation' },
-        { text: 'Error', id: 'Error', iconCss: 'e-trigger e-bpmn-icons e-InError' },
-        { text: 'Compensation', id: 'triggerCompensation', iconCss: 'e-trigger e-bpmn-icons e-InCompensation' },
-        { text: 'Terminate', id: 'Terminate', iconCss: 'e-trigger e-bpmn-icons e-TerminateEnd' },
-        { text: 'Conditional', id: 'Conditional', iconCss: 'e-trigger e-bpmn-icons e-InConditional' },
-        { text: 'Link', id: 'Link', iconCss: 'e-trigger e-bpmn-icons e-ThrowLinkin' }
-        ]
-      },
-      {
-        text: 'Event Type', id: 'EventType',
-        items: [{ text: 'Start', id: 'Start', iconCss: 'e-event e-bpmn-icons e-NoneStart', },
-        { text: 'Intermediate', id: 'Intermediate', iconCss: 'e-event e-bpmn-icons e-InterruptingNone' },
-        { text: 'NonInterruptingStart', id: 'NonInterruptingStart', iconCss: 'e-event e-bpmn-icons e-Noninterruptingstart' },
-        { text: 'ThrowingIntermediate', id: 'ThrowingIntermediate', iconCss: 'e-event e-bpmn-icons e-ThrowingIntermediate' },
-        {
-          text: 'NonInterruptingIntermediate', id: 'NonInterruptingIntermediate',
-          iconCss: 'e-event e-bpmn-icons e-NoninterruptingIntermediate'
-        },
-        { text: 'End', id: 'End', iconCss: 'e-event e-bpmn-icons e-NoneEnd' }]
-      }, {
-        text: 'Task Type', id: 'TaskType',
-        items: [
-          { text: 'None', id: 'TaskNone', iconCss: 'e-task e-bpmn-icons e-None' },
-          { text: 'Service', id: 'Service', iconCss: 'e-task e-bpmn-icons e-ServiceTask' },
-          { text: 'BusinessRule', id: 'BusinessRule', iconCss: 'e-task e-bpmn-icons e-BusinessRule' },
-          { text: 'InstantiatingReceive', id: 'InstantiatingReceive', iconCss: 'e-task e-bpmn-icons e-InstantiatingReceive' },
-          { text: 'Manual', id: 'Manual', iconCss: 'e-task e-bpmn-icons e-ManualCall' },
-          { text: 'Receive', id: 'Receive', iconCss: 'e-task e-bpmn-icons e-InMessage' },
-          { text: 'Script', id: 'Script', iconCss: 'e-task e-bpmn-icons e-ScriptCall' },
-          { text: 'Send', id: 'Send', iconCss: 'e-task e-bpmn-icons e-OutMessage' },
-          { text: 'User', id: 'User', iconCss: 'e-task e-bpmn-icons e-UserCall' },
-        ]
-      }, {
-        text: 'GateWay', id: 'GateWay',
-        iconCss: 'e-bpmn-icons e-Gateway', items: [
-          { text: 'None', id: 'GatewayNone', iconCss: 'e-gate e-bpmn-icons e-None' },
-          { text: 'Exclusive', iconCss: 'e-gate e-bpmn-icons e-ExclusiveGatewayWithMarker', id: 'Exclusive' },
-          { text: 'Inclusive', iconCss: 'e-gate e-bpmn-icons e-InclusiveGateway', id: 'Inclusive' },
-          { text: 'Parallel', iconCss: 'e-gate e-bpmn-icons e-ParallelGateway', id: 'GatewayParallel' },
-          { text: 'Complex', iconCss: 'e-gate e-bpmn-icons e-ComplexGateway', id: 'Complex' },
-          { text: 'EventBased', iconCss: 'e-gate e-bpmn-icons e-EventBasedGateway', id: 'EventBased' },
-          { text: 'ExclusiveEventBased', iconCss: 'e-gate e-bpmn-icons e-ExclusiveEventBased', id: 'ExclusiveEventBased' },
-          { text: 'ParallelEventBased', iconCss: 'e-gate e-bpmn-icons e-ParallelEventBasedGatewaytostart', id: 'ParallelEventBased' }
-        ]
-      },
-    ],
-    showCustomMenuOnly: true,
-  };
-  
-  // Define a variable to hold an instance of the DiagramComponent
-  let diagramInstance: DiagramComponent;
-  
-  // Define the function BpmnEditor
-  function BpmnEditor() {
-    React.useEffect(() => {
-      // Call functions to update sample section and render completion
-      updateSampleSection();
-      rendereComplete();
-    }, [])
-    function rendereComplete() {
-      addEvents();
-      diagramInstance.fitToPage();
+    });
+    return lines.slice(0, 8);
+}
+
+function describe(element: Node | Connector): Selection {
+    const info: { semanticId?: string; preserved?: { a?: string[][]; c?: PreservedNode[] } } = ((element.addInfo || {}) as { bpmn?: object }).bpmn || {};
+    const base: Selection = {
+        id: (info as { semanticId?: string }).semanticId || element.id, isConnector: element instanceof Connector, kind: '', label: '',
+        name: element.annotations && element.annotations.length ? element.annotations[0].content : '', kept: keptFromImport(info)
+    };
+    if (element instanceof Connector) {
+        const flow: { flow?: string; sequence?: string } = (element.shape || {}) as object;
+        return { ...base, kind: 'Flow', label: (flow.flow || 'Sequence') + ' flow', flow: flow.flow || 'Sequence', sequence: flow.sequence || 'Normal' };
+    }
+    if (element.shape.type === 'SwimLane') {
+        const header: { annotation?: { content?: string } } = (element.shape as SwimLaneModel).header || {};
+        return { ...base, kind: 'Pool', label: 'Pool', name: header.annotation ? header.annotation.content : '' };
+    }
+    const shape: BpmnShapeModel = element.shape as BpmnShapeModel;
+    switch (shape.shape) {
+    case 'Activity': {
+        const isTask: boolean = shape.activity.activity === 'Task';
+        const task: { type?: string; loop?: string; compensation?: boolean } = (isTask ? shape.activity.task : shape.activity.subProcess) || {};
+        return { ...base, kind: isTask ? 'Task' : 'SubProcess', label: isTask ? (task.type && task.type !== 'None' ? task.type + ' task' : 'Task') : 'Sub-process',
+            taskType: isTask ? task.type || 'None' : undefined, loop: task.loop || 'None', compensation: !!task.compensation };
+    }
+    case 'Event':
+        return { ...base, kind: 'Event', label: 'Event', eventType: shape.event.event, trigger: shape.event.trigger || 'None' };
+    case 'Gateway':
+        return { ...base, kind: 'Gateway', label: 'Gateway', gatewayType: shape.gateway.type };
+    case 'DataObject':
+        return { ...base, kind: 'Data', label: 'Data object', collection: !!(shape.dataObject && shape.dataObject.collection) };
+    case 'DataSource':
+        return { ...base, kind: 'Data', label: 'Data store' };
+    case 'TextAnnotation':
+        return { ...base, kind: 'Artifact', label: 'Text annotation' };
+    default:
+        return { ...base, kind: 'Artifact', label: shape.shape || 'Shape' };
+    }
+}
+
+// A typed task draws its icon in the top-left corner; a centred two-line name would run into it, so the name sits a little lower.
+function taskLabelBelowIcon(node: NodeModel): void {
+    const shape: BpmnShapeModel = node.shape as BpmnShapeModel;
+    const typed: boolean = !!shape && shape.type === 'Bpmn' && shape.shape === 'Activity' && shape.activity && shape.activity.activity === 'Task' &&
+        !!shape.activity.task && !!shape.activity.task.type && shape.activity.task.type !== 'None';
+    const offset: { x?: number; y?: number } = typed && node.annotations && node.annotations.length ? node.annotations[0].offset || {} : null;
+    if (offset && (offset.x === undefined || offset.x === 0.5) && (offset.y === undefined || offset.y === 0.5)) {
+        node.annotations[0].offset = { x: 0.5, y: 0.6 };
+    }
+}
+
+// ---------- The sample ----------
+
+function BpmnEditorContent(): JSX.Element {
+    const diagramRef: React.MutableRefObject<DiagramComponent> = useRef<DiagramComponent>(null);
+    const [selection, setSelection] = useState<Selection>(null);
+    const [report, setReport] = useState<Report>(null);
+    const [reportOpen, setReportOpen] = useState<boolean>(false);
+    const [status, setStatus] = useState<{ tone: 'ok' | 'check' | 'error' | 'info'; text: string; file?: string }>(
+        { tone: 'info', text: 'Opening example…' });
+    const [zoom, setZoom] = useState<number>(100);
+    const [history, setHistory] = useState<{ undo: boolean; redo: boolean }>({ undo: false, redo: false });
+    const [tool, setTool] = useState<'select' | 'pan'>('select');
+    const [fileName, setFileName] = useState<string>('hotel-booking.bpmn');
+    const [dirty, setDirty] = useState<boolean>(false);
+    const [example, setExample] = useState<string>('hotel');
+
+    useEffect(() => { updateSampleSection(); }, []);
+
+    const diagram: () => Diagram = (): Diagram => diagramRef.current as unknown as Diagram;
+
+    function refreshChrome(): void {
+        const currentDiagram: Diagram = diagram();
+        setZoom(Math.round(currentDiagram.scrollSettings.currentZoom * 100));
+        setHistory({ undo: currentDiagram.historyManager.canUndo, redo: currentDiagram.historyManager.canRedo });
     }
 
-    let isMobile: boolean;
-  //Enhances webpage functionality for mobile devices with a click event listener.
-    function addEvents(): void {
-      isMobile = window.matchMedia('(max-width:550px)').matches;
-      if (isMobile) {
-        let paletteIcon: HTMLElement = paletteIconInstance;
-        if (paletteIcon) {
-          paletteIcon.addEventListener('click', openPalette, false);
+    function countShapes(currentDiagram: Diagram): { shapes: number; flows: number } {
+        const shapes: number = currentDiagram.nodes.filter((node: Node) => !node.isLane && !node.isPhase && !node.isHeader && !node.isLaneHeader).length;
+        return { shapes: shapes, flows: currentDiagram.connectors.filter((connector: Connector) => !(connector as { isBpmnAnnotationConnector?: boolean }).isBpmnAnnotationConnector).length };
+    }
+
+    async function openBpmn(source: string | Blob, name: string, xmlText?: string): Promise<void> {
+        const currentDiagram: Diagram = diagram();
+        setStatus({ tone: 'info', text: 'Opening ' + name + '…' });
+        const result: BpmnImportResult = await currentDiagram.importFromBpmn(source);
+        const text: string = xmlText !== undefined ? xmlText : typeof source === 'string' ? source : await (source as Blob).text();
+        const rows: NoteRow[] = groupNotes(result.diagnostics, true);
+        const counts: { shapes: number; flows: number } = countShapes(currentDiagram);
+        const checks: number = rows.filter((row: NoteRow) => row.kind !== 'Kept').length;
+        setReport({ title: 'Import report', fileName: name, source: sourceOf(text), status: result.status, rows: rows,
+            shapes: counts.shapes, flows: counts.flows });
+        if (result.status === 'Failed' || result.status === 'Rejected') {
+            const error: NoteRow = rows.filter((row: NoteRow) => row.kind === 'Error')[0];
+            setStatus({ tone: 'error', text: 'Couldn’t open ' + name + (error ? ': ' + error.text : '.'), file: name });
+            return;
         }
-      }
+        // Imported shapes skip getNodeDefaults, so the same label adjustment is applied here; it isn't an edit the user should undo.
+        currentDiagram.nodes.forEach((node: NodeModel) => taskLabelBelowIcon(node));
+        currentDiagram.dataBind();
+        currentDiagram.clearHistory();
+        setFileName(name);
+        setDirty(false);
+        setSelection(null);
+        currentDiagram.fitToPage({ mode: 'Page', region: 'Content', margin: { left: 40, right: 40, top: 40, bottom: 40 }, canZoomIn: false });
+        refreshChrome();
+        const lost: boolean = result.status === 'Partial';
+        setStatus({ tone: checks ? 'check' : 'ok', file: name,
+            text: (lost ? 'Opened with gaps' : 'Opened, nothing lost') + (checks ? ' · ' + plural(checks, 'thing', 'things') + ' to check' : '') });
+        if (lost || rows.some((row: NoteRow) => row.kind === 'Error')) { setReportOpen(true); }
     }
-  // Manages the visibility state of the palette space on the webpage for mobile devices.
-    function openPalette(): void {
-      let paletteSpace: HTMLElement = paletteSpaceInstance;
-      isMobile = window.matchMedia('(max-width:550px)').matches;
-      if (isMobile) {
-        if (!paletteSpace.classList.contains('sb-mobile-palette-open')) {
-          paletteSpace.classList.add('sb-mobile-palette-open');
-        } else {
-          paletteSpace.classList.remove('sb-mobile-palette-open');
+
+    function loadExample(id: string): void {
+        setExample(id);
+        if (id === 'blank') {
+            diagram().clear();
+            setFileName('diagram.bpmn');
+            setReport(null);
+            setSelection(null);
+            setStatus({ tone: 'info', text: 'New diagram' });
+            refreshChrome();
+            return;
         }
-      }
+        const selectedExample: BpmnExample = bpmnExamples.filter((example: BpmnExample) => example.id === id)[0];
+        if (id === 'hotel') {
+            const currentDiagram: Diagram = diagram();
+            currentDiagram.clear();
+            currentDiagram.addElements(hotelBookingNodes);
+            currentDiagram.addElements(hotelBookingConnectors);
+            currentDiagram.nodes.forEach((node: NodeModel) => taskLabelBelowIcon(node));
+            currentDiagram.dataBind();
+            currentDiagram.clearHistory();
+            setFileName(selectedExample.fileName);
+            setReport({
+                title: 'Diagram data',
+                fileName: selectedExample.fileName,
+                source: 'Syncfusion nodes and connectors',
+                status: 'Full',
+                rows: [],
+                shapes: hotelBookingNodes.length,
+                flows: hotelBookingConnectors.length
+            });
+            setDirty(false);
+            setSelection(null);
+            currentDiagram.fitToPage({ mode: 'Page', region: 'Content', margin: { left: 40, right: 40, top: 40, bottom: 40 }, canZoomIn: false });
+            refreshChrome();
+            setStatus({ tone: 'ok', text: 'Loaded ' + selectedExample.text, file: selectedExample.fileName });
+            return;
+        }
+        openBpmn(selectedExample.xml, selectedExample.fileName, selectedExample.xml);
     }
-    // Define the function getConnectors
-    function getConnectors(): ConnectorModel[] {
-  
-      //Initializes the Connector shapes for the symbol pallete.
-      let connectorSymbols: ConnectorModel[] = [
-        {
-          id: 'Link1', type: 'Orthogonal', sourcePoint: { x: 0, y: 0 }, targetPoint: { x: 40, y: 40 },
-          targetDecorator: { shape: 'Arrow', style: { strokeColor: '#757575', fill: '#757575' } }, style: { strokeWidth: 2, strokeColor: '#757575' }
-        },
-        {
-          id: 'Link2', type: 'Orthogonal', sourcePoint: { x: 0, y: 0 }, targetPoint: { x: 40, y: 40 },
-          targetDecorator: { shape: 'Arrow', style: { strokeColor: '#757575', fill: '#757575' } }, style: { strokeWidth: 2, strokeDashArray: '4 4', strokeColor: '#757575' }
-        },
-        {
-          id: 'Link3', type: 'Straight', sourcePoint: { x: 0, y: 0 }, targetPoint: { x: 40, y: 40 },
-          targetDecorator: { shape: 'Arrow', style: { strokeColor: '#757575', fill: '#757575' } }, style: { strokeWidth: 2, strokeColor: '#757575' }
-        },
-        {
-          id: 'link4', sourcePoint: { x: 0, y: 0 }, targetPoint: { x: 40, y: 40 }, type: 'Orthogonal',
-          targetDecorator: { style: { strokeColor: '#757575', fill: '#757575' } },
-          shape: {
-            type: 'Bpmn',
-            flow: 'Association',
-            association: 'Directional'
-          }, style: {
-            strokeDashArray: '2,2', strokeColor: '#757575'
-          },
-        },
-      ];
-      return connectorSymbols;
+
+    // The Open button is the only file picker; the input behind it is created on demand and never added to the page.
+    function chooseBpmnFile(): void {
+        const filePicker: HTMLInputElement = document.createElement('input');
+        filePicker.type = 'file';
+        filePicker.accept = '.bpmn,.xml';
+        filePicker.onchange = (): void => { if (filePicker.files && filePicker.files[0]) { onFileChosen(filePicker.files[0]); } };
+        filePicker.click();
     }
-  
+
+    function onFileChosen(file: File): void {
+        if (!file) { return; }
+        setExample(null);
+        openBpmn(file, file.name);
+    }
+
+    async function saveBpmn(): Promise<void> {
+        const result: BpmnExportResult = await diagram().exportToBpmn({ mode: 'Download', fileName: fileName });
+        const rows: NoteRow[] = groupNotes(result.diagnostics, false);
+        const counts: { shapes: number; flows: number } = countShapes(diagram());
+        setReport({ title: 'Save report', fileName: fileName, source: 'BPMN 2.0', status: result.status, rows: rows, shapes: counts.shapes,
+            flows: counts.flows });
+        if (result.status === 'Failed' || result.status === 'Rejected') {
+            setStatus({ tone: 'error', text: 'Couldn’t save. ' + (rows[0] ? rows[0].text : ''), file: fileName });
+            return;
+        }
+        setDirty(false);
+        setStatus({ tone: rows.length ? 'check' : 'ok', file: fileName,
+            text: 'Saved' + (rows.length ? ' · ' + plural(rows.length, 'note', 'notes') : '') });
+    }
+
+    // ----- selection -----
+
+    function onSelectionChange(args: ISelectionChangeEventArgs): void {
+        if (args.state !== 'Changed') { return; }
+        const currentDiagram: Diagram = diagram();
+        const nodes: Node[] = currentDiagram.selectedItems.nodes as Node[];
+        const connectors: Connector[] = currentDiagram.selectedItems.connectors as Connector[];
+        const single: Node | Connector = nodes.length + connectors.length === 1 ? (nodes[0] || connectors[0]) : null;
+        setSelection(single ? describe(single) : null);
+    }
+
     //function context menu click
     function contextMenuClick(args: MenuEventArgs): void {
-      diagram = diagramInstance;
-      if (diagram.selectedItems.nodes.length > 0) {
-        let bpmnShape: BpmnShapeModel = diagram.selectedItems.nodes[0].shape as BpmnShapeModel;
-        if (args.item.iconCss.indexOf('e-adhocs') > -1) {
-          bpmnShape.activity.subProcess.adhoc = args.item.id === 'AdhocNone' ? false : true;
-        }
-        if (args.item.iconCss.indexOf('e-event') > -1) {
-          bpmnShape.event.event = (args.item.id as BpmnEvents);
-        }
-        if (args.item.iconCss.indexOf('e-trigger') > -1) {
-          bpmnShape.event.trigger = (args.item.text as BpmnTriggers);
-        }
-        if (args.item.iconCss.indexOf('e-loop') > -1) {
-          let loop: string = (args.item.id === 'LoopNone' as BpmnLoops) ? 'None' : args.item.id;
-          if (bpmnShape.activity.activity === 'Task') {
-            bpmnShape.activity.task.loop = loop as BpmnLoops;
+      const currentDiagram: Diagram = diagram();
+      if (currentDiagram.selectedItems.nodes.length > 0) {
+        let bpmnShape: BpmnShapeModel = currentDiagram.selectedItems.nodes[0].shape as BpmnShapeModel;
+        if (args.item.iconCss) {
+          if (args.item.iconCss.indexOf('e-adhocs') > -1) {
+            bpmnShape.activity.subProcess.adhoc = args.item.id === 'AdhocNone' ? false : true;
           }
-          if (bpmnShape.activity.activity === 'SubProcess') {
-            bpmnShape.activity.subProcess.loop = loop as BpmnLoops;
+          if (args.item.iconCss.indexOf('e-event') > -1) {
+            bpmnShape.event.event = (args.item.id as BpmnEvents);
           }
-        }
-        if (args.item.iconCss.indexOf('e-compensation') > -1) {
-          let compensation: boolean = (args.item.id === 'CompensationNone') ? false : true;
-          if (bpmnShape.activity.activity === 'Task') {
-            bpmnShape.activity.task.compensation = compensation;
+          if (args.item.iconCss.indexOf('e-trigger') > -1) {
+            bpmnShape.event.trigger = (args.item.text as BpmnTriggers);
           }
-          if (bpmnShape.activity.activity === 'SubProcess') {
-            bpmnShape.activity.subProcess.compensation = compensation;
+          if (args.item.iconCss.indexOf('e-loop') > -1) {
+            let loop: string = (args.item.id === 'LoopNone' as BpmnLoops) ? 'None' : args.item.id;
+            if (bpmnShape.activity.activity === 'Task') {
+              bpmnShape.activity.task.loop = loop as BpmnLoops;
+            }
+            if (bpmnShape.activity.activity === 'SubProcess') {
+              bpmnShape.activity.subProcess.loop = loop as BpmnLoops;
+            }
           }
-        }
-        if (args.item.iconCss.indexOf('e-call') > -1) {
-          let compensation: boolean = (args.item.id === 'CallNone') ? false : true;
-          if (bpmnShape.activity.activity === 'Task') {
-            bpmnShape.activity.task.call = compensation;
+          if (args.item.iconCss.indexOf('e-compensation') > -1) {
+            let compensation: boolean = (args.item.id === 'CompensationNone') ? false : true;
+            if (bpmnShape.activity.activity === 'Task') {
+              bpmnShape.activity.task.compensation = compensation;
+            }
+            if (bpmnShape.activity.activity === 'SubProcess') {
+              bpmnShape.activity.subProcess.compensation = compensation;
+            }
+          }
+          if (args.item.iconCss.indexOf('e-call') > -1) {
+            let compensation: boolean = (args.item.id === 'CallNone') ? false : true;
+            if (bpmnShape.activity.activity === 'Task') {
+              bpmnShape.activity.task.call = compensation;
+            }
+          }
+          if (args.item.iconCss.indexOf('e-boundry') > -1) {
+            let call: string = args.item.id;
+            if (args.item.id !== 'Default') {
+              call = (args.item.id === 'BoundryEvent') ? 'Event' : 'Call';
+            }
+            bpmnShape.activity.subProcess.boundary = call as BpmnBoundary;
+          }
+          if (args.item.iconCss.indexOf('e-data') > -1) {
+            let call: string = args.item.id === 'DataObjectNone' ? 'None' : args.item.id;
+            bpmnShape.dataObject.type = call as BpmnDataObjects;
+          }
+          if (args.item.iconCss.indexOf('e-collection') > -1) {
+            let call: boolean = (args.item.id === 'Collectioncollection') ? true : false;
+            bpmnShape.dataObject.collection = call;
+          }
+          if (args.item.iconCss.indexOf('e-task') > -1) {
+            let task: string = args.item.id === 'TaskNone' ? 'None' : args.item.id;
+            if (bpmnShape.activity.activity === 'Task') {
+              bpmnShape.activity.task.type = task as BpmnTasks;
+            }
+          }
+          if (args.item.iconCss.indexOf('e-gate') > -1) {
+            let task: string = args.item.id.replace('Gateway', '');
+            if (bpmnShape.shape === 'Gateway') {
+              bpmnShape.gateway.type = task as BpmnGateways;
+            }
           }
         }
         if (args.item.id === 'CollapsedSubProcess' || args.item.id === 'ExpandedSubProcess') {
@@ -427,49 +623,23 @@ const createNode = (id: string, width: number, height: number, offsetX: number, 
             bpmnShape.activity.subProcess.collapsed = true;
           }
         }
-        if (args.item.iconCss.indexOf('e-boundry') > -1) {
-          let call: string = args.item.id;
-          if (args.item.id !== 'Default') {
-            call = (args.item.id === 'BoundryEvent') ? 'Event' : 'Call';
-          }
-          bpmnShape.activity.subProcess.boundary = call as BpmnBoundary;
-        }
-        if (args.item.iconCss.indexOf('e-data') > -1) {
-          let call: string = args.item.id === 'DataObjectNone' ? 'None' : args.item.id;
-          bpmnShape.dataObject.type = call as BpmnDataObjects;
-        }
-        if (args.item.iconCss.indexOf('e-collection') > -1) {
-          let call: boolean = (args.item.id === 'Collectioncollection') ? true : false;
-          bpmnShape.dataObject.collection = call;
-        }
-        if (args.item.iconCss.indexOf('e-task') > -1) {
-          let task: string = args.item.id === 'TaskNone' ? 'None' : args.item.id;
-          if (bpmnShape.activity.activity === 'Task') {
-            bpmnShape.activity.task.type = task as BpmnTasks;
-          }
-        }
-        if (args.item.iconCss.indexOf('e-gate') > -1) {
-          let task: string = args.item.id.replace('Gateway', '');
-          if (bpmnShape.shape === 'Gateway') {
-            bpmnShape.gateway.type = task as BpmnGateways;
-          }
-        }
-        diagram.dataBind();
+        currentDiagram.dataBind();
       }
     }
-    
+
     // Define a function to handle opening the context menu
     function contextMenuOpen(args: DiagramBeforeMenuOpenEventArgs): void {
-      diagram = diagramInstance;
+      const currentDiagram: Diagram = diagram();
       let hiddenId: string[] = [];
       if (args.element.className !== 'e-menu-parent e-ul ') {
         hiddenId = ['Adhoc', 'Loop', 'taskCompensation', 'Activity-Type', 'Boundry', 'DataObject',
           'collection', 'DeftCall', 'TriggerResult', 'EventType', 'TaskType', 'GateWay'];
       }
+
       // Check if nodes are selected
-      if (diagram.selectedItems.nodes.length) {
+      if (currentDiagram.selectedItems.nodes.length) {
         for (let item of args.items) {
-          let bpmnShape: BpmnShapeModel = diagram.selectedItems.nodes[0].shape as BpmnShapeModel;
+          let bpmnShape: BpmnShapeModel = currentDiagram.selectedItems.nodes[0].shape as BpmnShapeModel;
           if (bpmnShape.shape !== 'DataObject' && bpmnShape.shape !== 'Gateway') {
             if (item.text === 'Ad-Hoc') {
               if (bpmnShape.activity.activity === 'SubProcess') {
@@ -524,7 +694,7 @@ const createNode = (id: string, width: number, height: number, offsetX: number, 
             }
           }
           if (args.parentItem && args.parentItem.id === 'TriggerResult' && bpmnShape.shape === 'Event') {
-  
+
             if (item.text !== 'None' && (item.text === bpmnShape.event.event || item.text === bpmnShape.event.trigger)) {
               hiddenId.push(item.id);
             }
@@ -571,111 +741,281 @@ const createNode = (id: string, width: number, height: number, offsetX: number, 
       }
       args.hiddenItems = hiddenId;
     }
+
+    // ----- properties panel edits -----
+
+    function selected(): Node | Connector {
+        const currentDiagram: Diagram = diagram();
+        return (currentDiagram.selectedItems.nodes[0] || currentDiagram.selectedItems.connectors[0]) as Node | Connector;
+    }
+
+    function update(change: (element: Node | Connector) => void): void {
+        const element: Node | Connector = selected();
+        if (!element) { return; }
+        change(element);
+        diagram().dataBind();
+        setSelection(describe(element));
+    }
+
+    function setName(value: string): void {
+        update((element: Node | Connector) => {
+            if (element instanceof Node && element.shape.type === 'SwimLane') {
+                (element.shape as SwimLaneModel).header.annotation.content = value;
+            } else if (element.annotations && element.annotations.length) {
+                element.annotations[0].content = value;
+            } else if (value) {
+                diagram().addLabels(element, [{ content: value }]);
+            }
+        });
+    }
+
+    function setShape(patch: (shape: BpmnShapeModel) => void): void {
+        update((element: Node | Connector) => { patch((element as Node).shape as BpmnShapeModel); });
+    }
+
+    function onCanvasDrop(event: React.DragEvent<HTMLDivElement>): void {
+        const file: File = event.dataTransfer.files && event.dataTransfer.files[0];
+        if (file && /\.(bpmn|xml)$/i.test(file.name)) {
+            event.preventDefault();
+            onFileChosen(file);
+        }
+    }
+
+    function showElement(semanticId: string): void {
+        const currentDiagram: Diagram = diagram();
+        const info: { idMap?: { [id: string]: string } } = ((currentDiagram.addInfo || {}) as { bpmn?: object }).bpmn || {};
+        const target: Node | Connector = (currentDiagram.nameTable[(info.idMap && info.idMap[semanticId]) || 'bpmnI_' + semanticId] ||
+            currentDiagram.nameTable[semanticId]) as Node | Connector;
+        if (!target) { return; }
+        setReportOpen(false);
+        currentDiagram.select([target]);
+        currentDiagram.bringIntoView(target.wrapper.bounds);
+    }
+
     return (
         <div className="control-pane">
-            <div className="control-section">
-                <div className="sb-mobile-palette-bar">
-                    <div id="palette-icon" ref={(paletteIcon) => (paletteIconInstance = paletteIcon)} style={{ float: "right" }} className="e-ddb-icons1 e-toggle-palette"></div>
-                </div>
-                <div id="palette-space" ref={(paletteSpace) => (paletteSpaceInstance = paletteSpace)} className="sb-mobile-palette">
-                    <SymbolPaletteComponent
-                    //Sets the default values of a Symbol Palette Component 
-                        id="symbolpalette"
-                        expandMode="Multiple"
-                        // Palette configurations for BPMN shapes and connectors
-                        palettes={[
-                            {
-                                id: "Bpmn",
-                                expanded: true,
-                                symbols: bpmnShapes,
-                                iconCss: "e-diagram-icons1 e-diagram-Bpmn",
-                                title: "Bpmn Shapes"
-                            },
-                            {
-                                id: "connectors",
-                                expanded: true,
-                                symbols: getConnectors(),
-                                iconCss: "e-diagram-icons1 e-diagram-connector",
-                                title: "Connectors"
-                            }
-                        ]}
-                        width={"100%"}
-                        height={"471px"}
-                        symbolHeight={60}
-                        symbolWidth={60}
-                        symbolMargin={{ left: 15, right: 15, top: 15, bottom: 15 }}
-                        getNodeDefaults={(symbol: NodeModel): void => {
-                            symbol.style.strokeColor = '#757575';
-                        }}
-                        getSymbolInfo={(symbol: NodeModel): SymbolInfo => {
-                            return { fit: true };
-                        }}
-                    >
-                        <Inject services={[BpmnDiagrams, UndoRedo, DiagramContextMenu, DataBinding]} />
-                    </SymbolPaletteComponent>
+            <div className="control-section bpmn-editor-sample">
+                <div className="bpmn-toolbar" role="toolbar" aria-label="BPMN editor">
+                    <div className="bpmn-toolbar-group">
+                        <ButtonComponent iconCss="e-icons e-folder-open" onClick={chooseBpmnFile}>Open .bpmn</ButtonComponent>
+                        <ButtonComponent isPrimary={true} iconCss="e-icons e-save" onClick={() => saveBpmn()}>Save .bpmn</ButtonComponent>
+                    </div>
+                    <div className="bpmn-toolbar-group">
+                        <label className="bpmn-inline-label" htmlFor="bpmn-example">Example</label>
+                        <DropDownListComponent id="bpmn-example" width="230px" value={example} placeholder="Choose an example"
+                            dataSource={[...bpmnExamples.map((example: BpmnExample) => ({ text: example.text, value: example.id })), { text: 'Blank diagram', value: 'blank' }]}
+                            fields={{ text: 'text', value: 'value' }}
+                            change={(args: ListChangeArgs) => { if (args.isInteracted && args.value) { loadExample(args.value as string); } }} />
+                    </div>
+                    <div className="bpmn-toolbar-group">
+                        <ButtonComponent cssClass="e-flat" iconCss="e-icons e-undo" disabled={!history.undo} title="Undo (Ctrl+Z)" aria-label="Undo"
+                            onClick={() => { diagram().undo(); refreshChrome(); }} />
+                        <ButtonComponent cssClass="e-flat" iconCss="e-icons e-redo" disabled={!history.redo} title="Redo (Ctrl+Y)" aria-label="Redo"
+                            onClick={() => { diagram().redo(); refreshChrome(); }} />
+                        <ButtonComponent cssClass={'e-flat' + (tool === 'select' ? ' e-active' : '')} iconCss="e-icons e-mouse-pointer" title="Select"
+                            aria-label="Select" aria-pressed={tool === 'select'}
+                            onClick={() => { diagram().tool = DiagramTools.Default; setTool('select'); }} />
+                        <ButtonComponent cssClass={'e-flat' + (tool === 'pan' ? ' e-active' : '')} iconCss="e-icons e-pan" title="Pan" aria-label="Pan"
+                            aria-pressed={tool === 'pan'} onClick={() => { diagram().tool = DiagramTools.ZoomPan; setTool('pan'); }} />
+                    </div>
+                    <div className="bpmn-toolbar-spacer" />
+                    <div className="bpmn-toolbar-group">
+                        <ButtonComponent cssClass="e-flat" iconCss="e-icons e-zoom-out" title="Zoom out" aria-label="Zoom out"
+                            onClick={() => { diagram().zoomTo({ type: 'ZoomOut', zoomFactor: 0.2 }); refreshChrome(); }} />
+                        <span className="bpmn-zoom" aria-live="polite">{zoom}%</span>
+                        <ButtonComponent cssClass="e-flat" iconCss="e-icons e-zoom-in" title="Zoom in" aria-label="Zoom in"
+                            onClick={() => { diagram().zoomTo({ type: 'ZoomIn', zoomFactor: 0.2 }); refreshChrome(); }} />
+                        <ButtonComponent cssClass="e-flat" iconCss="e-icons e-zoom-to-fit" title="Fit to page"
+                            onClick={() => { diagram().fitToPage({ mode: 'Page', region: 'Content', margin: { left: 40, right: 40, top: 40, bottom: 40 } }); refreshChrome(); }}>Fit</ButtonComponent>
+                    </div>
                 </div>
 
-                <div id="diagram-space" className="sb-mobile-diagram sb-bpmn-editor">
-                    {/* Initialize a Diagram component */}
-                    <DiagramComponent
-                        id="diagram"
-                        ref={diagram => (diagramInstance = diagram)}
-                        width={"100%"}
-                        height={"445px"}
-                        snapSettings={{ constraints: 0 }}
-                        nodes={nodes}
-                        connectors={connectors}
-                        //Sets the default values of a node
-                        contextMenuSettings={contextMenu}
-                        contextMenuOpen={contextMenuOpen}
-                        contextMenuClick={contextMenuClick}
-                        dragEnter={(args: IDragEnterEventArgs): void => {
-                            let node: NodeModel = args.element as NodeModel;
-                            if (node instanceof Node) {
-                                if (!(node.shape as BpmnShape).activity.subProcess.collapsed) {
-                                    (node.shape as BpmnShape).activity.subProcess.transaction.cancel.visible = true;
-                                    (node.shape as BpmnShape).activity.subProcess.transaction.failure.visible = true;
-                                    (node.shape as BpmnShape).activity.subProcess.transaction.success.visible = true;
-                                } else {
-                                    let ratio: number = 100 / node.width;
-                                    let oldWidth: number = node.width;
-                                    let oldHeight: number = node.height;
-                                    node.width = 100;
-                                    node.height *= ratio;
-                                    node.offsetX += (node.width - oldWidth) / 2;
-                                    node.offsetY += (node.height - oldHeight) / 2;
-                                }
-                            }
-                        }}
-                    >
-                        <Inject services={[BpmnDiagrams, UndoRedo, DiagramContextMenu, DataBinding]} />
-                    </DiagramComponent>
-                </div>
-                <div id="action-description">
-                    <p>
-                        This sample visualizes the hotel booking reservation system with built-in BPMN shapes.
-                    </p>
-                </div>
-                <div id="description">
-                    <p>
-                        This example shows how to create a simple flow chart using the diagram control. The <code>nodes</code> property can be used to define different stages of a process. To define the flow between different stages, the <code>connectors</code> property can be used. The <code>getNodeDefaults</code> and <code>getConnectorDefaults</code> properties define the default behavior of shapes and connectors.
-                    </p>
+                <div className="bpmn-body">
+                    <aside className="bpmn-palette" aria-label="Shapes">
+                        <SymbolPaletteComponent id="bpmn-palette" expandMode="Single" palettes={palettes} enableSearch={true}
+                            width="100%" height="700px" symbolHeight={110} symbolWidth={100}
+                            symbolMargin={{ left: 7, right: 7, top: 6, bottom: 26 }}
+                            getSymbolInfo={(symbol: NodeModel): SymbolInfo => ({
+                                fit: true, width: symbol.width || 50, height: symbol.height || 50,
+                                // BPMN symbols fill their tile, so the tile area is square and the labels are short.
+                                description: { text: (symbol.addInfo as { label: string }).label, overflow: 'Ellipsis', wrap: 'NoWrap', fontSize: 10, color: '#374151', fontFamily: 'inherit' }
+                            })}
+                            getNodeDefaults={(symbol: NodeModel): void => { symbol.style.strokeColor = '#374151'; }}>
+                            <Inject services={[BpmnDiagrams]} />
+                        </SymbolPaletteComponent>
+                    </aside>
 
-                    <p>
-                        To easily build flow diagrams, few shapes are predefined and added to symbol palette. You can drag-and-drop predefined shapes into the drawing area. The <code>symbols</code> property allows you to add predefined symbols to the palette.
-                    </p>
+                    <main className="bpmn-canvas" aria-label="Diagram" onDragOver={(event: React.DragEvent<HTMLDivElement>) => {
+                        if (event.dataTransfer.types.indexOf('Files') >= 0) { event.preventDefault(); }
+                    }} onDrop={onCanvasDrop}>
+                        <DiagramComponent id="bpmn-diagram" ref={diagramRef} width="100%" height="660px"
+                            snapSettings={{ constraints: SnapConstraints.ShowLines | SnapConstraints.SnapToLines, gridType: 'Dots',
+                                horizontalGridlines: { lineColor: '#d1d5db' }, verticalGridlines: { lineColor: '#d1d5db' } }}
+                            getNodeDefaults={taskLabelBelowIcon}
+                            getConnectorDefaults={(connector: ConnectorModel): void => { connector.type = 'Orthogonal'; }}
+                            created={() => loadExample('hotel')}
+                            selectionChange={onSelectionChange}
+                            contextMenuSettings={contextMenu}
+                            contextMenuOpen={contextMenuOpen}
+                            contextMenuClick={contextMenuClick}
+                            historyChange={() => { refreshChrome(); setDirty(true); }}
+                            scrollChange={() => setZoom(Math.round(diagram().scrollSettings.currentZoom * 100))}>
+                            <Inject services={[BpmnDiagrams, UndoRedo, DiagramContextMenu, ImportAndExportBPMN, PrintAndExport]} />
+                        </DiagramComponent>
+                        <div className="bpmn-status" role="status">
+                            <span className={'bpmn-status-tone bpmn-' + status.tone}>
+                                <span className={'e-icons ' + (status.tone === 'ok' ? 'e-circle-check' : status.tone === 'error' ? 'e-warning' :
+                                    status.tone === 'check' ? 'e-circle-info' : 'e-circle-info')} aria-hidden="true" />
+                                {status.text}
+                            </span>
+                            {status.file ? <span className="bpmn-file">{status.file}</span> : null}
+                            {report && report.title === 'Import report' && status.tone !== 'error' ? <span className="bpmn-muted">from {report.source}</span> : null}
+                            {report ? <button type="button" className="bpmn-link" onClick={() => setReportOpen(true)}>View {report.title.toLowerCase()}</button> : null}
+                            <span className="bpmn-toolbar-spacer" />
+                            {dirty ? <span className="bpmn-muted">Unsaved changes</span> : null}
+                            <span className="bpmn-muted">Drop a .bpmn file here to open it</span>
+                        </div>
+                    </main>
 
-                    <p>In this example, undo and redo support is enabled.</p>
-                    <p style={{ fontWeight: 500 }}>Injecting Module</p>
-                    <p>
-                        The diagram component’s features are segregated into individual feature-wise modules. To enable undo and redo support, inject <code>UndoRedo</code> module into <code>services</code>.
-                    </p>
-                    <br />
-                
-        <p>Looking for the full React Diagram component overview, features, pricing, and documentation? Visit the <a href="https://www.syncfusion.com/react-components/react-diagram" target="_blank">React Diagram</a> page.</p>
-</div>
+                    <aside className="bpmn-properties" aria-label="Properties">
+                        {!selection ? (
+                            <div className="bpmn-empty">
+                                <h2>Properties</h2>
+                                <p>Select a shape or flow to edit it. Right-click a shape for more BPMN options.</p>
+                            </div>
+                        ) : (
+                            <div className="bpmn-fields" key={selection.id}>
+                                <div className="bpmn-heading">
+                                    <h2>{selection.label}</h2>
+                                    <span className="bpmn-id">{selection.id}</span>
+                                </div>
+                                {selection.kind !== 'Flow' || selection.flow !== 'Association' ? (
+                                    <TextBoxComponent floatLabelType="Always" placeholder="Name" value={selection.name}
+                                        change={(event: { value: string }) => setName(event.value)} />
+                                ) : null}
+                                {selection.kind === 'Task' ? (
+                                    <DropDownListComponent floatLabelType="Always" placeholder="Task type" dataSource={taskTypes} value={selection.taskType}
+                                        change={(event: ListChangeArgs) => setShape((shape: BpmnShapeModel) => { shape.activity.task.type = event.value as never; })} />
+                                ) : null}
+                                {selection.kind === 'Task' || selection.kind === 'SubProcess' ? (
+                                    <React.Fragment>
+                                        <DropDownListComponent floatLabelType="Always" placeholder="Loop" dataSource={loopTypes} fields={{ text: 'text', value: 'value' }}
+                                            value={selection.loop} change={(event: ListChangeArgs) => setShape((shape: BpmnShapeModel) => {
+                                                (shape.activity.activity === 'Task' ? shape.activity.task : shape.activity.subProcess).loop = event.value as never;
+                                            })} />
+                                        <CheckBoxComponent label="Compensation" checked={selection.compensation}
+                                            change={(event: CheckChangeArgs) => setShape((shape: BpmnShapeModel) => {
+                                                (shape.activity.activity === 'Task' ? shape.activity.task : shape.activity.subProcess).compensation = event.checked;
+                                            })} />
+                                    </React.Fragment>
+                                ) : null}
+                                {selection.kind === 'Event' ? (
+                                    <React.Fragment>
+                                        <DropDownListComponent floatLabelType="Always" placeholder="Event type" dataSource={eventTypes}
+                                            fields={{ text: 'text', value: 'value' }} value={selection.eventType}
+                                            change={(event: ListChangeArgs) => setShape((shape: BpmnShapeModel) => { shape.event.event = event.value as never; })} />
+                                        <DropDownListComponent floatLabelType="Always" placeholder="Trigger" dataSource={triggers} value={selection.trigger}
+                                            change={(event: ListChangeArgs) => setShape((shape: BpmnShapeModel) => { shape.event.trigger = event.value as never; })} />
+                                    </React.Fragment>
+                                ) : null}
+                                {selection.kind === 'Gateway' ? (
+                                    <DropDownListComponent floatLabelType="Always" placeholder="Gateway type" dataSource={gatewayTypes}
+                                        fields={{ text: 'text', value: 'value' }} value={selection.gatewayType}
+                                        change={(event: ListChangeArgs) => setShape((shape: BpmnShapeModel) => { shape.gateway.type = event.value as never; })} />
+                                ) : null}
+                                {selection.kind === 'Data' && selection.label === 'Data object' ? (
+                                    <CheckBoxComponent label="Collection" checked={selection.collection}
+                                        change={(event: CheckChangeArgs) => setShape((shape: BpmnShapeModel) => { shape.dataObject.collection = event.checked; })} />
+                                ) : null}
+                                {selection.kind === 'Flow' && selection.flow === 'Sequence' ? (
+                                    <DropDownListComponent floatLabelType="Always" placeholder="Flow type" dataSource={sequenceTypes}
+                                        fields={{ text: 'text', value: 'value' }} value={selection.sequence}
+                                        change={(event: ListChangeArgs) => update((element: Node | Connector) => {
+                                            ((element as Connector).shape as { sequence?: string }).sequence = event.value as string;
+                                        })} />
+                                ) : null}
+                                {selection.kept.length ? (
+                                    <section className="bpmn-kept" aria-label="Kept from the imported file">
+                                        <h3><span className="e-icons e-circle-info" aria-hidden="true" />Kept from the imported file</h3>
+                                        <ul>{selection.kept.map((line: string, index: number) => <li key={index}>{line}</li>)}</ul>
+                                        <p>These aren&rsquo;t edited here, but they&rsquo;re written back unchanged when you save.</p>
+                                    </section>
+                                ) : null}
+                            </div>
+                        )}
+                    </aside>
+                </div>
+
+                <DialogComponent visible={reportOpen} isModal={true} width="560px" showCloseIcon={true} closeOnEscape={true}
+                    header={report ? report.title : ''} close={() => setReportOpen(false)} target=".bpmn-editor-sample"
+                    buttons={[{ buttonModel: { content: 'Done', isPrimary: true }, click: () => setReportOpen(false) }]}>
+                    {report ? (
+                        <div className="bpmn-report">
+                            <p className="bpmn-report-file"><span className="bpmn-file">{report.fileName}</span> <span className="bpmn-muted">{report.source}</span></p>
+                            <p className={'bpmn-report-summary bpmn-' + (report.rows.some((row: NoteRow) => row.kind === 'Error') ? 'error' :
+                                report.status === 'Partial' ? 'check' : 'ok')}>
+                                {report.status === 'Partial' ? 'Some content couldn’t be brought in. It’s listed below.' :
+                                    report.rows.some((row: NoteRow) => row.kind === 'Error') ? 'This didn’t complete.' :
+                                        report.title === 'Import report' ? 'Nothing in the file was dropped.' : 'The file was written.'}
+                                {' '}{report.shapes} shapes and {report.flows} flows.
+                            </p>
+                            {report.rows.length ? (
+                                <ul className="bpmn-report-rows">
+                                    {report.rows.map((row: NoteRow) => (
+                                        <li key={row.code}>
+                                            <span className={'bpmn-chip bpmn-chip-' + row.kind.toLowerCase()}>{row.kind === 'Kept' ? 'Kept' : row.kind === 'Error' ? 'Error' : 'Check'}</span>
+                                            <div>
+                                                <p>{row.text}</p>
+                                                <p className="bpmn-code">{row.code}{row.ids.length ? ' · ' + row.ids.slice(0, 3).join(', ') + (row.ids.length > 3 ? ' …' : '') : ''}</p>
+                                            </div>
+                                            {row.kind === 'Check' && row.ids.length && report.title === 'Import report' ? (
+                                                <button type="button" className="bpmn-link" onClick={() => showElement(row.ids[0])}>Show</button>
+                                            ) : null}
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : <p className="bpmn-muted">No notes.</p>}
+                        </div>
+                    ) : null}
+                </DialogComponent>
+            </div>
+
+            <div id="action-description">
+                <p>
+                    This sample demonstrates a hotel booking process using the BPMN shapes available in the Syncfusion Diagram component.
+                    Explore the symbol palette, editing tools, and BPMN 2.0 import and export capabilities to create and modify BPMN diagrams.
+                </p>
+            </div>
+            <div id="description">
+                <p>
+                    The hotel booking workflow demonstrates how to define process stages as BPMN nodes and connect them using BPMN flows.
+                    The symbol palette provides predefined BPMN events, activities, gateways, data objects, annotations, sequence flows,
+                    message flows, and association flows that can be dragged onto the canvas to create a diagram. The invoice approval
+                    and order fulfillment examples demonstrate importing BPMN 2.0 diagrams containing pools, lanes, and other process elements.
+                    Undo and redo operations are available while editing the diagram.
+                </p>
+                <p>
+                    Use the properties panel and context menu to configure BPMN properties such as task type, event trigger, gateway type,
+                    loop, and compensation. The <code>importFromBpmn</code> method imports BPMN 2.0 XML from a string, Blob, or File and
+                    returns the import status and diagnostic information. The <code>exportToBpmn</code> method exports the edited diagram
+                    as BPMN 2.0 XML. Import diagnostics help identify elements that may require review when diagrams are exchanged between
+                    different BPMN modeling tools.
+                </p>
+                <p>
+                    BPMN shapes and flows are enabled by injecting the <code>BpmnDiagrams</code> module. Inject the
+                    <code>UndoRedo</code> module to support history operations, <code>DiagramContextMenu</code> to provide BPMN-related
+                    context menu options, and <code>ImportAndExportBPMN</code> to import and export BPMN files. The
+                    <code>PrintAndExport</code> module enables printing and image export.
+                </p>
             </div>
         </div>
     );
 }
+
+export class BpmnEditor extends React.Component<{}, {}> {
+    render(): JSX.Element {
+        return <BpmnEditorContent />;
+    }
+}
+
 export default BpmnEditor;

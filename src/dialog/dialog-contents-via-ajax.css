@@ -43,17 +43,17 @@
        min-height: 65px; 
     }
 
-    .material3 .ajaxsample .e-dlg-header-content,
-    .material3-dark .ajaxsample .e-dlg-header-content {
+    .material3 .ajaxcontent .e-dlg-header-content,
+    .material3-dark .ajaxcontent .e-dlg-header-content {
        min-height: 65px;
        padding-top: 25px;
        padding-left: 85px;
     }
 
-    .tailwind .ajaxsample .e-dlg-header-content,
-    .tailwind3 .ajaxsample .e-dlg-header-content,
-    .tailwind-dark .ajaxsample .e-dlg-header-content,
-    .tailwind3-dark .ajaxsample .e-dlg-header-content {
+    .tailwind .ajaxcontent .e-dlg-header-content,
+    .tailwind3 .ajaxcontent .e-dlg-header-content,
+    .tailwind-dark .ajaxcontent .e-dlg-header-content,
+    .tailwind3-dark .ajaxcontent .e-dlg-header-content {
         min-height: 50px;
         padding-top: 18px;
         padding-left: 80px;
@@ -85,7 +85,11 @@
 	.ajaxcontent .e-footer-content button.e-control.e-btn.e-flat {
 		width: initial;
 	}
-
+  
+  .tailwind3 .ajaxcontent .e-dialog .e-icon-dlg-close::before,
+  .tailwind3-dark .ajaxcontent .e-dialog .e-icon-dlg-close::before {
+      top: 0;
+  }
 
 @media screen and (min-width: 150px) and (max-width: 480px) {
     .control-section{

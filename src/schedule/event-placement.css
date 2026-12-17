@@ -1,0 +1,48 @@
+.event-placement.e-schedule .e-timeline-month-view .e-resource-left-td {
+    width: 180px;
+}
+
+.event-placement.e-schedule .employee-image {
+    width: 40px;
+    height: 40px;
+    float: left;
+    border-radius: 50%;
+    margin-right: 10px;
+    background-repeat: no-repeat;
+    background-size: 40px;
+}
+
+.event-placement.e-schedule .template-wrap .employee-image.nancy {
+    background-image: url('./src/schedule/images/nancy.png');
+}
+
+.event-placement.e-schedule .template-wrap .employee-image.robert {
+    background-image: url('./src/schedule/images/robert.png');
+}
+
+.event-placement.e-schedule .template-wrap .employee-image.laura {
+    background-image: url('./src/schedule/images/laura.png');
+}
+
+.event-placement.e-schedule .template-wrap .employee-image.margaret {
+    background-image: url('./src/schedule/images/margaret.png');
+}
+
+.event-placement.e-schedule .template-wrap .employee-image.alice {
+    background-image: url('./src/schedule/images/alice.png');
+}
+
+.event-placement.e-schedule .employee-name {
+    font-size: 13px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.event-placement.e-schedule .employee-designation {
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

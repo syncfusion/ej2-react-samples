@@ -1,6 +1,6 @@
 import * as React from 'react';
 import './forum-discussion.css';
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-react-richtexteditor-ui';
+import { RichTextEditorUIComponent, basicExtension, imageExtension, checklistExtension, tableExtension, backgroundColorExtension, fontColorExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { ListViewComponent } from '@syncfusion/ej2-react-lists';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
 import { updateSampleSection } from '../common/sample-base';
@@ -134,10 +134,12 @@ const ForumDiscussion: React.FC = () => {
                                     toolbarSettings={{
                                         items: [
                                             'Bold', 'Italic', 'Underline', '|',
-                                            'Formats', 'BulletFormatList', 'NumberFormatList', '|',
-                                            'Link', 'Undo', 'Redo'
+                                            'FontColor', 'BackgroundColor',  '|',
+                                            'Formats', 'BulletFormatList', 'NumberFormatList', 'Checklist', '|',
+                                            'Link', 'Image', 'Table', '|', 'Undo', 'Redo'
                                         ]
                                     }}
+                                    extensions={[basicExtension, imageExtension, checklistExtension, tableExtension, backgroundColorExtension, fontColorExtension]}
                                 />
                                 <div className="forum-button-group">
                                     <ButtonComponent

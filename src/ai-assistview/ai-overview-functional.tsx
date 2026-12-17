@@ -1,72 +1,132 @@
 import * as React from 'react';
 import { useRef } from 'react';
-import { AIAssistViewComponent, FooterToolbarSettingsModel, PromptRequestEventArgs, ToolbarItemClickedEventArgs, ToolbarSettingsModel, PromptModel, AssistThinking, AIAssistView } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs, PromptModel } from '@syncfusion/ej2-react-interactive-chat';
+import { FooterToolbarSettingsModel } from '@syncfusion/ej2-interactive-chat';
 import { updateSampleSection } from '../common/sample-base';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import * as data from './promptResponseData.json';
-import { ChartComponent, SeriesCollectionDirective, SeriesDirective, AxesDirective, AxisDirective, Inject as ChartInject, Legend, Tooltip, Category, ColumnSeries, SplineSeries, Selection, Highlight } from '@syncfusion/ej2-react-charts';
 import './ai-overview.css';
+import { Chart, ColumnSeries, SplineSeries, Category, Legend, Tooltip, Selection, Highlight } from '@syncfusion/ej2-charts';
+import { Browser } from '@syncfusion/ej2-base';
 
-// Inject AssistThinking module for thinking support
-AIAssistView.Inject(AssistThinking);
+Chart.Inject(ColumnSeries, SplineSeries, Category, Legend, Tooltip, Selection, Highlight);
 
-const ChartTemplate = (args: any) => (
-  <ChartComponent
-    id="overviewChart"
-    primaryXAxis={{
-      valueType: 'Category'
-    }}
-    primaryYAxis={{
-      minimum: 0,
-      maximum: 100,
-      interval: 20,
-      labelFormat: '{value}°F',
-      majorGridLines: { width: 1 }
-    }}
-    chartArea={{ border: { width: 0 } }}
-    tooltip={{ enable: true, enableHighlight: true }}
-    legendSettings={{ enableHighlight: true, visible: false }}
-    width="700px"
-    height="300px"
-    title="Weather Data"
-  >
-    <ChartInject services={[ColumnSeries, SplineSeries, Category, Legend, Tooltip, Selection, Highlight]} />
-    <AxesDirective>
-      <AxisDirective
-        majorGridLines={{ width: 0 }}
-        rowIndex={0}
-        opposedPosition={true}
-        lineStyle={{ width: 0 }}
-        minimum={24}
-        maximum={34}
-        interval={2}
-        name="yAxis"
-        labelFormat="{value}°C"
-        majorTickLines={{ width: 0 }}
-      />
-    </AxesDirective>
-    <SeriesCollectionDirective>
-      <SeriesDirective
-        dataSource={args.columnData}
-        xName="x"
-        yName="y"
-        name="Germany"
-        type="Column"
-        marker={{ visible: true, height: 7, width: 7 }}
-      />
-      <SeriesDirective
-        dataSource={args.splineData}
-        xName="x"
-        yName="y"
-        width={2}
-        name="Japan"
-        type="Spline"
-        yAxisName="yAxis"
-        marker={{ visible: true, width: 7, height: 7, isFilled: true }}
-      />
-    </SeriesCollectionDirective>
-  </ChartComponent>
-);
+/*
+ * AI AssistView re-parses the markup a uiTemplate produces, so a component rendered inside the template would lose its DOM.
+ * The templates emit a host element (data-ui-type / data-ui-id) and the chart or grid is created on it afterwards.
+ */
+const uiData: { [id: string]: any } = {};
+
+function setUiData(uiId: string, data: any): void {
+  uiData[uiId] = data;
+}
+
+const weatherChartTemplate: string = '<div class="chart-container" data-ui-type="weather-chart" data-ui-id="${part.uiId}"></div>';
+function mountWeatherChart(host: HTMLElement, args: any): void {
+  new Chart({
+    primaryXAxis: {
+      valueType: 'Category',
+      majorGridLines: { width: 0 },
+      minorGridLines: { width: 0 },
+      majorTickLines: { width: 0 }
+    },
+    primaryYAxis: {
+      minimum: 0, maximum: 100, interval: 20,
+      lineStyle: { width: 0 },
+      labelFormat: '{value}°F', majorTickLines: { width: 0 }
+    },
+    chartArea: { border: { width: 0 } },
+    axes: [{
+      majorGridLines: { width: 0 },
+      rowIndex: 0, opposedPosition: true,
+      lineStyle: { width: 0 },
+      minimum: 24, maximum: 36, interval: 2,
+      name: 'yAxis',
+      labelFormat: '{value}°C',
+      majorTickLines: { width: 0 }
+    }],
+    series: [
+      {
+        type: 'Column',
+        dataSource: args.columnData,
+        width: 2,
+        xName: 'x', yName: 'y',
+        name: 'Germany', marker: { visible: true, height: 7, width: 7 }
+      },
+      {
+        type: 'Spline',
+        dataSource: args.splineData,
+        xName: 'x', yName: 'y',
+        width: 2, yAxisName: 'yAxis',
+        name: 'Japan',
+        marker: { visible: true, width: 7, height: 7, isFilled: true }
+      }
+    ],
+    legendSettings: { visible: false },
+    tooltip: { enable: true, enableHighlight: true },
+    width: Browser.isDevice ? '100%' : '75%',
+    title: 'Weather Data'
+  }, host);
+}
+
+const mounters: { [type: string]: (host: HTMLElement, args: any) => void } = {
+  'weather-chart': mountWeatherChart
+};
+
+function mountPending(root: HTMLElement): void {
+  const hosts = root.querySelectorAll('[data-ui-id]:not([data-rendered])');
+  for (let i = 0; i < hosts.length; i++) {
+    const host = hosts[i] as HTMLElement;
+    const mount = mounters[host.getAttribute('data-ui-type')];
+    if (!mount) { continue; }
+    host.setAttribute('data-rendered', 'true');
+    mount(host, uiData[host.getAttribute('data-ui-id')] || {});
+  }
+}
+
+export function watchUi(root: HTMLElement): void {
+  if (!root || (root as any).uiWatcher) { return; }
+  (root as any).uiWatcher = new MutationObserver(() => mountPending(root));
+  (root as any).uiWatcher.observe(root, { childList: true, subtree: true });
+  mountPending(root);
+}
+
+const overviewWeatherSources = data["overviewWeatherSources"];
+const overviewWeatherUsage = data["overviewWeatherUsage"];
+
+function showChart(view: any, prompt: any): void {
+  const tool = ((prompt && prompt.blocks) || []).filter((block: any) => block && block.blockType === 'tool' && block.toolName === 'weather-chart')[0];
+  const state = view && view.runtime && view.runtime.getState && view.runtime.getState();
+  const thread = state && state.threads && state.threads.weather;
+  if (!tool || !thread) {
+    return;
+  }
+  Object.keys(thread.messages || {}).forEach((id: string) => {
+    const node = thread.messages[id];
+    if (!node || node.role !== 'assistant') {
+      return;
+    }
+    node.parts = node.parts || [];
+    if (node.parts.some((part: any) => part.type === 'ui')) {
+      return;
+    }
+    const textIndex = node.parts.findIndex((part: any) => part.type === 'text');
+    setUiData('weather-chart-' + id, tool.props || {});
+    node.parts.splice(textIndex < 0 ? node.parts.length : textIndex + 1, 0, {
+      type: 'ui',
+      uiId: 'weather-chart-' + id,
+      status: 'submitted',
+      spec: {
+        type: 'weather-chart',
+        title: 'Weather Data',
+        data: tool.props || {}
+      }
+    });
+  });
+  if (view.threadView && view.threadView.refresh) {
+    view.threadView.refresh();
+  }
+}
 
 const Overview = () => {
   const overviewPromptResponseData: { [key: string]: string | string[] }[] = data["overviewPromptResponseData"];
@@ -75,100 +135,83 @@ const Overview = () => {
   const assistInstance = useRef<AIAssistViewComponent>(null);
   const abortControllerRef = useRef<AbortController | undefined>();
 
-  const registerToolUIs = () => {
-    if (!assistInstance.current) return;
-
-    (assistInstance.current as any).registerToolUI({
-      toolName: 'weather-chart',
-      template: ChartTemplate,
-    });
+  const toolResultTemplates = {
+    'weather-chart': weatherChartTemplate
   };
 
-  const onCreated = (): void => {
-    updateSampleSection();
-    registerToolUIs();
-
-    // Set default prompts after tools are registered
-    const defaultPrompts: PromptModel[] = [
-      {
-        prompt: 'How does the weather vary throughout the week in Germany and Japan?',
+  const defaultPrompts: PromptModel[] = [
+    {
+      prompt: 'How does the weather vary throughout the week in Germany and Japan?',
+      response: '**Weekly Weather Overview**<p>The chart below shows temperature variations across the week. The column series represents daily temperature highs, while the spline series reflects a smoother trend of average temperatures.</p>',
+      sources: overviewWeatherSources,
+      usage: overviewWeatherUsage,
+      suggestions: overviewSuggestions,
       blocks: [
         {
           blockType: 'thinking',
           title: 'Thinking',
           collapsible: true,
-            collapsed: true,
+          collapsed: true,
           isActive: false,
           stages: [
-            {
-              iconCss: 'e-icons e-search',
-              status: 'completed',
-              content: 'Searching for weather data from external sources and retrieving weekly forecasts for both Germany and Japan.',
-              editableContext: [
-                { name: 'Query Type', value: 'Weather Analysis', type: 'Variable' }
-              ]
-            }
+            { iconCss: 'e-icons e-search', status: 'completed', content: 'Searching for weather data from external sources and retrieving weekly forecasts for both Germany and Japan.' },
+            { iconCss: 'e-icons e-bullet-2', status: 'completed', content: 'Processing retrieved datasets and normalizing temperature values for accurate comparison.' },
+            { iconCss: 'e-icons e-bullet-2', status: 'completed', content: 'Analyzing weekly temperature trends to identify variations and patterns across both regions.' },
+            { iconCss: 'e-icons e-check', status: 'completed', content: 'Summarizing key observations from the weekly data to provide a clear overview of temperature changes and generating insights.' }
           ]
-        },
-        {
-          blockType: 'text',
-          content: '**Weekly Weather Overview**<p>The chart below shows temperature variations across the week. The column series represents daily temperature highs, while the spline series reflects a smoother trend of average temperatures.</p>'
         },
         {
           blockType: 'tool',
           toolName: 'weather-chart',
           props: {
             columnData: [
-              { x: 'Sun', y: 35 }, { x: 'Mon', y: 40 },
-              { x: 'Tue', y: 80 }, { x: 'Wed', y: 70 }, { x: 'Thu', y: 65 }, { x: 'Fri', y: 55 },
-              { x: 'Sat', y: 50 }
+              { x: 'Sun', y: 35 }, { x: 'Mon', y: 40 }, { x: 'Tue', y: 80 }, { x: 'Wed', y: 70 },
+              { x: 'Thu', y: 65 }, { x: 'Fri', y: 55 }, { x: 'Sat', y: 50 }
             ],
             splineData: [
-              { x: 'Sun', y: 30 }, { x: 'Mon', y: 28 },
-              { x: 'Tue', y: 29 }, { x: 'Wed', y: 30 }, { x: 'Thu', y: 33 }, { x: 'Fri', y: 32 },
-              { x: 'Sat', y: 34 }
+              { x: 'Sun', y: 30 }, { x: 'Mon', y: 28 }, { x: 'Tue', y: 29 }, { x: 'Wed', y: 30 },
+              { x: 'Thu', y: 33 }, { x: 'Fri', y: 32 }, { x: 'Sat', y: 34 }
             ]
           }
         },
         {
           blockType: 'text',
-          content: '**Key Insights:** The bar values indicate a sharp temperature spike on Tuesday and Wednesday, suggesting very hot conditions mid-week. Meanwhile, the spline line shows a relatively stable average temperature trend throughout the week. This difference highlights short-term heat surges compared to overall steady climatic conditions.'
+          content: '**Key Insights:** The bar values indicate a sharp temperature spike on Tuesday and Wednesday, suggesting very hot conditions mid-week. Meanwhile, the spline line shows a relatively stable average temperature trend throughout the week.'
         }
       ]
-      }
-    ];
+    } as PromptModel
+  ];
 
-    assistInstance.current.prompts = defaultPrompts;
-  };
-
-  const toolbarItemClicked = (args: ToolbarItemClickedEventArgs) => {
-    if (args.item.iconCss === 'e-icons e-refresh') {
-      assistInstance.current.prompts = [];
-      stopResponse();
+  const conversationHistory = [
+    { id: 'weather', title: 'Weekly weather', prompts: defaultPrompts },
+    {
+      id: 'notes',
+      title: 'Meeting notes',
+      isPinned: true,
+      prompts: [
+        {
+          prompt: 'Summarize the planning meeting.',
+          response: 'The team agreed to compare weekly forecasts and publish the chart [1].',
+          sources: overviewWeatherSources,
+          usage: overviewWeatherUsage
+        }
+      ]
     }
-  };
+  ];
 
-  const assistViewToolbarSettings: ToolbarSettingsModel = {
-    items: [{ iconCss: 'e-icons e-refresh', align: 'Right', tooltip: 'Start new chat' }],
-    itemClicked: toolbarItemClicked
-  };
-
-  const footerToolbarSettings: FooterToolbarSettingsModel = {
-        toolbarPosition: 'Bottom',
-        items: [
-            { iconCss: 'e-icons e-assist-send', align: 'Right' },
-            { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left', tooltip: 'Attach File' },
-      { iconCss: 'e-icons e-assist-speech-to-text', align: 'Left' }
-        ]
+  const onCreated = (): void => {
+    updateSampleSection();
+    watchUi(assistInstance.current.element);
+    showChart(assistInstance.current, defaultPrompts[0]);
   };
 
   const responseToolbarSettings: any = {
     items: [
-      { type: 'Button', iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
-      { type: 'Button', iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
-      { type: 'Button', iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
-      { type: 'Button', iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
-      { type: 'Button', iconCss: 'e-icons e-assist-regenerate', tooltip: 'Regenerate' }
+      { iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
+      { iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
+      { iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
+      { iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
+      { iconCss: 'e-icons e-assist-regenerate', tooltip: 'Regenerate' }
     ]
   };
 
@@ -179,7 +222,8 @@ const Overview = () => {
 
   const bannerTemplate: string = `<div class="banner-content">
     <div class="e-icons e-assistview-icon"></div>
-    <i>Ask anything. Create faster. Work smarter with AI.</i>
+    <h3>AI Assistance</h3>
+    <p>Ask anything. Create faster. Work smarter with AI.</p>
   </div>`;
 
   const speechToTextSettings = {
@@ -196,8 +240,26 @@ const Overview = () => {
   const promptRequest = async (args: PromptRequestEventArgs) => {
     abortControllerRef.current = new AbortController();
     const foundPrompt = (overviewPromptResponseData || []).find((p: any) => p.prompt === args.prompt);
-    const responseHtml = await getAIResponse(args as any, abortControllerRef.current);
-    assistInstance.current.addPromptResponse(responseHtml);
+    const result = await getOpenAIModelAssistview(args as any, abortControllerRef.current);
+    if (!result) {
+      return;
+    }
+    const planId = (assistInstance.current as any).updatePlan({
+      title: 'Response plan',
+      items: [
+        { id: 'gather', text: 'Gather the answer', status: 'complete' },
+        { id: 'cite', text: 'Attach sources', status: 'complete' }
+      ]
+    });
+    if (planId) {
+      (assistInstance.current as any).updatePlanItem(planId, 'cite', 'complete', 'Sources ready');
+    }
+    (assistInstance.current as any).addCheckpoint('Response ready');
+    assistInstance.current.addPromptResponse(result.response, true, {
+      sources: overviewWeatherSources,
+      usage: result.usage || overviewWeatherUsage,
+      suggestions: foundPrompt?.suggestions || overviewSuggestions
+    } as any);
     assistInstance.current.promptSuggestions = foundPrompt?.suggestions as string[] || overviewSuggestions || [];
   };
 
@@ -211,38 +273,89 @@ const Overview = () => {
     <div className='control-pane'>
       <div className="control-section">
         <div className="overview-aiassistview">
-          <AIAssistViewComponent
+          <AIAssistViewComponent footerToolbarSettings={{ toolbarPosition: 'Bottom' } as FooterToolbarSettingsModel}
             id="aiAssistView"
+            layout="Full"
             enableStreaming={true}
+            prompts={defaultPrompts}
+            conversationHistory={conversationHistory}
+            activeConversationId="weather"
             promptSuggestions={overviewSuggestions}
-            toolbarSettings={assistViewToolbarSettings}
-            footerToolbarSettings={footerToolbarSettings}
             responseToolbarSettings={responseToolbarSettings}
             enableAttachments={true}
             attachmentSettings={attachmentSettings}
             speechToTextSettings={speechToTextSettings}
+            agentModeSettings={{ enable: true }}
+            showCitations={true}
+            showHeader={true}
+            showPlanProgress={true}
+            showCheckpoints={true}
+            models={[
+              { id: 'gpt-4o-mini', name: 'gpt-4o-mini' },
+              { id: 'gpt-5-mini', name: 'gpt-5-mini' },
+              { id: 'gpt-5', name: 'gpt-5' }
+            ]}
+            selectedModel="gpt-4o-mini"
+            contextWindowSettings={{ enable: true, warningThreshold: 0.4, nearFullThreshold: 0.6, defaultContextWindow: 12000 }}
+            voiceSettings={{ enable: true }}
+            allowCustomConnectors={true}
+            connectors={[
+              {
+                id: 'weather-mcp', name: 'Weather MCP', description: 'Remote MCP server for weekly forecasts.',
+                status: 'connected' as const, enabled: true, transport: 'mcp', serverUrl: 'https://example.com/mcp/weather',
+                tools: [{ id: 'weekly-forecast', description: 'Reads the weekly forecast for a region.' }]
+              },
+              {
+                id: 'deepwiki', name: 'DeepWiki', description: 'Documentation of public GitHub repositories.',
+                status: 'connected' as const, enabled: true, transport: 'mcp', serverUrl: 'https://mcp.deepwiki.com/mcp',
+                tools: [{ id: 'read-wiki', description: 'Reads documentation for a public repository.' }]
+              },
+              {
+                id: 'clock', name: 'World clock', description: 'Local time anywhere.',
+                status: 'connected' as const, enabled: true,
+                tools: [{ id: 'get-local-time', description: 'Current date and time in a time zone.' }]
+              }
+            ]}
+            skills={[
+              {
+                id: 'summarize', name: 'Summarize', description: 'Summarizes the selected weather comparison.',
+                sample: 'Summarize the weekly weather comparison.',
+                instructions: 'Summarize the comparison in a short paragraph and keep the cited sources.'
+              },
+              {
+                id: 'rewrite', name: 'Rewrite', description: 'Rewrite content for clarity and professionalism.',
+                sample: 'Improve clarity and professional tone',
+                instructions: 'Rewrite the content for clarity and a professional tone.'
+              }
+            ]}
             bannerTemplate={bannerTemplate}
+            uiTemplates={toolResultTemplates}
             promptRequest={promptRequest}
             stopRespondingClick={stopResponse}
             created={onCreated}
-            ref={assistInstance}
-          />
+            ref={assistInstance} showConversationHistory={true} />
         </div>
       </div>
 
       <div id="action-description">
-        <p>This sample demonstrates an Overview UI that integrates streaming responses, generative UI responses, thinking workflow visualization, file attachments, speech-to-text input, text-to-speech playback and regenerate controls.</p>
+        <p>This sample demonstrates a combined AI AssistView that answers prompts with streaming and generative responses. Attach files, speak a prompt, switch models and agent modes, and review citations, context usage, history, plans, checkpoints, voice mode, and skills and connectors.</p>
       </div>
       <div id="description">
-        <p>The Overview sample composes multiple features from other samples into a single, reusable layout:</p>
+        <p>In this example, the overview composes several AI AssistView features in one layout:</p>
         <ul>
-          <li><code>Generative UI</code> for rendering structured AI responses including text, and tools in a conversational layout.</li>
-          <li><code>Thinking blocks</code> to visualize AI workflow stages such as searching, processing, analyzing, and summarizing in real time.</li>
-          <li><code>Streaming</code> responses rendered in real time using <code>addPromptResponse</code>.</li>
-          <li><code>File attachments</code> via the built-in <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#attachmentsettings">attachmentSettings</a>.</li>
-          <li><code>Speech-to-text</code> voice input using the browser <code>SpeechRecognition</code> via <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#speechtotextsettings">speechToTextSettings</a>.</li>
-          <li><code>Text-to-speech</code> playback using the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#responsetoolbarsettings">responseToolbarSettings</a> audio control.</li>
-          <li><code>Regenerate</code> control to retry AI responses for a selected prompt.</li>
+          <li><code>bannerTemplate</code> shows the empty-state banner.</li>
+          <li><code>enableStreaming</code> and <code>addPromptResponse</code> stream the answer. <code>stopRespondingClick</code> cancels it.</li>
+          <li>A seeded prompt uses thinking, text, and a generated interface. <code>uiTemplates</code> renders the <code>weather-chart</code> type.</li>
+          <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal.</li>
+          <li><code>speechToTextSettings</code> enables voice input. <code>responseToolbarSettings</code> adds Copy, Like, Dislike, Read Aloud, and Regenerate.</li>
+          <li><code>models</code> and <code>selectedModel</code> choose the model for the next prompt.</li>
+          <li><code>agentModeSettings</code> switches agent mode from the prompt input.</li>
+          <li><code>showCitations</code> renders source chips from the response <code>sources</code>.</li>
+          <li><code>contextWindowSettings</code> shows how much of the model window the conversation uses.</li>
+          <li><code>conversationHistory</code> and <code>activeConversationId</code> list and open earlier chats.</li>
+          <li><code>showPlanProgress</code>, <code>updatePlan</code>, and <code>updatePlanItem</code> show step progress. <code>showCheckpoints</code> and <code>addCheckpoint</code> mark a restorable response state.</li>
+          <li><code>voiceSettings</code> enables voice-to-voice conversation.</li>
+          <li><code>skills</code>, <code>connectors</code>, and <code>allowCustomConnectors</code> support <code>/</code> skills, <code>@</code> connectors, and the Skills & connectors view.</li>
         </ul>
       </div>
     </div>

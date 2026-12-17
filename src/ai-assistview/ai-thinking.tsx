@@ -1,11 +1,8 @@
-import * as ReactDOM from 'react-dom';
 import * as React from 'react';
-import { AIAssistViewComponent, PromptRequestEventArgs, AIAssistView, AssistThinking } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
 import { SampleBase } from '../common/sample-base';
-import { getUserID, AI_SERVICE_URL } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import './ai-thinking.css';
-
-AIAssistView.Inject(AssistThinking);
 
 export class Thinking extends SampleBase<{}, {}> {
     assistInstance: AIAssistViewComponent;
@@ -13,129 +10,29 @@ export class Thinking extends SampleBase<{}, {}> {
 
     bannerTemplate: string = `<div class="banner-content">
         <div class="e-icons e-brain"></div>
-        <h3>💭 Thinking Support</h3>
-        <i>Break down complex problems and think through decisions.</i>
+        <h3>Chain of Thoughts</h3>
+        <p>Ask a decision question to see the assistant reason through each step before answering.</p>
     </div>`;
 
     promptSuggestions: string[] = [
-        'Suggest ways to improve decision making',
-        'Explain how climate change affects everyday life'
+        'Should I refactor this module now or ship the bug fix first?',
+        'Walk through how to choose between two implementation options'
     ];
 
     promptRequest = async (args: PromptRequestEventArgs) => {
-        const assistView = this.assistInstance;
-        const partialThinkingBlocks = {
-            blockType: 'thinking',
-            title: 'Thinking',
-            collapsible: true,
-            collapsed: true,
-            isActive: true,
-            stages: [
-                {
-                    status: 'inprogress',
-                    content: 'Analyzing your request to deliver the most relevant response'
-                }
-            ]
-        };
-
-        const finalThinkingBlocks = {
-            blockType: 'thinking',
-            title: 'Thinking',
-            collapsible: true,
-            collapsed: true,
-            isActive: false,
-            stages: [
-                {
-                    status: 'completed',
-                    content: 'Completed analysis and generated the most relevant response'
-                }
-            ]
-        };
-
-        assistView.addPromptResponse(
-            { blocks: [partialThinkingBlocks] },
-            false
-        );
-
-        try {
-            const userID = await getUserID();
-
-            if (!userID) {
-                return;
-            }
-
-            this.abortController = new AbortController();
-
-            const requestBody = {
-                visitorId: userID,
-                messages: {
-                    messages: [
-                        {
-                            role: 'system',
-                            content: 'You are a helpful assistant.'
-                        },
-                        {
-                            role: 'user',
-                            content: args.prompt
-                        }
-                    ]
-                },
-                reasoning: {
-                    effort: 'medium',
-                    summary: 'concise'
-                }
-            };
-
-            const response = await fetch(AI_SERVICE_URL + '/api/chat', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(requestBody),
-                signal: this.abortController.signal
-            });
-
-            if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(errorData.error || ('HTTP Error ' + response.status));
-            }
-
-            const result = await response.json();
-
-            let responseText = '';
-
-            if (result && result.response) {
-                responseText = result.response.replace('END_INSERTION', '');
-            }
-
-            assistView.addPromptResponse(
-                {
-                    blocks: [finalThinkingBlocks],
-                    response: responseText || 'We could not reach the AI service; please try again later.'
-                }
-            );
-
-            // next step: final thinking block + response
-
-        } catch (error: any) {
-            if (error?.name === 'AbortError') {
-                return;
-            } 
-            else if (error?.message && error.message.indexOf('token limit') !== -1) {
-                assistView.addPromptResponse({ response: error.message });
-            }
-        
-            assistView.addPromptResponse({
-                response: 'We could not reach the AI service; please try again later.'
-            });
+        this.abortController = new AbortController();
+        const result = await getOpenAIModelAssistview(args as any, this.abortController);
+        if (!result) {
+            return;
         }
+        this.assistInstance.addPromptResponse(result.response, true);
     };
 
     stopResponse = () => {
         if (this.abortController) {
             this.abortController.abort();
         }
-    }
+    };
 
     render() {
         return (
@@ -144,22 +41,30 @@ export class Thinking extends SampleBase<{}, {}> {
                     <div className="thinking-aiassistview">
                         <AIAssistViewComponent
                             id="aiAssistView"
+                            ref={(assistView) => { this.assistInstance = assistView; }}
+                            conversationStorage="Memory"
                             bannerTemplate={this.bannerTemplate}
                             promptSuggestions={this.promptSuggestions}
+                            prompts={[({
+                                prompt: 'Should I refactor this module now or ship the bug fix first?',
+                                response: 'Ship the bug fix first. Confirm the corrected behavior, then refactor behind tests so the cleanup does not reopen the issue.'
+                            } as any)]}
+                            showToolCalls={true}
+                            showReasoning={true}
                             promptRequest={this.promptRequest}
                             stopRespondingClick={this.stopResponse}
-                            enableStreaming={true}
-                            ref={aiassistView => (this.assistInstance = aiassistView)}>
+                            showConversationHistory={true}>
                         </AIAssistViewComponent>
                     </div>
                 </div>
 
                 <div id="action-description">
-                    <p>This sample demonstrates the thinking support of the AI AssistView control.</p>
+                    <p>This sample demonstrates chain of thoughts in AI AssistView. A seeded answer shows the steps the assistant considered before the recommendation.</p>
                 </div>
                 <div id="description">
-                    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner content with a brain icon, and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> provides AI prompt suggestions. The <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles prompt requests and demonstrates progressive thinking blocks with multiple stages showing the AI's reasoning process through different steps like understanding, component selection, layout design, and finalization.</p>
-                </div>
+                    <p>In this example, the sample seeds <code>prompts</code> with a decision question. The response includes a collapsible thinking block whose stages can be expanded, followed by a text block with the recommendation. <code>showToolCalls</code> shows those blocks, and <code>enableStreaming</code> is enabled.</p>
+                    <p><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> sets the banner, and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers related decision prompts.</p>
+                                </div>
             </div>
         );
     }

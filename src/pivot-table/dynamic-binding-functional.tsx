@@ -3,7 +3,7 @@ import * as React from 'react';
 import { useRef, useState } from 'react';
 import {
     PivotViewComponent, Inject, FieldList,
-    Toolbar, CalculatedField, NumberFormatting, PDFExport, ExcelExport, ConditionalFormatting,
+    Toolbar, CalculatedField, NumberFormatting, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting,
     type IDataSet, type IDataOptions, OlapEngine, PivotEngine
 } from '@syncfusion/ej2-react-pivotview';
 import { Menu } from '@syncfusion/ej2-navigations';
@@ -403,7 +403,7 @@ function DynamicBinding() {
     };
     const onEnginePopulated = () => {
         if (shouldAutoConfigRef.current && pivotObj.current) {
-            pivotObj.current.displayOption = { view: 'Both', primary: 'Table' };
+            pivotObj.current.displayOption = { view: 'Both', primary: pivotObj.current.displayOption.primary };
             shouldAutoConfigRef.current = false;
             if (pivotObj.current.dataSourceSettings.values?.length === 0) {
                 (pivotObj.current.pivotFieldListModule.dialogRenderer as any).onShowFieldList();
@@ -433,9 +433,9 @@ function DynamicBinding() {
             try {
                 const parsed = JSON.parse(persisted);
                 let isOlapReport = parsed && parsed.dataSourceSettings && parsed.dataSourceSettings.providerType === 'SSAS';
-                if (!isOlapReport && parsed && parsed.dataSourceSettings) { 
+                if (!isOlapReport && parsed && parsed.dataSourceSettings) {
                     dataSource = parsed.dataSourceSettings.dataSource;
-                    parsed.dataSourceSettings.dataSource = []; 
+                    parsed.dataSourceSettings.dataSource = [];
                 }
                 if (parsed && typeof parsed === 'object') {
                     delete parsed.pivotValues;
@@ -449,10 +449,16 @@ function DynamicBinding() {
                     displayOption: pivot.displayOption || {}
                 };
             }
-            const hasInline = Array.isArray(reportSettings.dataSource) && reportSettings.dataSource.length > 0;
-            if (!hasInline && lastRemoteRef.current.url && !reportSettings.dataUrl && !reportSettings.csvUrl) {
-                if (lastRemoteRef.current.kind === 'JSON') { (reportSettings as any).dataUrl = lastRemoteRef.current.url; (reportSettings as any).type = 'JSON'; }
-                if (lastRemoteRef.current.kind === 'CSV') { (reportSettings as any).csvUrl = lastRemoteRef.current.url; (reportSettings as any).type = 'CSV'; }
+            const hasInline = Array.isArray(reportSettings.dataSourceSettings?.dataSource) && reportSettings.dataSourceSettings.dataSource.length > 0;
+            if (!hasInline && lastRemoteRef.current.url && !reportSettings.dataSourceSettings?.dataUrl && !reportSettings.dataSourceSettings?.csvUrl) {
+                if (lastRemoteRef.current.kind === 'JSON') {
+                    reportSettings.dataSourceSettings.dataUrl = lastRemoteRef.current.url;
+                    reportSettings.dataSourceSettings.type = 'JSON';
+                }
+                if (lastRemoteRef.current.kind === 'CSV') {
+                    reportSettings.dataSourceSettings.csvUrl = lastRemoteRef.current.url;
+                    reportSettings.dataSourceSettings.type = 'CSV';
+                }
             }
             const json = JSON.stringify(reportSettings, null, 2);
             download(json, 'application/json', 'pivot.json');
@@ -994,6 +1000,8 @@ function DynamicBinding() {
                         allowCalculatedField={true}
                         allowPdfExport={true}
                         allowExcelExport={true}
+                        allowHtmlExport={true}
+                        allowImageExport={true}
                         allowNumberFormatting={true}
                         allowConditionalFormatting={true}
                         toolbar={toolbarOptions}
@@ -1003,7 +1011,7 @@ function DynamicBinding() {
                         displayOption={{ view: 'Both' }}
                         gridSettings={{ columnWidth: Browser.isDevice ? 100 : 120 }}
                     >
-                        <Inject services={[FieldList, Toolbar, CalculatedField, PDFExport, ExcelExport, ConditionalFormatting, NumberFormatting]} />
+                        <Inject services={[FieldList, Toolbar, CalculatedField, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting, NumberFormatting]} />
                     </PivotViewComponent>
                 </div>
             </div>

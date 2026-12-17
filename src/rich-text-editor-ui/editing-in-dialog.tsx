@@ -2,7 +2,7 @@ import * as React from 'react';
 import './editing-in-dialog.css';
 import { Dialog } from '@syncfusion/ej2-popups';
 import { Button } from '@syncfusion/ej2-buttons';
-import { RichTextEditorUI } from '@syncfusion/ej2-react-richtexteditor-ui';
+import { RichTextEditorUI, ModalMode, basicExtension, backgroundColorExtension, fontColorExtension, checklistExtension, imageExtension, tableExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { SampleBase } from '../common/sample-base';
 
 export class EditingInDialog extends SampleBase<{}, {}> {
@@ -79,14 +79,22 @@ export class EditingInDialog extends SampleBase<{}, {}> {
             if (dialogContent) {
                 dialogContent.appendChild(contentDiv);
                 this.editorObj = new RichTextEditorUI({
+                    height: 166,
                     placeholder: 'Write your message...',
                     toolbarSettings: {
                         items: [
                             'Bold', 'Italic', 'Underline', '|',
-                            'Formats', 'BulletFormatList', 'NumberFormatList', '|',
-                            'Link', 'Undo', 'Redo'
+                            'FontColor', 'BackgroundColor',  '|',
+                            'Formats', 'BulletFormatList', 'NumberFormatList', 'Checklist', '|',
+                            'Link', 'Image', 'Table', '|', 'Undo', 'Redo'
                         ]
-                    }
+                    },
+                    dialogSettings: {
+                        modalMode: ModalMode.Auto,
+                        target: 'body',
+                        zIndex: 10001
+                    },
+                    extensions: [basicExtension, backgroundColorExtension, fontColorExtension, checklistExtension, imageExtension, tableExtension]
                 });
                 this.editorObj.appendTo('#dialogEditorContent');
             }
@@ -170,6 +178,32 @@ export class EditingInDialog extends SampleBase<{}, {}> {
                             initializes when the dialog opens and clears when
                             closed.
                         </p>
+                        <p>
+                            Because the editor is hosted inside the Dialog, the
+                            built-in editor dialogs need to be stacked above the
+                            host Dialog so that they are not hidden behind it.
+                        </p>
+                        <ul>
+                            <li>
+                                <code>dialogSettings.modalMode</code> - Set to{' '}
+                                <code>ModalMode.Auto</code> to use the component
+                                default (modal on mobile devices, non-modal on
+                                desktop devices). This allows the built-in dialogs
+                                to be hosted on the editor container on desktop,
+                                while still using a modal block on touch devices.
+                            </li>
+                            <li>
+                                <code>dialogSettings.target</code> - Set to{' '}
+                                <code>'body'</code> to host the built-in dialogs on{' '}
+                                <code>document.body</code> instead of inside the
+                                editor container.
+                            </li>
+                            <li>
+                                <code>dialogSettings.zIndex</code> - Set to a value
+                                higher than the z-index of the host Dialog, so that
+                                the built-in dialogs are rendered in front of it.
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>

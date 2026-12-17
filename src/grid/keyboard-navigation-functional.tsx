@@ -20,7 +20,7 @@ function KeyboardNavigation() {
     <div className='control-pane'>
       <div className='control-section'>
         <GridComponent dataSource={data} toolbar={toolbarOptions} allowPaging={true} allowFiltering={true} editSettings={editSettings} pageSettings={pageSettings} filterSettings={{ type: 'Menu' }}
-          allowSorting={true} allowGrouping={true}>
+          allowSorting={true} allowGrouping={true} allowResizing={true}>
           <ColumnsDirective>
             <ColumnDirective field='OrderID' headerText='Order ID' width='120' textAlign='Right' validationRules={orderidRules} isPrimaryKey={true}></ColumnDirective>
             <ColumnDirective field='CustomerName' headerText='Customer Name' width='150' validationRules={validationRules}></ColumnDirective>
@@ -31,7 +31,7 @@ function KeyboardNavigation() {
           <Inject services={[Page, Toolbar, Edit, Filter, Sort, Group]} />
         </GridComponent>
         <div id="action-description">
-          <p>Keyboard shortcuts can be used to interact with DataGrid functionality. In the example below, various key combinations can be used to interact with the grid.</p>
+          <p>Keyboard shortcuts can be used to interact with Data Grid functionality. In the example below, various key combinations can be used to interact with the grid.</p>
         </div>
         <div id="description">
           <ul>
@@ -39,8 +39,8 @@ function KeyboardNavigation() {
               <ul>
                 <li><span className="keys"><kbd>Home</kbd></span><span className="keydescription">- Moves the focus to the first cell of the focused row.</span></li>
                 <li><span className="keys"><kbd>End</kbd></span><span className="keydescription">- Moves the focus to the last cell of the focused row.</span></li>
-                <li><span className="keys"><kbd>Ctrl</kbd>+<kbd>Home</kbd></span><span className="keydescription">- Moves the focus to the first Cell of the first row in our DataGrid component.</span> </li>
-                <li><span className="keys"><kbd>Ctrl</kbd>+<kbd>End</kbd></span><span className="keydescription">- Moves the focus to the last Cell of the last row in our DataGrid component.</span> </li>
+                <li><span className="keys"><kbd>Ctrl</kbd>+<kbd>Home</kbd></span><span className="keydescription">- Moves the focus to the first Cell of the first row in our Data Grid component.</span> </li>
+                <li><span className="keys"><kbd>Ctrl</kbd>+<kbd>End</kbd></span><span className="keydescription">- Moves the focus to the last Cell of the last row in our Data Grid component.</span> </li>
                 <li><span className="keys"><kbd>Down arrow</kbd></span><span className="keydescription">- Moves the cell focus downward from the focused cell.</span></li>
                 <li><span className="keys"><kbd>Up arrow</kbd></span><span className="keydescription">- Moves the cell focus upward from the focused cell.</span> </li>
                 <li><span className="keys"><kbd>Right arrow</kbd>/<kbd>Tab</kbd></span><span className="keydescription">- Moves the cell focus right side from the focused cell.</span></li>
@@ -65,6 +65,15 @@ function KeyboardNavigation() {
             </li>
           </ul>
           <hr />
+        <ul>
+            <li><b> COLUMN RESIZING</b>
+                <ul>
+                    <li><span className="keys"><kbd>Alt</kbd>+<kbd>Left arrow</kbd></span><span className="keydescription">- Resizes the focused column to a smaller width.</span></li>
+                    <li><span className="keys"><kbd>Alt</kbd>+<kbd>Right arrow</kbd></span><span className="keydescription">- Resizes the focused column to a larger width.</span></li>
+                </ul>
+            </li>
+        </ul>
+        <hr />
           <ul>
             <li><b>SELECTION</b>
               <ul>
@@ -87,12 +96,12 @@ function KeyboardNavigation() {
             <li><b>EDITING</b>
               <ul>
                 <li><span className="keys"><kbd>F2</kbd></span><span className="keydescription">- Starts editing of selected row if Mode is Normal/Dialog or Starts editing of selected cell if Mode is Batch.</span></li>
-                <li><span className="keys"><kbd>Enter</kbd></span><span className="keydescription"></span>- Saves the current form it the Mode is Normal or Dialog / Saves the current cell and starts editing the next row cell if Mode is Batch.</li>
-                <li><span className="keys"><kbd>Del</kbd></span><span className="keydescription"></span>- Deletes the current selected record.</li>
-                <li><span className="keys"><kbd>Insert</kbd></span><span className="keydescription"></span>- Creates a new add form depending on the NewRowPosition.</li>
-                <li><span className="keys"><kbd>Tab</kbd></span><span className="keydescription"></span>- Navigates to the next editable cell if the Mode is Normal or Dialog / Saves the current cell and starts editing the next cell is Mode is Batch.</li>
-                <li><span className="keys"><kbd>Shift</kbd>+<kbd>Tab</kbd></span><span className="keydescription"></span>- Navigates to the previous editable cell if the Mode is Normal or Dialog / Saves the current cell and starts editing the previous cell is Mode is Batch</li>
-                <li><span className="keys"><kbd>Shift</kbd>+<kbd>Enter</kbd></span><span className="keydescription"></span>- Saves the current cell and starts editing the previous row cell if Mode is Batch.</li>
+                <li><span className="keys"><kbd>Enter</kbd></span><span className="keydescription">- Saves the current form it the Mode is Normal or Dialog / Saves the current cell and starts editing the next row cell if Mode is Batch.</span></li>
+                <li><span className="keys"><kbd>Del</kbd></span><span className="keydescription">- Deletes the current selected record.</span></li>
+                <li><span className="keys"><kbd>Insert</kbd></span><span className="keydescription">- Creates a new add form depending on the NewRowPosition.</span></li>
+                <li><span className="keys"><kbd>Tab</kbd></span><span className="keydescription">- Navigates to the next editable cell if the Mode is Normal or Dialog / Saves the current cell and starts editing the next cell is Mode is Batch.</span></li>
+                <li><span className="keys"><kbd>Shift</kbd>+<kbd>Tab</kbd></span><span className="keydescription">- Navigates to the previous editable cell if the Mode is Normal or Dialog / Saves the current cell and starts editing the previous cell is Mode is Batch</span></li>
+                <li><span className="keys"><kbd>Shift</kbd>+<kbd>Enter</kbd></span><span className="keydescription">- Saves the current cell and starts editing the previous row cell if Mode is Batch.</span></li>
               </ul>
             </li>
           </ul>
@@ -118,18 +127,18 @@ function KeyboardNavigation() {
           <ul>
             <li><b>GROUPING</b>
               <ul>
-                <li><span className="keys"><kbd>Ctrl</kbd>+<kbd>Down arrow</kbd></span><span className="keydescription"></span>- Expands all the Visible Group.</li>
-                <li><span className="keys"><kbd>Ctrl</kbd>+<kbd>Up arrow</kbd></span><span className="keydescription"></span>- Collapses all the visible groups.</li>
-                <li><span className="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span><span className="keydescription"></span>- Performs grouping when focused on a header element.</li>
-                <li><span className="keys"><kbd>Enter</kbd></span><span className="keydescription"></span>- If the current cell is an expand/collapse cell then expands/collapses the current group/detailrow/childgrid.</li>
+                <li><span className="keys"><kbd>Ctrl</kbd>+<kbd>Down arrow</kbd></span><span className="keydescription">- Expands all the Visible Group.</span></li>
+                <li><span className="keys"><kbd>Ctrl</kbd>+<kbd>Up arrow</kbd></span><span className="keydescription">- Collapses all the visible groups.</span></li>
+                <li><span className="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span><span className="keydescription">- Performs grouping when focused on a header element.</span></li>
+                <li><span className="keys"><kbd>Enter</kbd></span><span className="keydescription">- If the current cell is an expand/collapse cell then expands/collapses the current group/detailrow/childgrid.</span></li>
               </ul>
             </li>
           </ul>
           <hr />
-        </div>
-        <p>Looking for the full React Data Grid component overview, features, pricing, and documentation? Visit our 
+          <p>Looking for the full React Data Grid component overview, features, pricing, and documentation? Visit our 
             <a target="_blank"
               href="https://www.syncfusion.com/react-components/react-data-grid"> React Data Grid component</a> page.</p>
+        </div>
       </div>
     </div>
   );

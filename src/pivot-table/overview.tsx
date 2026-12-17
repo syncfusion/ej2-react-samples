@@ -2,7 +2,7 @@ import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import {
     PivotViewComponent, IDataOptions, IDataSet, IAxisSet, Inject, FieldList, CalculatedField,
-    Toolbar, PDFExport, ExcelExport, ConditionalFormatting, SaveReportArgs,
+    Toolbar, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting, SaveReportArgs,
     FetchReportArgs, LoadReportArgs, RemoveReportArgs, RenameReportArgs, ToolbarArgs,
     NumberFormatting, GroupingBar, VirtualScroll, DrillThrough, Grouping
 } from '@syncfusion/ej2-react-pivotview';
@@ -257,16 +257,11 @@ export class PivotOverview extends SampleBase<{}, {}> {
                                 selectionSettings: { mode: 'Cell', type: 'Multiple', cellSelectionMode: 'Box' },
                                 excelQueryCellInfo: this.excelQueryCellInfo.bind(this),
                                 queryCellInfo: this.queryCellInfo.bind(this)
-                            }} allowExcelExport={true} allowNumberFormatting={true} allowConditionalFormatting={true} allowPdfExport={true} showToolbar={true} allowCalculatedField={true} displayOption={{ view: 'Both' }} toolbar={this.toolbarOptions}
+                            }} allowExcelExport={true} allowNumberFormatting={true} allowConditionalFormatting={true} allowPdfExport={true} allowHtmlExport={true} allowImageExport={true} showToolbar={true} allowCalculatedField={true} displayOption={{ view: 'Both' }} toolbar={this.toolbarOptions}
                             newReport={this.newReport.bind(this)} renameReport={this.renameReport.bind(this)} removeReport={this.removeReport.bind(this)} loadReport={this.loadReport.bind(this)} fetchReport={this.fetchReport.bind(this)}
                             saveReport={this.saveReport.bind(this)} toolbarRender={this.beforeToolbarRender.bind(this)} load={this.load.bind(this)} chartSettings={{ title: 'Top Universities Analysis', load: this.chartOnLoad.bind(this) }} chartSeriesCreated={this.chartSeriesCreated.bind(this)} enableFieldSearching={true}>
-                            <Inject services={[FieldList, CalculatedField, Toolbar, PDFExport, ExcelExport, ConditionalFormatting, NumberFormatting, GroupingBar, Grouping, VirtualScroll, DrillThrough]} />
+                            <Inject services={[FieldList, CalculatedField, Toolbar, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting, NumberFormatting, GroupingBar, Grouping, VirtualScroll, DrillThrough]} />
                         </PivotViewComponent>
-                    </div>
-                    <div className='urllink'>
-                        Source:
-                        <a href="https://www.topuniversities.com/university-rankings?utm_source=topnav" target="_blank">QS World
-                            University Rankings</a>
                     </div>
                 </div>
 

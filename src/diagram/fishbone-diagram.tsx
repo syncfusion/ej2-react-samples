@@ -187,6 +187,14 @@ export class Fishbone extends SampleBase<{}, {}> {
                                 }
                             }}
                             tool={DiagramTools.ZoomPan}
+                            created={() => {
+                                (this as any).diagramCreated = true;
+                            }}
+                            load={() => {
+                                if ((this as any).diagramCreated) {
+                                    diagramInstance.fitToPage({ mode: 'Width' });
+                                }
+                            }}
                         >
                             // Injects necessary services for the diagram.
                             <Inject services={[DataBinding, HierarchicalTree]} />

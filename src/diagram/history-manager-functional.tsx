@@ -128,6 +128,7 @@ let undoInstance: ButtonComponent;
 let redoInstance: ButtonComponent;
 
 function HistoryManager() {
+    const [diagramCreated, setCreated] = React.useState(false);
     React.useEffect(() => {
         updateSampleSection();
         rendereComplete();
@@ -223,6 +224,14 @@ function HistoryManager() {
                         getNodeDefaults={(obj: NodeModel) => {
                             obj.annotations[0].style.color = '#717171';
                             return obj;
+                        }}
+                        created={() => {
+                            setCreated(true);
+                        }}
+                        load={() => {
+                            if (diagramCreated) {
+                                diagramInstance.fitToPage();
+                            }
                         }}
                     >
                         <Inject services={[UndoRedo]} />

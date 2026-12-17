@@ -3,7 +3,7 @@ import * as ReactDOM from 'react-dom';
 import { useRef, useState, useEffect } from 'react';
 import {
     PivotViewComponent, Inject, FieldList,
-    Toolbar, CalculatedField, NumberFormatting, PDFExport, ExcelExport, ConditionalFormatting,
+    Toolbar, CalculatedField, NumberFormatting, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting,
     type IDataSet, type IDataOptions, OlapEngine, PivotEngine
 } from '@syncfusion/ej2-react-pivotview';
 import { Menu } from '@syncfusion/ej2-navigations';
@@ -395,7 +395,7 @@ function DynamicBindingComponent() {
 
     const onEnginePopulated = () => {
         if (shouldAutoConfigRef.current && pivotObj.current) {
-            pivotObj.current.displayOption = { view: 'Both', primary: 'Table' };
+            pivotObj.current.displayOption = { view: 'Both', primary: pivotObj.current.displayOption.primary };
             shouldAutoConfigRef.current = false;
             if (pivotObj.current.dataSourceSettings.values?.length === 0) {
                 (pivotObj.current.pivotFieldListModule.dialogRenderer as any).onShowFieldList();
@@ -860,6 +860,8 @@ function DynamicBindingComponent() {
                         allowCalculatedField={true}
                         allowPdfExport={true}
                         allowExcelExport={true}
+                        allowHtmlExport={true}
+                        allowImageExport={true}
                         allowNumberFormatting={true}
                         allowConditionalFormatting={true}
                         toolbar={toolbarOptions}
@@ -869,7 +871,7 @@ function DynamicBindingComponent() {
                         displayOption={{ view: 'Both' }}
                         gridSettings={{ columnWidth: Browser.isDevice ? 100 : 120 }}
                     >
-                        <Inject services={[FieldList, Toolbar, CalculatedField, PDFExport, ExcelExport, ConditionalFormatting, NumberFormatting]} />
+                        <Inject services={[FieldList, Toolbar, CalculatedField, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting, NumberFormatting]} />
                     </PivotViewComponent>
                 </div>
             </div>

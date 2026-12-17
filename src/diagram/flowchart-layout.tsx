@@ -11,7 +11,7 @@ import {
     FlowchartLayout,
     DataBinding,
     DiagramTools,
-    BranchDirection
+    BranchDirection,
 } from '@syncfusion/ej2-react-diagrams';
 import { SampleBase } from '../common/sample-base';
 import { ChangeEventArgs, DropDownListComponent } from '@syncfusion/ej2-react-dropdowns';
@@ -294,7 +294,6 @@ function noBranchDirectionChange(args: ChangeEventArgs) {
         yesBranchDirection.index = flippedValue === 'LeftInFlow' ? 0 : 1;
     }
     diagramInstance.doLayout();
-
 }
 
 function horizontalSpacingChange(args: ChangeEventArgs) {

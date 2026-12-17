@@ -46,5 +46,13 @@ export const DateTimeOrder: Object = [
             { 'displayName': 'input-mask.jsx', 'path': 'src/datetimepicker/input-mask.jsx' },
             { 'displayName': 'default-style.css', 'path': 'src/datetimepicker/default-style.css' }
         ]
+    },
+    {
+        'path': 'datetimepicker/search-navigation', 'component': 'SearchNavigation', 'name': 'Search Navigation', 'description': 'This example demonstrates how the calendar popup navigates to a date typed in the input using enableSearchNavigation in a React DateTimePicker.', 'order': '01', 'category': 'DateTimePicker', 'type': 'new', 'api': '{"DateTimePickerComponent": ["enableSearchNavigation", "searchNavigationDelay"]}',
+        'sourceFiles': [
+            { 'displayName': 'search-navigation.tsx', 'path': 'src/datetimepicker/search-navigation.tsx' },
+            { 'displayName': 'search-navigation.jsx', 'path': 'src/datetimepicker/search-navigation.jsx' },
+            { 'displayName': 'search-navigation-style.css', 'path': 'src/datetimepicker/search-navigation-style.css' }
+        ]
     }
 ]

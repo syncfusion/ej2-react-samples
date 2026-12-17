@@ -23,3 +23,4 @@ src/**/*-stack.json
 !src/common/plnk-template/systemjs.config.js
 src/common/api-table
 !src/common/api-table-generator.js
+!src/common/accessibility/axe.min.js

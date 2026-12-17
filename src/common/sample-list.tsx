@@ -21,6 +21,7 @@ import { MessageSampleOrder } from '../message/config';
 import { TreeViewSampleOrder } from '../treeview/config';
 import { ChartSampleOrder } from '../chart/config';
 import { DiagramSampleOrder } from '../diagram/config';
+import { WorkflowDesignerSampleOrder } from '../workflow-designer/config';
 import { DialogSampleOrder } from '../dialog/config';
 import { PredefinedDialogSampleOrder } from '../predefined-dialogs/config';
 import { GridSampleOrder } from '../grid/config';
@@ -41,6 +42,10 @@ import { TabSampleOrder } from '../tab/config';
 import { SliderSampleOrder } from '../range-slider/config';
 import { SidebarSampleOrder } from '../sidebar/config';
 import { BarcodeSampleOrder } from '../barcode/config';
+import { QRCodeSampleOrder } from '../qrcode/config';
+import { DataMatrixSampleOrder } from '../datamatrix/config';
+import { DotCodeSampleOrder } from '../dotcode/config';
+import { AztecSampleOrder } from '../aztec/config';
 import { UploaderSampleOrder } from '../uploader/config';
 import { MapSampleOrder } from '../maps/config';
 import { RangeNavigatorSampleOrder } from '../range-navigator/config';
@@ -104,6 +109,7 @@ import { SankeyOrder } from '../sankey/config';
 import { DashboardsSampleOrder } from '../dashboards/config';
 import { FormRendererSampleOrder } from '../form-renderer/config';
 import { FormBuilderSampleOrder } from '../form-builder/config';
+import { EmojiPickerUISampleOrder } from '../emoji-picker/config';
 
 export let samplesList: any = [
     {
@@ -113,14 +119,14 @@ export let samplesList: any = [
         'name': 'Smart TextArea', 'category': 'Smart Components', 'order': '01', 'path': 'ai-smart-textarea', 'samples': SmartTextAreaSampleOrder
     },
     {
-        'name': 'AI-Powered Samples', 'category': 'Smart AI Solutions', 'order': '02', 'path': 'ai-grid', 
+        'name': 'AI-Powered Samples', 'type':'update', 'category': 'Smart AI Solutions', 'order': '02', 'path': 'ai-grid', 
         'samples': (AIGridSampleOrder as any).concat(AIDiagramSampleOrder, ComboBoxAISampleOrder, AITreeGridSampleOrder, AIQuerybuilderSampleOrder, AIImageEditorSampleOrder, AIPivotTableSampleOrder, AIKanbanSampleOrder, AISchedulerSampleOrder, AIMapsSampleOrder, AIGanttSampleOrder, AIChartSampleOrder)
     },
     {
         'name': 'Data Grid', 'type':'update', 'category': 'Grids', 'order': '03', 'path': 'grid', 'samples': GridSampleOrder
     },
     {
-        'name': 'Pivot Table', 'category': 'Grids', 'order': '03', 'path': 'pivot-table', 'samples': PivotViewSampleOrder
+        'name': 'Pivot Table', 'type':'update', 'category': 'Grids', 'order': '03', 'path': 'pivot-table', 'samples': PivotViewSampleOrder
     },
     {
         'name': 'Tree Grid', 'type':'update', 'category': 'Grids', 'order': '03', 'path': 'treegrid', 'samples': TreeGridSampleOrder, 'ftName' :'treegrid'
@@ -129,7 +135,7 @@ export let samplesList: any = [
         'name': 'AI AssistView', 'category': 'Interactive Chat', 'order': '06', 'path': 'ai-assistview', 'samples': AIAssistViewSampleOrder, 'ftName': 'ai-assistview', 'type':'update'
     },
     {
-        'name': 'Block Editor', 'category': 'File Viewers & Editors', 'order': '01', 'path': 'block-editor', 'samples': BlockEditorSampleOrder, 'ftName' :'block-editor'
+        'name': 'Block Editor', 'category': 'File Viewers & Editors', 'order': '01', 'path': 'block-editor', 'samples': BlockEditorSampleOrder, 'ftName' :'block-editor', 'type':'update'
     },
     {
         'name': 'Chat UI', 'category': 'Interactive Chat', 'order': '06', 'path': 'chat-ui', 'samples': ChatUISampleOrder, 'ftName': 'chat-ui'
@@ -141,7 +147,7 @@ export let samplesList: any = [
         'name': 'Charts', 'category': 'Data Visualization', 'order': '01', 'path': 'chart', 'samples': ChartSampleOrder, 'ftName': 'chart', 'type':'update'
     },
     {
-        'name': 'Dashboards', 'category': 'Data Visualization', 'order': '01', 'path': 'dashboards', 'samples': DashboardsSampleOrder, 'ftName': 'dashboards'
+        'name': 'Dashboards', 'category': 'Data Visualization', 'order': '01', 'path': 'dashboards', 'samples': DashboardsSampleOrder, 'ftName': 'dashboards', 'type':'new'
     },
     {
          'name': '3D Chart', 'category': 'Data Visualization', 'order': '03', 'path': 'three-dimension-chart', 'samples': ThreeDimensionChartList,
@@ -162,6 +168,9 @@ export let samplesList: any = [
         'name': 'Diagram', 'category': 'Data Visualization', 'order': '02', 'path': 'diagram', 'samples': DiagramSampleOrder, 'type':'update'
     },
     {
+        'name': 'Workflow Designer', 'category': 'Data Visualization','type':'preview', 'order': '02', 'path': 'workflow-designer','samples': WorkflowDesignerSampleOrder
+    },
+    {
         'name': 'HeatMap Chart', 'category': 'Data Visualization', 'order': '06', 'path': 'heatmap-chart', 'samples': HeatmapSampleOrder, 'ftName' :'heatmap-chart'
     },
     {
@@ -178,6 +187,18 @@ export let samplesList: any = [
     },
     {
         'name': 'Barcode', 'category': 'Data Visualization', 'order': '01', 'path': 'barcode', 'samples': BarcodeSampleOrder
+    },
+    {
+        'name': 'QR Code', 'category': 'Data Visualization', 'order': '02', 'path': 'qrcode', 'type': 'update', 'samples': QRCodeSampleOrder,
+    },
+    {
+        'name': 'Data Matrix', 'category': 'Data Visualization', 'order': '03', 'path': 'datamatrix', 'type': 'update', 'samples': DataMatrixSampleOrder,
+    },
+    {
+        'name': 'DotCode', 'category': 'Data Visualization', 'order': '04', 'path': 'dotcode', 'type': 'update', 'samples': DotCodeSampleOrder,
+    },
+    {
+        'name': 'Aztec', 'category': 'Data Visualization', 'order': '05', 'path': 'aztec', 'type': 'new', 'samples': AztecSampleOrder,
     },
     {
         'name': 'Sparkline Charts', 'category': 'Data Visualization', 'order': '10', 'path': 'sparkline', 'samples': SparklineOrder, 'ftName' :'sparkline'
@@ -198,16 +219,16 @@ export let samplesList: any = [
         'name': 'Query Builder', 'category': 'Forms', 'path': 'query-builder', 'samples': QueryBuilderSampleOrder      
     },
     {
-        'name': 'Form Renderer', 'category': 'Forms', 'path': 'form-renderer', 'samples': FormRendererSampleOrder, 'type': 'preview'
+        'name': 'Form Builder', 'category': 'Forms', 'path': 'form-builder', 'samples': FormBuilderSampleOrder, 'type': 'update'
     },
     {
-        'name': 'Form Builder', 'category': 'Forms', 'path': 'form-builder', 'samples': FormBuilderSampleOrder, 'type': 'preview'
+        'name': 'Form Renderer', 'category': 'Forms', 'path': 'form-renderer', 'samples': FormRendererSampleOrder, 'type': 'update'
     },
     {
         'name': 'Rich Text Editor', 'category': 'File Viewers & Editors', 'order': '04', 'path': 'rich-text-editor', 'samples': RichTextEditorSampleOrder
     },
     {
-        'name': 'Modern Rich Text Editor', 'type':'preview', 'category': 'File Viewers & Editors', 'order': '04', 'path': 'rich-text-editor-ui', 'samples': RichTextEditorUISampleOrder
+        'name': 'Modern Rich Text Editor', 'category': 'File Viewers & Editors', 'type':'update', 'order': '04', 'path': 'rich-text-editor-ui', 'samples': RichTextEditorUISampleOrder
     },
     {
         'name': 'Markdown Editor', 'category': 'File Viewers & Editors', 'order': '04', 'path': 'markdown-editor', 'samples': MarkdownEditorSampleOrder
@@ -225,13 +246,13 @@ export let samplesList: any = [
         'name': 'Calendar', 'category': 'Calendars', 'order': '04', 'path': 'calendar', 'samples': CalendarSampleOrder
     },
     {
-        'name': 'DatePicker', 'category': 'Calendars', 'order': '04', 'path': 'datepicker', 'samples': DatePickerSampleOrder
+        'name': 'DatePicker', 'category': 'Calendars', 'order': '04', 'type':'update', 'path': 'datepicker', 'samples': DatePickerSampleOrder
     },
     {
         'name': 'DateRangePicker', 'category': 'Calendars', 'order': '04', 'path': 'daterangepicker', 'samples': DateRangePickerSampleOrder
     },
     {
-        'name': 'DateTimePicker', 'category': 'Calendars', 'order': '04', 'path': 'datetimepicker', 'samples': DateTimeOrder
+        'name': 'DateTimePicker', 'category': 'Calendars', 'order': '04', 'type':'update', 'path': 'datetimepicker', 'samples': DateTimeOrder
     },
     {
         'name': 'TimePicker', 'category': 'Calendars', 'order': '04', 'path': 'timepicker', 'samples': TimePickerSampleOrder
@@ -264,7 +285,7 @@ export let samplesList: any = [
         'name': 'MultiSelect Dropdown',  'category': 'Dropdowns', 'order': '04', 'path': 'multi-select', 'samples': MultiSelectSampleOrder
     },
     {
-        'name': 'List Box', 'category': 'Dropdowns', 'ftName': 'list-box', 'order': '04', 'path': 'list-box', 'samples': ListBoxSampleOrder
+        'name': 'List Box', 'category': 'Dropdowns', 'ftName': 'list-box', 'order': '04', 'path': 'list-box', 'samples': ListBoxSampleOrder, 'type':'update'
     },
     {
         'name': 'MultiColumn ComboBox', 'category': 'Dropdowns', 'ftName': 'multicolumn-combobox', 'order': '04', 'path': 'multicolumn-combobox', 'samples': MultiColumnComboboxSampleOrder
@@ -300,13 +321,13 @@ export let samplesList: any = [
         'name': 'Toolbar', 'category': 'Navigation', 'path': 'toolbar', 'samples': ToolbarSampleOrder
     },
     {
-        'name': 'TreeView', 'type':'update', 'category': 'Navigation', 'path': 'treeview', 'samples': TreeViewSampleOrder
+        'name': 'TreeView', 'category': 'Navigation', 'path': 'treeview', 'samples': TreeViewSampleOrder
     },
     {
-        'name': 'File Manager', 'category': 'Navigation', 'path':'file-manager', 'samples': FileManagerSampleOrder, 'ftName': 'file-manager'
+        'name': 'File Manager', 'type':'update', 'category': 'Navigation', 'path':'file-manager', 'samples': FileManagerSampleOrder, 'ftName': 'file-manager'
     },
     {
-        'name': 'Ribbon', 'category': 'Navigation', 'path':'ribbon', 'samples': RibbonSampleOrder, 'ftName': 'ribbon'
+        'name': 'Ribbon', 'type':'update', 'category': 'Navigation', 'path':'ribbon', 'samples': RibbonSampleOrder, 'ftName': 'ribbon'
     },
     {
         'name': 'Stepper', 'category': 'Navigation', 'path': 'stepper', 'samples': StepperSampleOrder, 'ftName': 'stepper'
@@ -361,6 +382,9 @@ export let samplesList: any = [
     },
     {
         'name': 'Speech To Text', 'category': 'Inputs', 'order': '04', 'path': 'speech-to-text', 'samples': SpeechToTextSampleOrder, 'ftName' :'Speech-to-text'
+    },
+    {
+        'name': 'Emoji Picker', 'category': 'Inputs', 'type':'preview', 'ftName': 'emoji-picker', 'order': '04', 'path': 'emoji-picker', 'samples': EmojiPickerUISampleOrder
     },
     {
         'name': 'Avatar', 'category': 'Layout', 'path': 'avatar', 'samples': AvatarSampleOrder

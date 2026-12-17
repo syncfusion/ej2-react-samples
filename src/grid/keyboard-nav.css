@@ -1,7 +1,24 @@
-.keydescription{
-    padding-left: 20px;
+#description > ul > li > ul > li {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
 }
-.keys{
+
+.keys {
     display: inline-block;
-    width: 230px;
+    width: 100%;
+    max-width: 230px;
+}
+
+.keydescription {
+    min-width: 0;
+    padding-left: 0.6em;
+    text-indent: -0.6em;
+}
+
+@media (max-width: 600px) {
+    #description > ul > li > ul > li {
+        grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    }
 }

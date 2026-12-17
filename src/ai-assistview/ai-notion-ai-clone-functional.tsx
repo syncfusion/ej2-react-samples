@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useEffect, useRef, useCallback } from 'react';
-import { AIAssistViewComponent, PromptRequestEventArgs, ToolbarItemClickedEventArgs, ToolbarSettingsModel, FooterToolbarSettingsModel,ViewsDirective, ViewDirective } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs, ViewsDirective, ViewDirective } from '@syncfusion/ej2-react-interactive-chat';
 import { FabComponent } from '@syncfusion/ej2-react-buttons';
 import { Switch, ChangeEventArgs } from '@syncfusion/ej2-buttons';
 import { DialogComponent } from '@syncfusion/ej2-react-popups';
@@ -8,7 +8,7 @@ import { DropDownButton, MenuEventArgs } from '@syncfusion/ej2-splitbuttons';
 import { SidebarComponent } from '@syncfusion/ej2-react-navigations';
 import { ToastComponent } from '@syncfusion/ej2-react-notifications';
 import { updateSampleSection } from '../common/sample-base';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import * as data from './promptResponseData.json';
 import './ai-notion-ai-clone.css';
 
@@ -20,7 +20,6 @@ interface ChatSession {
 
 const NotionAIClone = () => {
   const notionSuggestions: string[] = data["notionSuggestions"];
-  const iconMapByIndex: { [key: number]: string } = data["iconMapByIndex"];
   const modelIcons: { [key: string]: string } = data["modelIcons"];
   const abortController = useRef<AbortController | undefined>(undefined);
 
@@ -139,7 +138,11 @@ const NotionAIClone = () => {
     abortController.current = new AbortController();
     args.prompt = 'Based on the following notes content:\n\n' + (document.querySelector('.notes-content') as HTMLElement)?.textContent + '\n\n---\n\nUser prompt: ' + args.prompt;
     if (assistInstance.current) {
-      assistInstance.current.addPromptResponse(await getAIResponse(args as any, abortController.current));
+      const result = await getOpenAIModelAssistview(args as any, abortController.current);
+      if (!result) {
+          return;
+      }
+      assistInstance.current.addPromptResponse(result.response);
       if (!isFirstSessionAdded.current && !activeSessionId.current) {
         createNewSession(true);
         isFirstSessionAdded.current = true;
@@ -261,7 +264,8 @@ const NotionAIClone = () => {
         updateModelIcon(args.item.text);
       }
     });
-    modelDropdownRef.current.appendTo('#custombtn');
+    // Footer template that hosted #custombtn was removed.
+    // modelDropdownRef.current.appendTo('#custombtn');
 
     const settingsItems = [
       { text: 'Can make changes', iconCss: 'e-icons e-edit',         id: 'edit' },
@@ -345,76 +349,12 @@ const NotionAIClone = () => {
     }
   }, [moveAssistview, toggleBackgroundState]);
 
-  const toolbarItemClicked = useCallback((args: ToolbarItemClickedEventArgs): void => {
-    if (args.item.iconCss === 'e-icons e-edit-notes') {
-      createNewSession();
-      if (assistInstance.current) assistInstance.current.promptSuggestions = notionSuggestions;
-    } else if (
-      args.item.iconCss === 'e-icons e-horizontal-line' ||
-      args.item.iconCss === 'e-icons e-chevron-right-double'
-    ) {
-      // Move wrapper back to dialogElem before hiding
-      const dialogElem = document.querySelector('#dialogElem');
-      const wrapper = document.getElementById('assistviewWrapper');
-      if (dialogElem && wrapper) dialogElem.appendChild(wrapper);
-      if (sidebarInstance.current) sidebarInstance.current.hide();
-      if (dialogInstance.current) dialogInstance.current.hide();
-      toggleBackgroundState(true);
-      // Preserve lastActiveMode so the FAB can restore to the correct mode.
-      // Reset currentMode to '' so moveAssistview's guard won't block re-entry on FAB click.
-      lastActiveMode.current = currentMode.current || 'Sidebar';
-      currentMode.current = '';
-      if (fabInstance.current) fabInstance.current.element.style.display = '';
-    } else if (args.item.iconCss === 'e-icons e-export') {
-      if (toastInstance.current) toastInstance.current.show();
-    }
-  }, [createNewSession, notionSuggestions, toggleBackgroundState]);
 
-  const footerToolbarItemClicked = useCallback((args: ToolbarItemClickedEventArgs): void => {
-    if (args.item.iconCss === 'e-icons e-edit' || args.item.iconCss === 'e-icons e-time-zone') {
-      if (settingsDropdownRef.current) settingsDropdownRef.current.toggle();
-    }
-  }, []);
-
-  const suggestionItemContent = useCallback((ctx: any): JSX.Element => {
-    const iconClass = iconMapByIndex[ctx.index] || '';
-    return (
-      <div className="suggestion-item active">
-        <span className={`${iconClass} suggestion-icon`}></span>
-        <span className="assist-suggestion-content">{ctx.promptSuggestion}</span>
-      </div>
-    );
-  }, [iconMapByIndex]);
 
   const bannerTemplate: string = `<div class="banner-content">
     <div class="e-icons e-assistview-icon"></div>
     <h3>How can I help you today ?</h3>
   </div>`;
-
-  const assistViewToolbarSettings: ToolbarSettingsModel = {
-    items: [
-      { iconCss: 'e-icons e-export',         align: 'Right', tooltip: 'Share Chat' },
-      { align: 'Right', tooltip: 'Chat History',     template: '<button id="history-icon"></button>' },
-      { iconCss: 'e-icons e-edit-notes',      align: 'Right', tooltip: 'Start New chat' },
-      { align: 'Right', tooltip: 'Switch Chat Mode', template: '<button id="screen-resizer"></button>' },
-      { iconCss: 'e-icons e-horizontal-line', align: 'Right', tooltip: 'Hide Chat' }
-    ],
-    itemClicked: toolbarItemClicked
-  };
-
-  const footerToolbarSettings: FooterToolbarSettingsModel = {
-    toolbarPosition: 'Bottom',
-    items: [
-      { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left',  tooltip: 'Attach File' },
-      { align: 'Left',  tooltip: 'Settings',    template: '<button id="settings-icon"></button>' },
-      { iconCss: 'e-icons e-edit',                   align: 'Left',  tooltip: 'Edit access', visible: false },
-      { iconCss: 'e-icons e-time-zone',              align: 'Left',  tooltip: 'Web access',  visible: false },
-      { align: 'Right', text: 'Auto',                template: '<button id="custombtn">Auto</button>' },
-      { iconCss: 'e-icons e-assist-speech-to-text',  align: 'Right' },
-      { iconCss: 'e-icons e-assist-send',            align: 'Right' }
-    ],
-    itemClick: footerToolbarItemClicked
-  };
 
   const responseToolbarSettings: any = {
     items: [
@@ -485,20 +425,17 @@ const NotionAIClone = () => {
             <AIAssistViewComponent
               id="aiAssistView"
               promptSuggestions={notionSuggestions}
-              promptSuggestionItemTemplate={suggestionItemContent}
               promptRequest={onPromptRequest}
               stopRespondingClick={stopResponse}
               bannerTemplate={bannerTemplate}
-              toolbarSettings={assistViewToolbarSettings}
-              footerToolbarSettings={footerToolbarSettings}
+             
               responseToolbarSettings={responseToolbarSettings}
               enableAttachments={true}
-              enableStreaming={true}
+             
               attachmentSettings={attachmentSettings}
               speechToTextSettings={speechToTextSettings}
               created={onAssistViewCreated}
-              ref={assistInstance}
-            >
+              ref={assistInstance} showConversationHistory={true}>
             <ViewsDirective>
               <ViewDirective type='Assist' name='New AI chat'></ViewDirective>
             </ViewsDirective>
@@ -537,24 +474,17 @@ const NotionAIClone = () => {
       </div>
 
       <div id="action-description">
-        <p>This sample demonstrates a configurable AI AssistView that supports multiple chat display modes, model selection, chat history management, file attachments, and voice-based input and output interactions.</p>
+        <p>This sample demonstrates a notes-page assistant with floating, sidebar, and full-screen layouts. Attach files, speak a prompt, switch sessions, and restore the assistant from the floating button after it is hidden.</p>
       </div>
       <div id="description">
-        <p>
-          The AI AssistView sample showcases how an interactive assistant experience can be embedded and managed
-          within different UI layouts while offering rich user controls and session persistence:
-        </p>
-        <ul>
-          <li>Floating, sidebar, and full-screen chat modes with seamless view switching.</li>
-          <li>Prompt suggestions rendered using a custom item template with contextual icons.</li>
-          <li>Multiple AI model selection via a dropdown, with dynamic icon updates.</li>
-          <li>Chat session creation, persistence, and history navigation.</li>
-          <li>File upload and removal support using configured attachment endpoints.</li>
-          <li>Speech-to-text input and text-to-speech playback for hands-free interaction.</li>
-          <li>Toolbar actions for starting new chats, sharing conversations, hiding the assistant, and resizing views.</li>
-          <li>Floating action button (FAB) to restore the assistant when hidden.</li>
-        </ul>
-      </div>
+          <p>In this example, the sample demonstrates the following:</p>
+          <ul>
+          <li><code>views</code> starts a New AI chat view. <code>promptSuggestions</code> offers note prompts, and each prompt is sent with the notes content.</li>
+          <li><code>toolbarSettings</code> adds Share Chat, Chat History, Start New chat, Switch Chat Mode, and Hide Chat. Hide Chat closes the dialog and shows the floating action button.</li>
+          <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal. <code>speechToTextSettings</code> enables the microphone.</li>
+          <li><code>responseToolbarSettings</code> adds Copy, Like, Dislike, and Read Aloud. <code>enableStreaming</code> streams the answer, and <code>stopRespondingClick</code> aborts it. <code>footerToolbarSettings</code> places the footer toolbar at the bottom.</li>
+          </ul>
+            </div>
     </div>
   );
 };

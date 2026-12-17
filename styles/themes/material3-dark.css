@@ -450,11 +450,7 @@ body.material3-dark,
     }
 }
 
-.material3-dark .sf-axe-msg.e-message {
-    background-color: #1C1B1F;
-    border: 2px solid #36343B;
-}
 
-.sdk-wrapper {
+.material3-dark .sdk-wrapper {
     background:none;
 }

@@ -5,7 +5,7 @@ import { SampleBase } from '../common/sample-base';
 import './ai-custom-views.css';
 import { Button } from '@syncfusion/ej2-react-buttons';
 import { TextArea } from '@syncfusion/ej2-react-inputs';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import * as data from './promptResponseData.json';
 
 export class CustomViews extends SampleBase<{}, {}> {
@@ -16,11 +16,27 @@ export class CustomViews extends SampleBase<{}, {}> {
   assistInstance: AIAssistViewComponent;
   abortController: AbortController | undefined;
 
-  viewTemplate: string = '<div class="view-container"><h5>Custom view content</h5></div>';
+  customViewContent = (): string => {
+    return `<div class="view-container"><h5>Custom view content</h5></div>`;
+  };
 
   suggestions: string[] = data["defaultSuggestions"];
 
+  generating: boolean = false;
+  isCreated: boolean = false;
+
+  selectTab = (index: number) => {
+    if (this.assistInstance.activeView !== index) {
+      this.assistInstance.activeView = index;
+      this.assistInstance.dataBind();
+    }
+  };
+
   created = () => {
+    if (this.isCreated) {
+      return;
+    }
+    this.isCreated = true;
     var textareaObj: TextArea = new TextArea({
       placeholder: "Enter your prompt...",
       rows: 5,
@@ -35,26 +51,29 @@ export class CustomViews extends SampleBase<{}, {}> {
     generateBtn.appendTo('#generateBtn');
     generateBtn.element.addEventListener('click', () => {
       var promptValue = textareaObj.value;
-      if (promptValue) {
+      if (promptValue && !this.generating) {
+        this.generating = true;
         textareaObj.value = '';
         generateBtn.disabled = true;
-        this.assistInstance.activeView = 1;
-        this.assistInstance.dataBind();
         this.updateResponseView(promptValue);
+        this.selectTab(2);
       }
     });
 
-    this.assistInstance.element.querySelector('.view-container .suggestions').addEventListener('click', (e) => {
-      if ((e.target as any).classList.contains('suggestion-item')) {
-        textareaObj.value = (e.target as any).textContent;
-        textareaObj.dataBind();
-        generateBtn.disabled = false;
-      }
-    });
+    const suggestionsList = this.assistInstance.element.querySelector('.view-container .suggestions');
+    if (suggestionsList) {
+      suggestionsList.addEventListener('click', (e) => {
+        if ((e.target as any).classList.contains('suggestion-item')) {
+          textareaObj.value = (e.target as any).textContent;
+          textareaObj.dataBind();
+          generateBtn.disabled = false;
+        }
+      });
+    }
   };
 
   updateResponseView = (prompt: string) => {
-    var responseView = this.assistInstance.element.querySelector('.view-container');
+    var responseView = this.assistInstance.element.querySelector('.response-view');
     var separatorElem = '<hr style="height: 1px;margin: 0;">';
     var responseItemElem = `<div class="responseItemContent e-card">
                                   <div class="response-header"><b>Prompt:</b> ${prompt}</div>${separatorElem}
@@ -76,8 +95,12 @@ export class CustomViews extends SampleBase<{}, {}> {
     setTimeout(async () => {
       this.abortController = new AbortController();
       var args = { prompt };
-      var response = await getAIResponse(args as any, this.abortController);
-      responseView.children[0].querySelector('.assist-loading-content').innerHTML = response as string;
+      var result = await getOpenAIModelAssistview(args as any, this.abortController);
+      this.generating = false;
+      if (!result) {
+        return;
+      }
+      responseView.children[0].querySelector('.assist-loading-content').innerHTML = result.response as string;
       var copyBtn = responseView.children[0].querySelector('#copyBtn');
       copyBtn.classList.remove('e-skeleton', 'e-shimmer-wave');
       copyBtn.addEventListener('click', (e) => {
@@ -101,7 +124,7 @@ export class CustomViews extends SampleBase<{}, {}> {
                  <textarea id="promptTextarea"></textarea>
                  <button id="generateBtn"></button>
                  <ul class="suggestions">${suggestionsElem}</ul>
-              </div>`;
+                 </div>`;
   };
 
   responseViewContent = () => {
@@ -117,29 +140,27 @@ export class CustomViews extends SampleBase<{}, {}> {
       <div className='control-pane'>
         <div className="control-section">
           <div className="views-aiassistview">
-            <AIAssistViewComponent id="aiAssistView" ref={aiassistView => (this.assistInstance = aiassistView)} created={this.created}>
+            <AIAssistViewComponent id="aiAssistView" layout="Full" showHeader={true} activeView={1} ref={aiassistView => (this.assistInstance = aiassistView)} created={this.created} showConversationHistory={false}>
               <ViewsDirective>
-                <ViewDirective type='Assist' name='Prompt' viewTemplate={this.promptViewContent()}></ViewDirective>
+                <ViewDirective type='Custom' name='Prompt' viewTemplate={this.promptViewContent()}></ViewDirective>
                 <ViewDirective type='Custom' name='Response' iconCss='e-icons e-comment-show' viewTemplate={this.responseViewContent()}></ViewDirective>
-                <ViewDirective type='Custom' name='Custom' viewTemplate={this.viewTemplate}></ViewDirective>
+                <ViewDirective type='Custom' name='Custom' viewTemplate={this.customViewContent()}></ViewDirective>
               </ViewsDirective>
             </AIAssistViewComponent>
           </div>
         </div>
 
         <div id="action-description">
-          <p>This sample demonstrates the different view available for the AI AssistView component.</p>
+          <p>This sample demonstrates custom views in AI AssistView. Switch between a prompt view, a response view, and a custom view from the view header.</p>
         </div>
         <div id="description">
-          <p>In this example, the AI AssistView component is configured with three distinct views using the  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#views">views</a> property.</p>
-          <p>
-            Each view displays its own unique content:</p>
+            <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#views">views</a> property defines three views, each with its own <code>viewTemplate</code>:</p>
             <ul>
-              <li>The <code>prompt</code> view includes a textarea with a <code>Generate</code> button and displays a list of suggestions</li>
-              <li>The <code>response</code> view shows the generated response with a copy option.</li>
-              <li>The <code>custom</code> view allows to display the custom content.</li>
+            <li><b>Prompt</b> contains a textarea, a Generate Prompt button, and suggestions. Choosing a suggestion fills the textarea. Generate Prompt is enabled only when the textarea has text.</li>
+            <li><b>Response</b> is selected by setting <code>activeView</code> after Generate Prompt. It shows a loading skeleton, then the generated answer and a Copy button.</li>
+            <li><b>Custom</b> displays the custom view content.</li>
             </ul>
-        </div>
+                </div>
       </div>
     )
   }

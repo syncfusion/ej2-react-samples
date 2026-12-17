@@ -1,6 +1,6 @@
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
-import { AIAssistViewComponent, MentionSettingsModel, PromptRequestEventArgs, ToolbarSettingsModel } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
 import { SampleBase } from '../common/sample-base';
 import { getAIResponse } from '../common/ai-service';
 import * as data from './mentionData.json';
@@ -12,59 +12,13 @@ export class Mentions extends SampleBase<{}, {}> {
   agentPrompts = data['agentPrompts'];
   commandPrompts = data['commandPrompts'];
 
-  agentMentionData: any = [
-    { id: 'TechSupport', name: 'TechSupport', description: 'Help troubleshoot VPN connectivity issues.', placeholder: 'Ask about VPN, network, or device issues', iconCss: 'e-icons e-comment-status' },
-    { id: 'HRAssistant', name: 'HRAssistant', description: 'What is the parental leave policy?', placeholder: 'Ask about leave, benefits, and HR policies', iconCss: 'e-icons e-people' },
-    { id: 'KnowledgeBase', name: 'KnowledgeBase', description: 'Find details about the employee onboarding process.', iconCss: 'e-icons e-objects' }
-  ];
-
-  commandMentionData: any = [
-    { id: 'table', name: '/table', description: 'Answer as a markdown table', placeholder: 'Format the response as a table', iconCss: 'e-icons e-table' },
-    { id: 'rewrite', name: '/rewrite', description: 'Rewrite content for clarity and professionalism.', placeholder: 'Improve clarity and professional tone', iconCss: 'e-icons e-rename' },
-    { id: 'checklist', name: '/checklist', description: 'Convert a process into a step-by-step checklist.', iconCss: 'e-icons e-list-unordered' }
-  ];
-
-  commandItemTemplate: string = '<div class="listItems"><span class="commandIcon ${iconCss}"></span><span class="commandName">${name}</span><span class="commandDesc">${description}</span></div>';
-  commandDisplayTemplate: string = '<span class="e-aiassist-mention-item-chip">${name}</span>';
-
-  mentions: MentionSettingsModel[] = [
-    {
-      mentionChar: '@',
-      dataSource: this.agentMentionData,
-      fields: { text: 'name', value: 'id', iconCss: 'iconCss' },
-      filterType: 'StartsWith',
-      highlight: true
-    },
-    {
-      mentionChar: '/',
-      dataSource: this.commandMentionData,
-      showMentionChar: false,
-      fields: { text: 'name', value: 'id' },
-      itemTemplate: this.commandItemTemplate,
-      displayTemplate: this.commandDisplayTemplate
-    }
-  ];
-
-  toolbarItemClicked = (args) => {
-    if (args.item.iconCss === 'e-icons e-refresh') {
-      this.assistInstance.prompts = [];
-      this.assistInstance.promptSuggestions = this.suggestion;
-      this.stopResponse();
-    }
-  }
-
-  assistViewToolbarSettings: ToolbarSettingsModel = {
-    items: [{ iconCss: 'e-icons e-refresh', align: 'Right' }],
-    itemClicked: this.toolbarItemClicked
-  };
-
   assistInstance: AIAssistViewComponent;
   abortController: AbortController | undefined;
 
   bannerTemplate: string = `<div class="banner-content">
         <div class="e-icons e-assistview-icon"></div>
         <h3>AI Assistant with Mentions</h3>
-        <i>Use mentions to quickly access contextual options and enhance prompts within the AI AssistView.</i>
+        <p>Use mentions to quickly access contextual options and enhance prompts within the AI AssistView.</p>
     </div>`;
 
   buildSystemPrompt = (mentions: any[]): string => {
@@ -127,7 +81,7 @@ export class Mentions extends SampleBase<{}, {}> {
       <div className='control-pane'>
         <div className="control-section">
           <div className="mention-aiassistview">
-            <AIAssistViewComponent id="aiAssistView" promptPlaceholder="Type a prompt and use '/' for commands or '@' for agents..." mentions={this.mentions} toolbarSettings={this.assistViewToolbarSettings} bannerTemplate={this.bannerTemplate} promptSuggestions={this.suggestion} enableStreaming={true} promptRequest={this.promptRequest} stopRespondingClick={this.stopResponse} created={this.onCreated} ref={aiassistView => (this.assistInstance = aiassistView)}></AIAssistViewComponent>
+            <AIAssistViewComponent id="aiAssistView" promptPlaceholder="Type a prompt and use '/' for commands or '@' for agents..." bannerTemplate={this.bannerTemplate} promptSuggestions={this.suggestion} promptRequest={this.promptRequest} stopRespondingClick={this.stopResponse} created={this.onCreated} ref={aiassistView => (this.assistInstance = aiassistView)} showConversationHistory={true}></AIAssistViewComponent>
           </div>
         </div>
 
@@ -135,7 +89,7 @@ export class Mentions extends SampleBase<{}, {}> {
           <p>This sample demonstrates the mention support capabilities of the AI AssistView component. Mentions can be referenced directly within prompts, enabling intelligent and context-aware interactions.</p>
         </div>
         <div id="description">
-          <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#mentions">mentions</a> property is used to configure multiple mention sources, enabling users to quickly access contextual actions within the AI AssistView. The <code>@</code> mentions expose purpose-bound agents such as <strong>TechSupport</strong>, <strong>HRAssistant</strong>, and <strong>KnowledgeBase</strong>; the <code>/</code> mentions expose use-case commands such as <strong>/table</strong>, <strong>/rewrite</strong>, and <strong>/checklist</strong>. The <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner content, and  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds custom toolbar items like a right-aligned <code>Refresh</code> button. The <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> event processes the selected mentions and generates responses based on the chosen agents and commands.</p>
+          <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#mentions">mentions</a> property is used to configure multiple mention sources, enabling users to quickly access contextual actions within the AI AssistView. The <code>@</code> mentions expose purpose-bound agents such as <strong>TechSupport</strong>, <strong>HRAssistant</strong>, and <strong>KnowledgeBase</strong>; the <code>/</code> mentions expose use-case commands such as <strong>/table</strong>, <strong>/rewrite</strong>, and <strong>/checklist</strong>. The <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner content, and the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> event processes the selected mentions and generates responses based on the chosen agents and commands.</p>
         </div>
       </div>
     )

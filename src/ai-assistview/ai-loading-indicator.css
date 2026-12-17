@@ -1,7 +1,9 @@
 .loading-indicator-aiassistview {
     height: 600px;
     width: 100%;
+    max-width: 720px;
     margin: 0 auto;
+    position: relative;
 }
 .loading-indicator-property-section {
     margin-top: 25px;
@@ -22,7 +24,8 @@
     justify-content: center;
     text-align: center;
     align-items: center;
-    height: 330px;
+    height: 100%;
+    padding: 10px;
 }
 .loading-indicator-aiassistview .banner-content .e-assistview-icon:before {
     font-size: 35px;

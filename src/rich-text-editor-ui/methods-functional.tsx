@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-react-richtexteditor-ui';
+import { RichTextEditorUIComponent, basicExtension, backgroundColorExtension, fontColorExtension, tableExtension, checklistExtension, imageExtension, markdownExtension, videoExtension, audioExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { updateSampleSection } from '../common/sample-base';
 import { PropertyPane } from '../common/property-pane';
 import './methods.css';
@@ -25,6 +25,10 @@ function Methods() {
 
     const getHtml = (): void => {
         log(editorRef.current?.getHtml());
+    };
+
+    const getMarkdown = (): void => {
+        log(editorRef.current?.getMarkdown());
     };
 
     const getText = (): void => {
@@ -63,14 +67,17 @@ function Methods() {
                                     'BackgroundColor',
                                     '|',
                                     'Formats',
+                                    'Link', 'Image', 'Video', 'Audio', 'Table' ,
                                     '|',
                                     'NumberFormatList',
                                     'BulletFormatList',
+                                    'Checklist',
                                     '|',
                                     'Undo',
                                     'Redo'
                                 ]
                             }}
+                            extensions={[basicExtension, videoExtension, audioExtension, backgroundColorExtension, fontColorExtension, tableExtension, checklistExtension, imageExtension, markdownExtension]}
                         />
                     </div>
                 </div>
@@ -88,6 +95,13 @@ function Methods() {
                         <div className="method-item">
                             <span className="method-name">getHtml</span>
                             <button id="btn-getHtml" className="e-btn e-primary method-btn" onClick={getHtml}>
+                                Invoke
+                            </button>
+                        </div>
+
+                        <div className="method-item">
+                            <span className="method-name">getMarkdown</span>
+                            <button id="btn-getMarkdown" className="e-btn e-primary method-btn" onClick={getMarkdown}>
                                 Invoke
                             </button>
                         </div>
@@ -139,6 +153,7 @@ function Methods() {
                 </p>
                 <ul>
                     <li><code>getHtml()</code> &mdash; returns the editor content as an HTML string.</li>
+                    <li><code>getMarkdown()</code> &mdash; returns the editor content as a Markdown string. It requires the <code>markdownExtension</code>.</li>
                     <li><code>getText()</code> &mdash; returns the editor content as plain text.</li>
                     <li><code>getDocument()</code> &mdash; returns the document markup of the editor content area as a string.</li>
                     <li><code>focusIn()</code> &mdash; focuses the editor.</li>

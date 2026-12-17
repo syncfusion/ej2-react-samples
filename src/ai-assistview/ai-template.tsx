@@ -1,23 +1,24 @@
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
-import { AIAssistViewComponent, PromptRequestEventArgs, ToolbarSettingsModel } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
 import { SampleBase } from '../common/sample-base';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import './ai-template.css';
 import { CarouselComponent, CarouselButtonVisibility } from '@syncfusion/ej2-react-navigations';
-import { DropDownButton } from '@syncfusion/ej2-react-splitbuttons';
 import * as data from './promptResponseData.json';
 
-export class Template extends SampleBase<{}, {}> {
-  promptSuggestionsHeader: 'Hello! Ask Questions, to better understand how your prompt interacts with AI AssistView!';
+export class Template extends SampleBase<{}, { carouselHost: HTMLElement | null }> {
+  state = { carouselHost: null as HTMLElement | null };
+
+  promptSuggestionsHeader: string = 'Hello! Ask Questions, to better understand how your prompt interacts with AI AssistView!';
 
   prompts: { [key: string]: string | string[] }[] = data["defaultPromptResponseData"];
 
   suggestion: string[] = data["defaultSuggestions"];
 
   templateAiAssistView: AIAssistViewComponent;
-  assistViewCarousel: CarouselComponent;
   private abortController: AbortController | undefined;
+
 
   buttonVisible: CarouselButtonVisibility = 'Visible';
   dataSource = [
@@ -29,7 +30,7 @@ export class Template extends SampleBase<{}, {}> {
 
   productTemplate = (data: any) => {
     return (
-      <div className="carousel-template">
+      <div className="carousel-template" onClick={() => this.templateAiAssistView.executePrompt(data.suggestion)}>
         <img src={data.imagePath} alt={data.title} />
         <div className="e-card">
           <div className="e-card-header">
@@ -40,96 +41,33 @@ export class Template extends SampleBase<{}, {}> {
     );
   };
 
-  bannerViewTemplate = () => {
-    return (
-      <div className="banner-content">
-        <h3><span className="e-icons e-assistview-icon"></span>AI Assistance</h3>
-        <CarouselComponent id="bannerCarousel" ref={carousel => (this.assistViewCarousel = carousel)} width={'100%'} height={'60%'} showIndicators={false} partialVisible={false} dataSource={this.dataSource} itemTemplate={this.productTemplate} buttonsVisibility={this.buttonVisible}></CarouselComponent>
-      </div>
-    );
-  }
+  bannerViewTemplate: string = `<div class="banner-content">
+  <h3><span class="e-icons e-assistview-icon"></span>AI Assistance</h3>
+  <div id="bannerCarouselHost"></div>
+</div>`;
 
-  responseAnimationTemplate = () => {
-    return(
-      <div className="assistview-loading-status">
-         <div className="assistview-grid-icon">
-         <span></span><span></span><span></span>
-         <span></span><span></span><span></span>
-         <span></span><span></span><span></span>
-      </div>
-      <span className="assistview-loading-label">Generating</span>
-      </div>
-    );
-  }
-  promptItemTemplate = (props: any) => {
-    var prompt = props.prompt.replace('<span class="e-icons e-circle-info"></span>', '');
-    return (
-      <div className="promptItemContent">
-        <div className="prompt-header">You
-          <span className="e-icons e-user"></span>
-        </div>
-        <div className="assist-prompt-content">{prompt}</div>
-      </div>
-    );
+  promptItemTemplate: string = '<div class="promptItemContent"><div class="prompt-header">You<span class="e-icons e-user"></span></div><div class="content">${prompt}</div></div>';
+
+  responseItemTemplate: string = '<div class="responseItemContent"><div class="response-header"><span class="e-icons e-assistview-icon"></span>AI Assist</div><div class="content">${response}</div></div>';
+
+  promptSuggestionItemTemplate = '<div class="suggestion-item active"><span class="e-icons e-circle-info"></span><div class="content">${promptSuggestion}</div></div>';
+
+  responseAnimationTemplate: string = '<div class="assistview-loading-status"><div class="assistview-grid-icon"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="assistview-loading-label">Generating</span></div>';
+
+
+  watchBannerHost = () => {
+    const syncHost = () => {
+      const host = document.getElementById('bannerCarouselHost');
+      if (host !== this.state.carouselHost) { this.setState({ carouselHost: host }); }
+    };
+    syncHost();
+    new MutationObserver(syncHost).observe(this.templateAiAssistView.element, { childList: true, subtree: true });
   };
-
-  responseItemTemplate = (props: any) => {
-    return (
-      <div className="responseItemContent">
-        <div className="response-header">
-          <span className="e-icons e-assistview-icon"></span>
-          AI Assist
-        </div>
-        <div className="assist-response-content" dangerouslySetInnerHTML={{ __html: props.response }}></div>
-      </div>
-    );
-  };
-
-  promptSuggestionItemTemplate = (props: any) => {
-    return (
-      <div className='suggestion-item active'>
-        <span className="e-icons e-circle-info"></span>
-        <div className="assist-suggestion-content">{props.promptSuggestion}</div>
-      </div>
-    );
-  };
-
-  toolbarSettings: ToolbarSettingsModel = {
-    items: [
-      { type: 'Input', template: '<button id="ddMenu"></button>', align: 'Right' }
-    ]
-  };
-
-  handleAction = (e) => {
-    var target = e.target as any;
-    var prompt = '';
-    if (target.tagName === 'IMG') {
-      prompt = target.nextElementSibling.textContent;
-    } else if (target.className === 'e-card-header') {
-      prompt = target.textContent;
-    }
-    if (prompt) { this.templateAiAssistView.executePrompt(prompt); }
-  }
 
   created = () => {
     setTimeout(() => {
-      this.assistViewCarousel.element.addEventListener('click', (e) => {
-        this.handleAction(e);
-      });
-      this.assistViewCarousel.element.addEventListener('touchstart', (e) => {
-        this.handleAction(e);
-      });
+      this.watchBannerHost();
     });
-
-    new DropDownButton({
-      items: [
-        { text: 'Settings', iconCss: 'e-icons e-settings' },
-        { separator: true },
-        { text: 'Log out' }
-      ],
-      iconCss: 'e-icons e-user',
-      cssClass: 'e-caret-hide',
-    }, '#ddMenu');
   };
 
   promptRequest = async (args: PromptRequestEventArgs) => {
@@ -138,7 +76,11 @@ export class Template extends SampleBase<{}, {}> {
     let response: string = 'For real-time prompt processing, connect the AI AssistView control to your preferred AI service, such as OpenAI or Azure Cognitive Services. Ensure you obtain the necessary API credentials to authenticate and enable seamless integration.';
 
     try {
-      const aiResponse = await getAIResponse(args as any, this.abortController);
+      const result = await getOpenAIModelAssistview(args as any, this.abortController);
+      if (!result) {
+          return;
+      }
+      const aiResponse = result.response;
       if (aiResponse && typeof aiResponse === 'string') {
         response = aiResponse;
       }
@@ -160,20 +102,26 @@ export class Template extends SampleBase<{}, {}> {
       <div className='control-pane'>
         <div className="control-section">
           <div className="template-aiassistview">
-            <AIAssistViewComponent id="aiAssistView" bannerTemplate={this.bannerViewTemplate} promptItemTemplate={this.promptItemTemplate} responseAnimationTemplate={this.responseAnimationTemplate} responseItemTemplate={this.responseItemTemplate} promptSuggestionItemTemplate={this.promptSuggestionItemTemplate} promptSuggestions={this.suggestion} enableStreaming={true} promptRequest={this.promptRequest} stopRespondingClick={this.stopResponse} ref={aiassistView => (this.templateAiAssistView = aiassistView)} created={this.created} promptSuggestionsHeader={this.promptSuggestionsHeader} toolbarSettings={this.toolbarSettings}></AIAssistViewComponent>
+            <AIAssistViewComponent conversationStorage="Memory" id="aiAssistView" bannerTemplate={this.bannerViewTemplate} showResponseAvatar={false} promptItemTemplate={this.promptItemTemplate} responseItemTemplate={this.responseItemTemplate} responseAnimationTemplate={this.responseAnimationTemplate} promptSuggestionItemTemplate={this.promptSuggestionItemTemplate} promptSuggestionsHeader={this.promptSuggestionsHeader} promptSuggestions={this.suggestion} promptRequest={this.promptRequest} stopRespondingClick={this.stopResponse} ref={aiassistView => (this.templateAiAssistView = aiassistView)} created={this.created} showConversationHistory={true}></AIAssistViewComponent>
+            {this.state.carouselHost && ReactDOM.createPortal(
+              <CarouselComponent id="bannerCarousel" width={'100%'} height={'60%'} showIndicators={false} partialVisible={true} dataSource={this.dataSource} itemTemplate={this.productTemplate} buttonsVisibility={this.buttonVisible}></CarouselComponent>,
+              this.state.carouselHost
+            )}
           </div>
         </div>
 
         <div id="action-description">
-          <p>This sample demonstrates the template functionality of the AI AssistView component.</p>
+          <p>This sample demonstrates templates in AI AssistView. The banner, prompts, and responses use custom markup, and choosing a banner card sends that suggestion as a prompt.</p>
         </div>
         <div id="description">
-          <p>In this example, the AI AssistView component uses customizable templates for the banner, prompts, responses, loading indicator and suggestions. We have used the  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptitemtemplate">promptItemTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#responseitemtemplate">responseItemTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestionitemtemplate">promptSuggestionItemTemplate</a> and responseAnimationTemplate to define the structure and appearance of these elements.
-          </p>
-          <p>
-            By using the  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#executeprompt">executePrompt</a> method you can trigger the prompt request externally and generate the output based on the  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> data returned. If found, the response will be displayed and suggestions updated.
-          </p>
-        </div>
+            <p>In this example, the sample demonstrates the following:</p>
+            <ul>
+            <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> hosts a carousel of suggestion cards.</li>
+            <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptitemtemplate">promptItemTemplate</a> and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#responseitemtemplate">responseItemTemplate</a> set the prompt and response layout.</li>
+            <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#executeprompt">executePrompt</a> sends a carousel suggestion. <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> returns the answer, and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> updates afterward.</li>
+            <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds a right-aligned user menu. <code>stopRespondingClick</code> aborts the response.</li>
+            </ul>
+                </div>
       </div>
     )
   }

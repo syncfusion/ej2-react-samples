@@ -320,7 +320,13 @@ let handles:UserHandleModel[]  = [
               getNodeDefaults={getNodeDefaults}
               getConnectorDefaults={getConnectorDefaults}
               getCustomTool={getTool}
+              load={() => {
+                if ((this as any).diagramCreated) {
+                  diagramInstance.fitToPage();
+                }
+              }}
               created={() => {
+                (this as any).diagramCreated = true;
                 for (let i = 0; i < diagramInstance.connectors.length; i++) {
                   if (diagramInstance.connectors[i].id === 'endThumb') {
                     diagramInstance.connectors[i].constraints =

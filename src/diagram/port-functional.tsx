@@ -279,6 +279,8 @@ export interface CustomPort extends PointPortModel {
 }
 // Component for Port
 function Port() {
+    const [diagramCreated, setCreated] = React.useState(false);
+
     React.useEffect(() => {
         updateSampleSection();
         rendereComplete();
@@ -306,6 +308,14 @@ function Port() {
                     connectors={connectors}
                     selectionChange={onSelectionChange}
                     snapSettings={{ constraints: 0 }}
+                    created={() => {
+                        setCreated(true);
+                    }}
+                    load={() => {
+                        if (diagramCreated) {
+                            diagramInstance.fitToPage();
+                        }
+                    }}
                     // Sets default properties for nodes, including shape, size, and style.
                     getNodeDefaults={(node: Node) => {
                         // Initialize shape based on node ID.

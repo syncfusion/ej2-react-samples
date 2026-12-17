@@ -54,5 +54,13 @@ export const DatePickerSampleOrder: Object = [
             { 'displayName': 'input-mask.jsx', 'path': 'src/datepicker/input-mask.jsx' },
             { 'displayName': 'mask-style.css', 'path': 'src/datepicker/mask-style.css' }
         ]
+    },
+    {
+        'path': 'datepicker/search-navigation', 'component': 'SearchNavigation', 'name': 'Search Navigation', 'description': 'This example demonstrates how the calendar popup navigates to a date typed in the input using enableSearchNavigation in a React DatePicker.', 'order': '01', 'category': 'DatePicker', 'type': 'new', 'api': '{"DatePickerComponent": [ "enableSearchNavigation", "searchNavigationDelay"]}',
+        'sourceFiles': [
+            { 'displayName': 'search-navigation.tsx', 'path': 'src/datepicker/search-navigation.tsx' },
+            { 'displayName': 'search-navigation.jsx', 'path': 'src/datepicker/search-navigation.jsx' },
+            { 'displayName': 'search-navigation-style.css', 'path': 'src/datepicker/search-navigation-style.css' }
+        ]
     }
 ]

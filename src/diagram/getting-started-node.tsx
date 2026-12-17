@@ -241,6 +241,14 @@ export class GettingStartedNodes extends SampleBase<{}, {}> {
                 }
               }
             }}
+              created={() => {
+                (this as any).diagramCreated = true;
+              }}
+              load={() => {
+                if ((this as any).diagramCreated) {
+                  diagramInstance.fitToPage();
+                }
+              }}
             >
               <Inject services={[UndoRedo]} />
             </DiagramComponent>
@@ -294,7 +302,7 @@ export class GettingStartedNodes extends SampleBase<{}, {}> {
                 id="preview4"
                 style={{
                   backgroundImage: "url('https://ej2.syncfusion.com/react/demos/src/diagram/Images/node/Nodes_5.png')",
-                  margin: "0px3px"
+                  margin: "0px 3px"
                 }}
               />
             </div>

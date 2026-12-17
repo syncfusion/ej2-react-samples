@@ -74,6 +74,7 @@ let addRows: Function = (column: StackPanel, node: NodeModel) => {
 let diagramInstance: DiagramComponent;
 // React component for PERT chart
 function PertChart() {
+  const [diagramCreated, setCreated] = React.useState(false);
   React.useEffect(() => {
     updateSampleSection();
     rendereComplete();
@@ -152,6 +153,14 @@ function PertChart() {
               return getNodeTemplate(node);
             }}
             tool={DiagramTools.ZoomPan}
+            created={() => {
+              setCreated(true);
+            }}
+            load={() => {
+              if (diagramCreated) {
+                diagramInstance.fitToPage();
+              }
+            }}
           >
             <Inject
               services={[

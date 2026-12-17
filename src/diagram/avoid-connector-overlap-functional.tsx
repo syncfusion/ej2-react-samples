@@ -267,6 +267,7 @@ function AvoidConnectorOverlapDiagram() {
     const nodes = React.useMemo(() => createNodes(), []);
     const connectors = React.useMemo(() => createConnectors(), []);
     const diagramRef = React.useRef<DiagramComponent>(null);
+    const [diagramCreated, setCreated] = React.useState(false);
 
     React.useEffect(() => {
         updateSampleSection();
@@ -286,7 +287,15 @@ function AvoidConnectorOverlapDiagram() {
                         nodes={nodes}
                         connectors={connectors}
                         tool={DiagramTools.ZoomPan}
-                        created={() => diagramRef.current.fitToPage()}
+                        created={() => {
+                            diagramRef.current.fitToPage();
+                            setCreated(true);
+                        }}
+                        load={() => {
+                            if (diagramCreated) {
+                                diagramRef.current.fitToPage();
+                            }
+                        }}
                     >
                         <Inject services={[LineRouting, AvoidLineOverlapping, Snapping]}></Inject>
                     </DiagramComponent>

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { createRoot, Root } from 'react-dom/client';
 import {
     AIAssistViewComponent,
     PromptRequestEventArgs,
@@ -242,6 +243,24 @@ interface ChangeSummaryProps { config: ChangeSummaryConfig; }
 
 function cloneValue<T>(value: T): T {
     return JSON.parse(JSON.stringify(value)) as T;
+}
+
+const TOOL_PAYLOADS: Record<string, any> = {};
+
+function getBlocksText(blocks: AssistBlock[]): string {
+    return blocks.filter((block: AssistBlock): boolean => block.blockType === 'text')
+        .map((block: AssistBlock): string => block.content || '').join('\n\n');
+}
+
+function writeResponseBlocks(writer: any, blocks: AssistBlock[]): void {
+    const text: string = getBlocksText(blocks);
+    writer.addPromptResponse(text, false);
+    blocks.filter((block: AssistBlock): boolean => block.blockType === 'tool').forEach((block: AssistBlock): void => {
+        const toolId: string = `tool-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+        TOOL_PAYLOADS[toolId] = JSON.parse(JSON.stringify(block.props ?? {}));
+        writer.showUi({ type: block.toolName, data: { toolId } }, false);
+    });
+    writer.addPromptResponse(text, true);
 }
 
 function normalizeSeriesType(value: unknown): SeriesType {
@@ -748,6 +767,15 @@ export class AIChartGeneration extends React.Component<{}, AIChartState> {
     private themeObserver: MutationObserver | null = null;
     private currentTheme: string = getCurrentChartTheme();
     private pendingHistorySession: HistorySession | null = null;
+    private toolRoots: Root[] = [];
+
+    private toolObserver: MutationObserver | null = null;
+
+    private uiTemplates: Record<string, string> = {
+        'chart-tool': '<div class="chartgenerator-tool-host" data-ui-type="chart-tool" data-ui-id="${data.toolId}"></div>',
+        'code-tool': '<div class="chartgenerator-tool-host" data-ui-type="code-tool" data-ui-id="${data.toolId}"></div>',
+        'change-summary-tool': '<div class="chartgenerator-tool-host" data-ui-type="change-summary-tool" data-ui-id="${data.toolId}"></div>'
+    };
 
     public state: AIChartState = {
         histories: [], currentSession: this.createSession(), currentHistoryId: null,
@@ -782,7 +810,11 @@ export class AIChartGeneration extends React.Component<{}, AIChartState> {
         if (this.themeObserver) {
             this.themeObserver.disconnect();
         }
+        this.toolObserver?.disconnect();
+        this.toolObserver = null;
         this.pendingHistorySession = null;
+        this.toolRoots.forEach((root: Root): void => root.unmount());
+        this.toolRoots = [];
         this.assistInstance = null;
     }
 
@@ -807,20 +839,41 @@ export class AIChartGeneration extends React.Component<{}, AIChartState> {
         this.themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
 
-    private registerToolUIs(): void {
-        if (!this.assistInstance) {
-            return;
-        }
-        const ChartTemplate = (args: any): JSX.Element => {
-            const config: ChartConfig | null = getToolChartConfig(args);
-            return config ? <GeneratedChartPreview config={config} theme={this.currentTheme} />
-                : <div className="chartgenerator-tool-error">Unable to render the chart because the configuration is invalid.</div>;
-        };
-        const CodeTemplate = (args: any): JSX.Element => <GeneratedCodePreview config={getToolValue(args) as CodeToolConfig} />;
-        const ChangeTemplate = (args: any): JSX.Element => <GeneratedChangeSummary config={getToolValue(args) as ChangeSummaryConfig} />;
-        this.assistInstance.registerToolUI({ toolName: 'chart-tool', template: ChartTemplate, handler: (): void => undefined });
-        this.assistInstance.registerToolUI({ toolName: 'code-tool', template: CodeTemplate, handler: (): void => undefined });
-        this.assistInstance.registerToolUI({ toolName: 'change-summary-tool', template: ChangeTemplate, handler: (): void => undefined });
+    private renderChartTool(args: any): JSX.Element {
+        const config: ChartConfig | null = getToolChartConfig(args);
+        return config ? <GeneratedChartPreview config={config} theme={this.currentTheme} />
+            : <div className="chartgenerator-tool-error">Unable to render the chart because the configuration is invalid.</div>;
+    }
+
+    private mountToolUI(container: HTMLElement, element: JSX.Element): void {
+        const root: Root = createRoot(container);
+        this.toolRoots.push(root);
+        root.render(element);
+    }
+
+    private watchToolHosts(root: HTMLElement): void {
+        this.toolObserver?.disconnect();
+        this.toolObserver = new MutationObserver((): void => this.mountPendingTools(root));
+        this.toolObserver.observe(root, { childList: true, subtree: true });
+        this.mountPendingTools(root);
+    }
+
+    private mountPendingTools(root: HTMLElement): void {
+        root.querySelectorAll<HTMLElement>('[data-ui-type]:not([data-mounted])').forEach((host: HTMLElement): void => {
+            const payload: any = TOOL_PAYLOADS[host.getAttribute('data-ui-id') || ''];
+            if (!payload) {
+                return;
+            }
+            host.setAttribute('data-mounted', 'true');
+            const type: string | null = host.getAttribute('data-ui-type');
+            if (type === 'chart-tool') {
+                this.mountToolUI(host, this.renderChartTool(payload));
+            } else if (type === 'code-tool') {
+                this.mountToolUI(host, <GeneratedCodePreview config={getToolValue(payload) as CodeToolConfig} />);
+            } else if (type === 'change-summary-tool') {
+                this.mountToolUI(host, <GeneratedChangeSummary config={getToolValue(payload) as ChangeSummaryConfig} />);
+            }
+        });
     }
 
     private createModificationPrompt(prompt: string, config: ChartConfig): string {
@@ -903,17 +956,15 @@ export class AIChartGeneration extends React.Component<{}, AIChartState> {
         }
         void userPrompt;
         if (!normalized) {
-            this.assistInstance.addPromptResponse({
-                blocks: [{
-                    blockType: 'text',
-                    content: existingConfig
-                        ? 'The requested modification could not be applied because the AI response was invalid. The existing chart was preserved.'
-                        : 'The AI response did not contain usable chart data. Please try a suggested prompt.'
-                }]
-            } as any);
+            writeResponseBlocks(args.responseWriter, [{
+                blockType: 'text',
+                content: existingConfig
+                    ? 'The requested modification could not be applied because the AI response was invalid. The existing chart was preserved.'
+                    : 'The AI response did not contain usable chart data. Please try a suggested prompt.'
+            }]);
             return;
         }
-        this.assistInstance.addPromptResponse({ blocks: cloneValue(normalized.blocks) } as any);
+        writeResponseBlocks(args.responseWriter, normalized.blocks);
         const message: HistoryMessage = {
             id: this.createId('message'),
             prompt,
@@ -996,7 +1047,9 @@ export class AIChartGeneration extends React.Component<{}, AIChartState> {
     };
 
     public onCreated = (): void => {
-        this.registerToolUIs();
+        if (this.assistInstance) {
+            this.watchToolHosts((this.assistInstance as any).element as HTMLElement);
+        }
         if (this.pendingHistorySession && this.assistInstance) {
             const session: HistorySession = this.pendingHistorySession;
             this.pendingHistorySession = null;
@@ -1006,7 +1059,7 @@ export class AIChartGeneration extends React.Component<{}, AIChartState> {
                 }
                 (this.assistInstance as any).prompts = session.messages.map((message: HistoryMessage) => ({
                     prompt: message.prompt,
-                    blocks: cloneValue(message.blocks)
+                    response: getBlocksText(message.blocks)
                 }));
                 if (typeof (this.assistInstance as any).dataBind === 'function') {
                     (this.assistInstance as any).dataBind();
@@ -1074,6 +1127,7 @@ export class AIChartGeneration extends React.Component<{}, AIChartState> {
                             showClearButton={true}
                             toolbarSettings={this.assistViewToolbarSettings}
                             promptRequest={this.promptRequest}
+                            uiTemplates={this.uiTemplates}
                             stopRespondingClick={this.stopResponse}
                             created={this.onCreated}
                             ref={(instance: AIAssistViewComponent | null): void => { this.assistInstance = instance; }}

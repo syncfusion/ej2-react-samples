@@ -110,8 +110,8 @@ export class ShowHideColumn extends SampleBase<{}, {}> {
                     </td>
                     <td style={{ width: '70%', padding: '10px 10px 10px 0px' }}>
                       <div>
-                        <textarea id='hiddencolumns' style={{ resize: 'none', height: '65px', width: '100%', backgroundColor: '#fff', padding: '6px' }}
-                          className='form-control'></textarea>
+                        <textarea id='hiddencolumns' style={{ resize: 'none', height: '65px', width: '100%', padding: '6px' }}
+                          className='e-input'></textarea>
                       </div>
                     </td>
                   </tr>

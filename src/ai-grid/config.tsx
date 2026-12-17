@@ -4,8 +4,7 @@ export const AIGridSampleOrder: Object = [
         'component': 'AssistiveGrid', 
         'name': 'Assistive Grid', 
         'description': 'This demo shows the data operations on natural language using AI feature in Data Grid.', 
-        'order': '01', 
-        'type': 'New', 
+        'order': '01',
         'category': 'Data Grid', 
         'sourceFiles': [
             { 'displayName': 'assistive-grid.tsx', 'path': 'src/ai-grid/frontend/ai-assistive-grid.tsx' }, 

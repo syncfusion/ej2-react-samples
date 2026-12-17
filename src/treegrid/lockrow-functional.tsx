@@ -251,7 +251,7 @@ const LockRow = () => {
                   <td style={{ width: "100%" }}>
                     <div className="Multiselectlockrow" style={{ paddingLeft: "10px" }}>
                       <MultiSelectComponent
-                        width="150px"
+                        width="170px"
                         id="lockrows"
                         mode="CheckBox"
                         value={rowValues}

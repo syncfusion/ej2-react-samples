@@ -130,6 +130,7 @@ let connectors: ConnectorModel[] = [
 let diagramInstance: DiagramComponent;
 
 function LineRoutingSample() {
+  const [diagramCreated, setCreated] = React.useState(false);
   // React useEffect hook to run once on component mount
   React.useEffect(() => {
     updateSampleSection();
@@ -173,6 +174,14 @@ function LineRoutingSample() {
               connectors={connectors}
               getConnectorDefaults={getConnectorDefaults}
               getNodeDefaults={getNodeDefaults}
+              created={() => {
+                setCreated(true);
+              }}
+              load={() => {
+                if (diagramCreated) {
+                  diagramInstance.fitToPage();
+                }
+              }}
             >
               <Inject services={[LineRouting, ConnectorBridging]} />
             </DiagramComponent>

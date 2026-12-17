@@ -1,0 +1,90 @@
+import * as React from 'react';
+import { AIAssistViewComponent, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
+import { SampleBase } from '../common/sample-base';
+import { getOpenAIModelAssistview } from '../common/ai-service';
+import './ai-checkpoints.css';
+
+export class Checkpoints extends SampleBase<{}, {}> {
+    suggestion: string[] = [
+        'Rewrite the title, then add a features list',
+        'Make the README friendlier'
+    ];
+    assistInstance: AIAssistViewComponent;
+    abortController: AbortController | undefined;
+    readme: string = 'Welcome to Trailhop\n\nTrailhop helps you find hiking trails near you, plan routes with friends and track your progress.';
+    snapshots: { [key: string]: string } = {};
+    snapshotCount: number = 0;
+
+    bannerTemplate: string = `<div class="banner-content">
+        <div class="e-icons e-redo"></div>
+        <h3>Checkpoints</h3>
+        <p>A restore point is saved before each README edit. Restore puts the document back.</p>
+    </div>`;
+
+    saveCheckpoint = (label: string) => {
+        this.snapshotCount += 1;
+        const id = 'readme-' + this.snapshotCount;
+        this.snapshots[id] = this.readme;
+        (this.assistInstance as any).addCheckpoint(label, id);
+        return id;
+    };
+
+    applyEdit = (change: string, text: string) => {
+        const before = this.readme;
+        this.saveCheckpoint('Before: ' + change);
+        this.readme = text;
+        (this.assistInstance as any).addDiff({ path: 'README.md', before: before, after: this.readme });
+    };
+
+    promptRequest = async (args: PromptRequestEventArgs) => {
+        this.abortController = new AbortController();
+        const prompt = (args.prompt || '').toLowerCase();
+        if (prompt.indexOf('title') !== -1 || prompt.indexOf('features') !== -1) {
+            this.applyEdit('rewrite the title', 'Trailhop\n\nFind hiking trails near you, plan routes with friends and track your progress.');
+            this.applyEdit('add a features list', this.readme + '\n\nFeatures\n- Nearby trail search\n- Shared route planning\n- Progress tracking');
+        } else if (prompt.indexOf('friend') !== -1) {
+            this.applyEdit('make the README friendlier', 'Welcome to Trailhop\n\nTrailhop is a friendly way to find hiking trails near you, plan routes with friends and track your progress.');
+        }
+        const result = await getOpenAIModelAssistview(args as any, this.abortController);
+        if (result && result.response) {
+            (this.assistInstance as any).addCheckpoint('Response ready');
+            this.assistInstance.addPromptResponse(result.response, true);
+        }
+        this.assistInstance.promptSuggestions = this.suggestion;
+    };
+
+    checkpointRestore = (args: any) => {
+        if (!args || this.snapshots[args.checkpointId] === undefined) {
+            if (args) {
+                args.cancel = true;
+            }
+            return;
+        }
+        this.readme = this.snapshots[args.checkpointId];
+    };
+
+    stopResponse = () => {
+        if (this.abortController) {
+            this.abortController.abort();
+        }
+    };
+
+    render() {
+        return (
+            <div className='control-pane'>
+                <div className="control-section">
+                    <div className="checkpoints-aiassistview">
+                        <AIAssistViewComponent conversationStorage="Memory" id="aiAssistView" ref={(assistView) => { this.assistInstance = assistView; }} bannerTemplate={this.bannerTemplate} layout="Full" showHeader={true} showCheckpoints={true} promptSuggestions={this.suggestion} promptRequest={this.promptRequest} checkpointRestore={this.checkpointRestore} stopRespondingClick={this.stopResponse} showConversationHistory={true}></AIAssistViewComponent>
+                    </div>
+                </div>
+                <div id="action-description">
+                    <p>This sample demonstrates checkpoints in the AI AssistView control. A restore point is recorded before each README edit, and Restore puts the document back.</p>
+                </div>
+                <div id="description">
+                    <p>In this example, send a suggestion to edit an in-memory README. <code>addCheckpoint</code> saves the document before each change, and <code>addDiff</code> shows the edit. <code>showCheckpoints</code> and <code>showHeader</code> keep those restore points available from the header. Restore raises <code>checkpointRestore</code>, which writes the saved text back. The assistant reply comes from the AI service through <code>addPromptResponse</code>.</p>
+                    <p><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles the prompt, and <code>stopRespondingClick</code> aborts the request. <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner, and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers the README edits. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
+                                </div>
+            </div>
+        );
+    }
+}

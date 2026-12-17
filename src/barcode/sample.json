@@ -3,97 +3,148 @@
   "directory": "barcode",
   "category": "Data Visualization",
   "ftName": "barcode",
+  "type": "update",
   "samples": [
     {
       "url": "ean8",
       "name": "EAN-8",
       "description": "This sample visualizes the 8-digit Global Trade Identification Numbers. It was introduced for use on small packages where an EAN-8 barcode would be too large.",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "code128",
       "name": "Code 128",
       "description": "This sample visualizes a barcode image that presents alphanumeric combinations and it consist of start character, data digits etc.",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "code128A",
       "name": "Code 128A",
       "description": "This sample visualizes a barcode image that presents information with a combination of numbers, and control characters such as tab and new line.",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "code128B",
       "name": "Code 128B",
       "description": "This sample visualizes a barcode image that presents information with a combination of numbers, and control characters such as tab and new line.",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "code128C",
       "name": "Code 128C",
       "description": "This sample visualizes a barcode image that presents information with a combination of numbers, uppercase and lowercase letters, and some additional characters.",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "code93",
       "name": "Code 93",
       "description": "This sample has a native character set of 26 uppercase letters, 10 digits, and 7 special characters.",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "code32",
       "name": "Code 32",
       "description": "This sample visualizes the pharmaceutical code that encodes numeric data in a compressed format and supports all numeric digits and all uppercase letters",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "codabar",
       "name": "Codabar",
       "description": "This sample visualizes a barcode that is designed to be accurately read even when printed with dot matrix printers.",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "ean13",
       "name": "EAN-13",
       "description": "This sample visualizes the 13-digit Global Trade Identification Numbers.It comprises of 13 digits such as  manufacturer code, product code etc",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "upca",
       "name": "UPC-A",
       "description": "A UPC-A barcode consists of four areas: number system, manufacturer code, product code, and check digit",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "upce",
       "name": "UPC-E",
       "description": "This sample visualizes a product package identification number consist of 6 digits. It is mainly used for scanning products in small packages",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "code39",
       "name": "Code39",
       "description": "visualizes Code 39, a self-checking barcode symbology that consists of uppercase letters, and several special characters.",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
       "url": "code39Extd",
       "name": "Code 39 Extended",
       "description": "This sample visualizes the model number of an item in the automotive industry.It supports both standard and extended Code 39 barcodes",
-      "category": "Getting Started"
+      "category": "Linear Barcodes"
     },
     {
-      "url": "qrcode",
-      "name": "QR Code",
-      "description": "This sample displays a machine-readable optical label that contains information about the item to which it is attached.",
-      "category": "Getting Started"
+      "url": "pdf417",
+      "name": "PDF417",
+      "description": "This sample displays a stacked linear (two-dimensional) barcode that can encode large amounts of text and numeric data in a compact symbol.",
+      "category": "Linear Barcodes",
+      "type": "new"
     },
     {
-      "url": "datamatrix",
-      "name": "Data Matrix",
-      "description": "This sample visualizes a machine-readable barcode that contains information about the item in a compact format.",
-      "category": "Getting Started"
+      "url": "gs1code128",
+      "name": "GS1 128",
+      "description": "This sample demonstrates how to generate a GS1-128 barcode. It encodes GS1 Application Identifiers for supply-chain tracking.",
+      "category": "GS1 Barcodes",
+      "type": "new"
+    },
+    {
+      "url": "itf14",
+      "name": "ITF-14",
+      "description": "This sample demonstrates how to generate an ITF-14 barcode. It encodes a 14-digit GTIN for packaging and supply chain applications.",
+      "category": "Linear Barcodes",
+      "type": "new"
+    },
+    {
+      "url": "gs1databaromnidirectional",
+      "name": "GS1 DataBar Omnidirectional",
+      "description": "This sample demonstrates how to generate a GS1 DataBar Omnidirectional barcode. It encodes a 14-digit GTIN for retail scanning.",
+      "category": "GS1 Barcodes",
+      "type": "new"
+    },
+    {
+      "url": "gs1databarstacked",
+      "name": "GS1 DataBar Stacked",
+      "description": "This sample demonstrates how to generate a GS1 DataBar Stacked barcode. Its two-row layout encodes a product GTIN in a compact area when the available label width is limited.",
+      "category": "GS1 Barcodes",
+      "type": "new"
+    },
+    {
+      "url": "gs1databarstackedomnidirectional",
+      "name": "GS1 DataBar Stacked Omnidirectional",
+      "description": "This sample demonstrates how to generate a GS1 DataBar Stacked Omnidirectional barcode with a two-row layout for compact retail labels.",
+      "category": "GS1 Barcodes",
+      "type": "new"
+    },
+    {
+      "url": "gs1databarlimited",
+      "name": "GS1 DataBar Limited",
+      "description": "This sample demonstrates how to generate a GS1 DataBar Limited barcode. Its reduced-width design encodes eligible GTINs on narrow labels.",
+      "category": "GS1 Barcodes",
+      "type": "new"
+    },
+    {
+      "url": "gs1databarexpanded",
+      "name": "GS1 DataBar Expanded",
+      "description": "This sample demonstrates how to generate a GS1 DataBar Expanded barcode. It encodes a GTIN with variable-length GS1 application identifiers.",
+      "category": "GS1 Barcodes",
+      "type": "new"
+    },
+    {
+      "url": "gs1databarexpandedstacked",
+      "name": "GS1 DataBar Expanded Stacked",
+      "description": "This sample demonstrates how to generate a GS1 DataBar Expanded Stacked barcode with stacked layout for compact label display.",
+      "category": "GS1 Barcodes",
+      "type": "new"
     }
-    
   ]
 }

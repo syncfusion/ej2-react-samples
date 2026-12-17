@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
-import { AIAssistViewComponent, FooterToolbarSettingsModel, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
 import { Button, Switch, ChangeEventArgs } from '@syncfusion/ej2-buttons';
 import { DropDownButton, MenuEventArgs } from '@syncfusion/ej2-splitbuttons';
 import { updateSampleSection } from '../common/sample-base';
@@ -32,14 +32,6 @@ const ClaudeClone = () => {
     }
     initializeActionButtons();
   }, []);
-
-  const footerToolbarSettings: FooterToolbarSettingsModel = {
-    toolbarPosition: 'Bottom',
-    items: [
-      { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left' },
-      { align: 'Right', template: '<button id="custombtn">Opus 4.6</button>' }
-    ]
-  };
 
   const attachmentSettings = {
     saveUrl: 'https://services.syncfusion.com/react/production/api/FileUploader/Save',
@@ -76,7 +68,8 @@ const ClaudeClone = () => {
     ];
 
     const btnElem = document.getElementById('custombtn');
-    if (btnElem) {
+    // if (btnElem) {
+    if (false) {
       const dropdown = new DropDownButton({
         items,
         cssClass: 'e-flat claude_model',
@@ -152,13 +145,11 @@ const ClaudeClone = () => {
             showHeader={false}
             promptPlaceholder="How can i help you today?"
             enableAttachments={true}
-            enableStreaming={true}
+           
             bannerTemplate={`<div class="banner-content"><div class="claude-header"><img src="https://freepnglogo.com/images/all_img/claude-ai-icon-65aa.png" alt="Claude"><h2>Golden hour thinking</h2></div></div>`}
-            footerToolbarSettings={footerToolbarSettings}
             attachmentSettings={attachmentSettings}
             created={onAssistCreated}
-            ref={assistInstance}
-          />
+            ref={assistInstance} showConversationHistory={true} />
           <div id="buttonsContainer" className="claude-buttons-container">
             <button id="codeBtn">Code</button>
             <button id="writeBtn">Write</button>
@@ -170,20 +161,17 @@ const ClaudeClone = () => {
       </div>
 
       <div id="action-description">
-        <p>This sample demonstrates a Claude-inspired AI AssistView with file attachments and a configurable model selector for seamless branded conversational experiences.</p>
+        <p>This sample demonstrates a Claude-like AI AssistView. Attach files, pick a model from the footer, and stop the streamed response while it is generating. The prompt starts centered and moves to the bottom after the first message.</p>
       </div>
       <div id="description">
-        <p>This sample demonstrates a branded Claude-inspired chat interface with model selection and attachments.</p>
-        <ul>
-          <li>Minimal header-less chat layout for distraction-free conversations using <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#showheader">showHeader</a>.</li>
-          <li>Custom <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> displaying branded Claude visuals and contextual messaging.</li>
-          <li>Simulated AI response handling using the <code>promptRequest</code> callback.</li>
-          <li>File attachment support via <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#attachmentsettings">attachmentSettings</a> with configurable save and remove endpoints.</li>
-          <li>Footer toolbar customization with attachment actions and a model selector via <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#footertoolbarsettings">footerToolbarSettings</a>.</li>
-          <li>Dropdown-based AI model switching (Opus, Sonnet, Haiku, Extended thinking).</li>
-        </ul>
-        <p>This example serves as a foundation for integrating real LLM services and building branded conversational interfaces with modular UI controls.</p>
-      </div>
+          <p>In this example, the sample demonstrates the following:</p>
+          <ul>
+          <li><code>showHeader</code> is <code>false</code>. <code>promptPlaceholder</code>, <code>bannerTemplate</code>, and <code>enableStreaming</code> set the greeting and streamed answers.</li>
+          <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal. <code>footerToolbarSettings</code> places the footer toolbar at the bottom.</li>
+          <li>The <code>created</code> handler adds a model dropdown for Opus 4.6, Sonnet 4.6, Haiku 4.5, and Extended thinking. The selection is stored in the sample; it is not passed to the AI request.</li>
+          <li><code>promptRequest</code> adds the answer with <code>addPromptResponse</code>, and <code>stopRespondingClick</code> aborts the request.</li>
+          </ul>
+            </div>
     </div>
   );
 };

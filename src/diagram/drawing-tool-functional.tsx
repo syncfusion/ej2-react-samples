@@ -515,7 +515,7 @@ function DrawingTools() {
               id="text"
               style={{
                 backgroundImage:
-                  "url('https://ej2.syncfusion.com/react/demos/src/diagram/Images/drawingTool/DrawingTool_9.png')",
+                  "url('https://ej2.syncfusion.com/react/demos/src/diagram/Images/drawingTool/DrawingTool_9.png')"
               }}
             />
           </div>

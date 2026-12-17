@@ -131,7 +131,7 @@ const API = () => {
                         </ColumnsDirective>
                     </KanbanComponent>
                     <DialogComponent
-                        id="dialog"
+                        id="dialogKanban"
                         ref={dialogInstance}
                         showCloseIcon={true}
                         isModal={true}

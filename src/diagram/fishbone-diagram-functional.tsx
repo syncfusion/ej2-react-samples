@@ -158,6 +158,7 @@ let diagramInstance: DiagramComponent;
 
 // Define the function FishBone
 function Fishbone() {
+    const [diagramCreated, setCreated] = React.useState(false);
     React.useEffect(() => {
         // Call functions to update sample section and render completion
         updateSampleSection();
@@ -193,6 +194,14 @@ function Fishbone() {
                             }
                         }}
                         tool={DiagramTools.ZoomPan}
+                        created={() => {
+                            setCreated(true);
+                        }}
+                        load={() => {
+                            if (diagramCreated) {
+                                diagramInstance.fitToPage({ mode: 'Width' });
+                            }
+                        }}
                     >
                         <Inject services={[DataBinding, HierarchicalTree]} />
                     </DiagramComponent>

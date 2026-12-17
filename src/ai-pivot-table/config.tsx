@@ -5,7 +5,6 @@ export const AIPivotTableSampleOrder: Object = [
         'name': 'Assistive Pivot', 
         'description': 'This demo shows the data operations on natural language using AI feature in Pivot Table.', 
         'order': '07', 
-        'type': 'New', 
         'category': 'Pivot Table',
         'sourceFiles': [
             { 'displayName': 'pivot-assistance.tsx', 'path': 'src/ai-pivot-table/frontend/ai-assistive-pivot.tsx' }, 

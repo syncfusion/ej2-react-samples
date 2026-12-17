@@ -471,7 +471,15 @@ export class PurchaseApprovalWorkflow extends SampleBase<{}, WorkflowState> {
                                     selectedItems={{ userHandles: managerHandles }}
                                     tool={DiagramTools.SingleSelect | DiagramTools.ZoomPan}
                                     snapSettings={{ gridType: 'Dots' }}
-                                    created={this.onCreated}
+                                    load={() => {
+                                        if ((this as any).diagramCreated) {
+                                            this.diagramInstance?.fitToPage();
+                                        }
+                                    }}
+                                    created={() => {
+                                        (this as any).diagramCreated = true;
+                                        this.onCreated();
+                                    }}
                                     selectionChange={() => window.setTimeout(this.updateManagerHandles, 0)}
                                     getNodeDefaults={(node: NodeModel) => {
                                         node.constraints = NodeConstraints.Default & ~(NodeConstraints.Resize | NodeConstraints.Rotate | NodeConstraints.Drag);

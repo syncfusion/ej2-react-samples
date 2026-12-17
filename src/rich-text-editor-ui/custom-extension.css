@@ -1,0 +1,7 @@
+.e-rte-chart {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: 320px;
+    margin: 16px auto;
+}

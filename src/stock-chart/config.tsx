@@ -27,8 +27,10 @@ export const StockChartSampleOrder: Object = [
     'description': 'This demo for Essential JS2 Stock Chart control shows the default rendering of Stock with period customization.' },
     { 'path': 'stock-chart/datetime-category', 'component': 'DatetimeCategoryAxis', 'name': 'DateTime Category Axis', 'order': '01', 'category': 'Stock Chart',
     'description': 'This demo for Essential JS2 Stock Chart control shows the default rendering of Stock with DateTime Category Axis.' },
+    { 'path': 'stock-chart/data-grouping', 'component': 'DataGroupingSample', 'name': 'Data Grouping', 'type': 'new', 'order': '01', 'category': 'Stock Chart',
+    'description': 'This demo for Essential JS2 Stock Chart control shows data grouping of 26,280 hourly OHLC points into candles of the selected interval and range.' },
     { 'path': 'stock-chart/stock-events', 'component': 'StockEvents', 'name': 'Stock Events', 'order': '01', 'category': 'Stock Chart',
     'description': 'This demo for Essential JS2 Stock Chart control shows the default rendering of Stock with stock events.' },
-    { 'path': 'stock-chart/live-candlestick-chart', 'component': 'LiveCandlestickChart', 'name': 'Live Candlestick Chart', 'order': '01', 'category': 'Stock Chart', 'type': 'new',
+    { 'path': 'stock-chart/live-candlestick-chart', 'component': 'LiveCandlestickChart', 'name': 'Live Candlestick Chart', 'order': '01', 'category': 'Stock Chart',
     'description': 'This demo for Essential JS2 Stock Chart control shows a real-time candlestick chart driven by continuously updated local data using series.setData() and series.addPoint().' }
 ]

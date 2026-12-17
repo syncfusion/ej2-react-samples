@@ -1,0 +1,59 @@
+import * as React from 'react';
+import { useEffect, useRef } from 'react';
+import { AIAssistViewComponent, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
+import { updateSampleSection } from '../common/sample-base';
+import { getOpenAIModelAssistview } from '../common/ai-service';
+import * as data from './promptResponseData.json';
+import './ai-quote.css';
+
+const QuoteReply = () => {
+    useEffect(() => {
+        updateSampleSection();
+    }, []);
+
+    const suggestion: string[] = [
+        'Summarize the key points of quote reply',
+        'How do I quote part of an answer?'
+    ];
+    const bannerTemplate: string = `<div class="banner-content">
+        <div class="e-icons e-blockquote"></div>
+        <h3>Quote Reply</h3>
+        <p>Select text in an answer, then choose Quote in reply or press Alt+Q.</p>
+    </div>`;
+    const assistInstance = useRef<AIAssistViewComponent>(null);
+    const abortControllerRef = useRef<AbortController | undefined>(undefined);
+
+    const promptRequest = async (args: PromptRequestEventArgs) => {
+        abortControllerRef.current = new AbortController();
+        const response = await getOpenAIModelAssistview(args as any, abortControllerRef.current);
+        if (!response || !assistInstance.current) {
+            return;
+        }
+        assistInstance.current.addPromptResponse(response.response || response, true);
+        assistInstance.current.promptSuggestions = data['defaultSuggestions'];
+    };
+
+    const stopResponse = () => {
+        if (abortControllerRef.current) {
+            abortControllerRef.current.abort();
+        }
+    };
+
+    return (
+        <div className='control-pane'>
+            <div className="control-section">
+                <div className="quote-reply-aiassistview">
+                    <AIAssistViewComponent conversationStorage="Memory" id="aiAssistView" ref={assistInstance} bannerTemplate={bannerTemplate} promptSuggestions={suggestion} promptRequest={promptRequest} stopRespondingClick={stopResponse} showConversationHistory={true}></AIAssistViewComponent>
+                </div>
+            </div>
+            <div id="action-description">
+                <p>This sample demonstrates the quote reply feature of the AI AssistView control. Selecting text in an answer quotes that text in the next prompt so the model can respond to a specific part of the conversation.</p>
+            </div>
+            <div id="description">
+                <p>In this example, select text in an assistant answer and choose <b>Quote in reply</b> (keyboard: <code>Alt+Q</code>). The quoted text is shown above the prompt input and is sent with the next prompt. This sample does not call <code>setQuotedText</code>.</p>
+                <p><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles the prompt, and <code>addPromptResponse</code> adds the answer. <code>stopRespondingClick</code> aborts the request. <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers follow-up prompts, and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
+                        </div>
+        </div>
+    );
+};
+export default QuoteReply;

@@ -1,0 +1,97 @@
+ #status-bar-custom .control-section.sb-property-border {
+     border-right: none;
+ }
+
+ body:has(#status-bar-custom) .sb-property-border {
+     border: none;
+ }
+
+ #status-bar-custom hr {
+     margin: 1px 10px 1px 0;
+ }
+
+ #status-bar-custom .property-section {
+     border-top: 1px solid #d6d6d6;
+     padding: 18px 16px 0;
+ }
+
+ #status-bar-custom .console-header {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     margin-bottom: 10px;
+ }
+
+ #status-bar-custom .console-header h3 {
+     font-size: 18px;
+     font-weight: 600;
+     margin: 0;
+ }
+
+ .material3 #status-bar-custom #clear,
+ .material3-dark #status-bar-custom #clear {
+     border: 1px solid #d1d5db;
+     box-shadow: none;
+ }
+
+ #status-bar-custom .console-output {
+     height: 90px;
+     overflow: auto;
+     width: 100%;
+ }
+
+ #status-bar-custom #EventLog {
+     display: block;
+     text-align: left;
+     width: 100%;
+ }
+
+ #status-bar-custom .console-message {
+     display: block;
+ }
+
+ #status-bar-custom .market-summary-panel {
+     display: flex;
+     align-items: center;
+     gap: 4px;
+     padding: 0 8px;
+ }
+
+ #status-bar-custom .panel-label {
+     font-weight: 600;
+ }
+
+ #status-bar-custom .market-summary {
+     color: #2563eb;
+ }
+
+ #status-bar-custom .filtered-records {
+     color: #16a34a;
+ }
+
+ #status-bar-custom .selected-records {
+     color: #dc2626;
+     flex-wrap: nowrap;
+     white-space: nowrap;
+ }
+
+ #status-bar-custom .selected-records .selected-rows-button {
+     box-sizing: border-box;
+     flex: 0 0 auto;
+     height: 26px;
+     margin-left: 8px;
+     padding: 0px 12px;
+     width: 82px;
+     border-radius: 4px;
+     box-shadow: none;
+ }
+
+ .material3 #status-bar-custom .selected-rows-button,
+ .material3-dark #status-bar-custom .selected-rows-button {
+     border: 1px solid #d1d5db;
+ }
+
+ #status-bar-custom .filtered-records .panel-value,
+ #status-bar-custom .market-summary .panel-value {
+     font-weight: 500;
+ }

@@ -1,12 +1,26 @@
 import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
-import { AIAssistViewComponent, PromptRequestEventArgs, ToolbarItemClickedEventArgs, ToolbarSettingsModel } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs, ToolbarSettingsModel } from '@syncfusion/ej2-react-interactive-chat';
 import { DropDownListComponent, ChangeEventArgs } from '@syncfusion/ej2-react-dropdowns';
 import { updateSampleSection } from '../common/sample-base';
 import * as data from './promptResponseData.json';
 import { PropertyPane } from '../common/property-pane';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import './ai-loading-indicator.css';
+
+const loadingTypeTemplates: { [key: string]: string } = {
+    dot: '<div class="assistview-dot-loading"><span></span><span></span><span></span></div>',
+    spinner: '<div class="assistview-spinner-loading"><div class="spinner"></div></div>',
+    text: '<div class="assistview-status-loading">' +
+            '<span class="status-1">🧠 Understanding request...</span>' +
+            '<span class="status-2">✍️ Drafting response...</span>' +
+            '<span class="status-3">🚀 Almost ready...</span>' +
+          '</div>',
+    textIndicator: '<div class="assistview-text-indicator">' +
+                        '<span>Generating</span>' +
+                        '<div class="assistview-dots"><span></span><span></span><span></span></div>' +
+                   '</div>'
+};
 
 const LoadingIndicator = () => {
     useEffect(() => {
@@ -15,10 +29,34 @@ const LoadingIndicator = () => {
 
     const assistInstance = useRef<AIAssistViewComponent>(null);
     const suggestions: string[] = data['defaultSuggestions'];
-    const promptsData: any = data['defaultPromptResponseData'];
-    const toolSystemPrompt: any = data['toolSystemPrompt'];
     const [selectedLoadingType, setSelectedLoadingType] = useState<string>('dot');
     const abortControllerRef = useRef<AbortController | undefined>();
+
+    const stopResponse = () => {
+        if (abortControllerRef.current) {
+            abortControllerRef.current.abort();
+        }
+    };
+
+    const toolbarSettings: ToolbarSettingsModel = {
+        items: [{ iconCss: 'e-icons e-refresh', align: 'Right' as 'Right' }],
+        itemClicked: (args) => {
+            if (args.item.iconCss === 'e-icons e-refresh' && assistInstance.current) {
+                assistInstance.current.prompts = [];
+                assistInstance.current.promptSuggestions = suggestions;
+                stopResponse();
+            }
+        }
+    };
+
+    const onLoadingTypeChange = (args: ChangeEventArgs): void => {
+        const loadingType = args.value as string;
+        setSelectedLoadingType(loadingType);
+        if (assistInstance.current) {
+            assistInstance.current.responseAnimationTemplate = loadingTypeTemplates[loadingType] || loadingTypeTemplates.dot;
+            assistInstance.current.dataBind();
+        }
+    };
 
     const loadingTypes = [
         { text: 'Dot', value: 'dot' },
@@ -27,111 +65,28 @@ const LoadingIndicator = () => {
         { text: 'Text with indicator', value: 'textIndicator' }
     ];
 
-    const toolbarItemClicked = (args: ToolbarItemClickedEventArgs): void => {
-        if (args.item.iconCss === 'e-icons e-refresh') {
-            assistInstance.current.prompts = [];
-            assistInstance.current.promptSuggestions = suggestions;
-            stopResponse();
-        }
-    };
-
-    const toolbarSettingsRef = useRef<ToolbarSettingsModel>({
-        items: [
-            {
-                iconCss: 'e-icons e-refresh',
-                align: 'Right'
-            }
-        ],
-        itemClicked: toolbarItemClicked
-    });
-
-    const onLoadingTypeChanged = (args: ChangeEventArgs): void => {
-        setSelectedLoadingType(args.value as string);
-    };
-
     const promptRequest = async (args: PromptRequestEventArgs): Promise<void> => {
         abortControllerRef.current = new AbortController();
-        const promptData = promptsData.find(
-            (item: any) => item.prompt === args.prompt
-        );
-        try {
-            const response = await getAIResponse(args, abortControllerRef.current);
-            assistInstance.current.addPromptResponse(
-                response as string ||
-                'We could not reach the AI service; please try again later.'
-            );
+        const result = await getOpenAIModelAssistview(args, abortControllerRef.current);
+        if (!result) {
+            return;
         }
-        catch (error) {
-            assistInstance.current.addPromptResponse(
-                'We could not reach the AI service; please try again later.'
-            );
-        }
-        if (assistInstance.current) {
-            assistInstance.current.promptSuggestions = promptData?.suggestions || suggestions;;
-        }
+        assistInstance.current.addPromptResponse(result.response);
+        assistInstance.current.promptSuggestions = suggestions;
     };
 
-    const stopResponse = () => {
-        if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-        }
-    }
-
-    const bannerTemplate = () => (
-        <div className="banner-content">
-            <div className="e-icons e-assistview-icon"></div>
-            <h3>AI Assistance</h3>
-            <i>Explore different loading indicator types displayed while AI-generated responses are being processed.</i>
-        </div>
-    );
-
-    const responseAnimationTemplate = () => {
-        switch (selectedLoadingType) {
-            case 'dot':
-                return (
-                    <div className="assistview-dot-loading">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                );
-
-            case 'spinner':
-                return (
-                    <div className="assistview-spinner-loading">
-                        <div className="spinner"></div>
-                    </div>
-                );
-
-            case 'text':
-                return (
-                    <div className="assistview-status-loading">
-                        <span className="status-1">🧠 Understanding request...</span>
-                        <span className="status-2">✍️ Drafting response...</span>
-                        <span className="status-3">🚀 Almost ready...</span>
-                    </div>
-                );
-
-            default:
-                return (
-                    <div className="assistview-text-indicator">
-                        <span>Generating</span>
-                        <div className="assistview-dots">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-                    </div>
-                );
-        }
-    };
+    const bannerTemplate: string = `<div class="banner-content">
+        <div class="e-icons e-assistview-icon"></div>
+        <h3>AI Assistance</h3>
+        <p>Explore different loading indicator types displayed while AI-generated responses are being processed.</p>
+    </div>`;
 
     return (
         <div className='control-pane'>
             <div className="control-section">
                 <div className="col-lg-8">
                     <div className="loading-indicator-aiassistview">
-                       <AIAssistViewComponent id="aiAssistView" ref={assistInstance} enableStreaming={true} promptSuggestions={suggestions} bannerTemplate={bannerTemplate} toolbarSettings={toolbarSettingsRef.current} promptRequest={promptRequest} stopRespondingClick={stopResponse} responseAnimationTemplate={responseAnimationTemplate} />
+                       <AIAssistViewComponent conversationStorage="Memory" id="aiAssistView" ref={assistInstance} promptSuggestions={suggestions} bannerTemplate={bannerTemplate} toolbarSettings={toolbarSettings} responseAnimationTemplate={loadingTypeTemplates[selectedLoadingType]} promptRequest={promptRequest} stopRespondingClick={stopResponse} showConversationHistory={true} />
                     </div>
                 </div>
                 <div className="col-lg-4 property-section loading-indicator-property-section">
@@ -143,7 +98,7 @@ const LoadingIndicator = () => {
                                         <div className="loading-type-label">Loading Types</div>
                                     </td>
                                     <td>
-                                        <DropDownListComponent width="220px" dataSource={loadingTypes} fields={{ text: 'text', value: 'value' }} value={selectedLoadingType} change={onLoadingTypeChanged} />
+                                        <DropDownListComponent width="220px" popupHeight="200px" dataSource={loadingTypes} fields={{ text: 'text', value: 'value' }} value={selectedLoadingType} change={onLoadingTypeChange} />
                                     </td>
                                 </tr>
                             </tbody>
@@ -151,21 +106,12 @@ const LoadingIndicator = () => {
                     </PropertyPane>
                 </div>
                 <div id="action-description">
-                <p>
-                    This sample demonstrates the loading indicator styles that can be displayed while the AI AssistView is generating a response.
-                </p>
+                <p>This sample demonstrates the loading state shown while AI AssistView is generating a response. Send a prompt or pick a suggestion, and stop the response while it is generating.</p>
                 </div>
 
                 <div id="description">
-                    <p>In this example, a custom loading indicator can be rendered while the AI response is being generated. The selected loading type is shown before the actual response is rendered using the <code>responseAnimationTemplate</code> property and removed once the response is added.</p>
-                    <ul>
-                        <li><strong>Dot type:</strong> Three continuously blinking dots with a smooth scale and opacity animation.</li>
-                        <li><strong>Spinner type:</strong> A single circular spinner rotating continuously until response is fetched.</li>
-                        <li><strong>Text type:</strong> Status messages that cycle through three stages: "🧠 Understanding request..." → "✍️ Drafting response..." → "🚀 Almost ready...".</li>
-                        <li><strong>Text with indicator type:</strong> "Generating" text by three animated dots a waiting indicator until AI response is received.</li>
-                    </ul>
-                    <p>Switch the dropdown items in the property pane to preview each loading animation and <a href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/toolbarsettings" target="_blank">toolbarSettings</a> adds custom toolbar items like a right-aligned Refresh button.</p>
-                </div>
+                    <p>In this example, the loading type dropdown sets <code>responseAnimationTemplate</code>. <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles the prompt, and <code>stopRespondingClick</code> aborts the request. <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner, and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers suggested prompts. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
+                                </div>
 
             </div>
             </div>

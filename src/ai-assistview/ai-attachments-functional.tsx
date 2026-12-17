@@ -3,8 +3,8 @@ import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import { updateSampleSection } from '../common/sample-base';
 import './ai-attachments.css';
-import { AIAssistViewComponent, PromptModel, PromptRequestEventArgs, ToolbarSettingsModel } from '@syncfusion/ej2-react-interactive-chat';
-import { getAIResponse } from '../common/ai-service';
+import { AIAssistViewComponent, PromptModel, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import * as data from './promptResponseData.json';
 
 const Attachments = () => {
@@ -22,23 +22,10 @@ const Attachments = () => {
 
     const suggestion: string[] = data["defaultSuggestions"];
 
-    const toolbarItemClicked = (args) => {
-        if (args.item.iconCss === 'e-icons e-refresh') {
-            assistInstance.current.prompts = [];
-            assistInstance.current.promptSuggestions = suggestion;
-            stopResponse();
-        }
-    };
-
-    const assistViewToolbarSettings: ToolbarSettingsModel = {
-        items: [ { iconCss: 'e-icons e-refresh', align: 'Right' } ],
-        itemClicked: toolbarItemClicked
-    };
-
     const bannerTemplate: string = `<div class="banner-content">
         <div class="e-icons e-assistview-icon"></div>
         <h3>AI Assistance</h3>
-        <i>Type your message or attach files to get started.</i>
+        <p>Type your message or attach files to get started.</p>
     </div>`;
 
      const attachmentSettings = {
@@ -46,15 +33,17 @@ const Attachments = () => {
         removeUrl: 'https://services.syncfusion.com/react/production/api/FileUploader/Remove'
     };
 
-
     const assistInstance = useRef<AIAssistViewComponent>(null);
     const abortControllerRef = useRef<AbortController | undefined>();
 
     const promptRequest = async (args: PromptRequestEventArgs) => {
         abortControllerRef.current = new AbortController();
         const foundPrompt = prompts.find((promptObj) => promptObj.prompt === args.prompt);
-        const response = await getAIResponse(args as any, abortControllerRef.current);
-        assistInstance.current.addPromptResponse(response as string);
+        const result = await getOpenAIModelAssistview(args as any, abortControllerRef.current);
+        if (!result) {
+            return;
+        }
+        assistInstance.current.addPromptResponse(result.response);
         assistInstance.current.promptSuggestions = (foundPrompt?.suggestions as string[]) || suggestion;
     };
     const stopResponse = () => {
@@ -66,16 +55,22 @@ const Attachments = () => {
         <div className='control-pane'>
             <div className="control-section">
                 <div className="attachment-aiassistview">
-                    <AIAssistViewComponent id="aiAssistView" promptSuggestions={suggestion} toolbarSettings={assistViewToolbarSettings} enableStreaming={true} promptRequest={promptRequest} stopRespondingClick={stopResponse} ref={assistInstance}  enableAttachments={true}  attachmentSettings= {attachmentSettings} bannerTemplate={bannerTemplate}></AIAssistViewComponent>
+                    <AIAssistViewComponent conversationStorage="Memory" id="aiAssistView" promptSuggestions={suggestion} promptRequest={promptRequest} stopRespondingClick={stopResponse} ref={assistInstance}  enableAttachments={true}  attachmentSettings= {attachmentSettings} bannerTemplate={bannerTemplate} showConversationHistory={true}></AIAssistViewComponent>
                 </div>
             </div>
 
             <div id="action-description">
-                <p>This sample demonstrates how users can attach files while interacting with the AI AssistView. The control enables file uploads to enhance the context of conversations and responses.</p>
+                <p>This sample demonstrates file attachments in AI AssistView. Attach files with a prompt, or send a suggestion, and stop the streamed response while it is generating.</p>
             </div>
             <div id="description">
-                <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#enableattachments">enableAttachments</a> property is set to <code>true</code> to enable file attachments. By, using the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#attachmentsettings">attachmentSettings</a> configure the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/attachmentSettings/#saveurl">saveUrl</a> and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/attachmentSettings/#removeurl">removeUrl</a> to allow file uploads for the attached files. Additionally, the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#bannertemplate">bannerTemplate</a> customizes the banner message, and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#toolbarsettings">toolbarSettings</a> includes a right-aligned <code>Refresh</code> button. The <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#promptsuggestions">promptSuggestions</a> feature offers suggested prompts, while <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#promptrequest">promptRequest</a> handles user queries.</p>
-            </div>
+                <p>In this example, the sample demonstrates the following:</p>
+                <ul>
+                <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#enableattachments">enableAttachments</a> turns file attachments on.</li>
+                <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#attachmentsettings">attachmentSettings</a> sets <code>saveUrl</code> and <code>removeUrl</code> for upload and removal.</li>
+                <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#bannertemplate">bannerTemplate</a> customizes the banner, and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#promptsuggestions">promptSuggestions</a> offers suggested prompts.</li>
+                <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview/#promptrequest">promptRequest</a> handles the prompt. <code>enableStreaming</code> streams the answer, and <code>stopRespondingClick</code> aborts it. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</li>
+                </ul>
+                        </div>
         </div>
     );
 }

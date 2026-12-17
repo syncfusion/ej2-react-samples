@@ -11,7 +11,7 @@ import {
     FlowchartLayout,
     DataBinding,
     DiagramTools,
-    BranchDirection
+    BranchDirection,
 } from '@syncfusion/ej2-react-diagrams';
 import { SampleBase, updateSampleSection } from '../common/sample-base';
 import { ChangeEventArgs, DropDownListComponent } from '@syncfusion/ej2-react-dropdowns';
@@ -160,8 +160,8 @@ function FlowchartLayoutDiagram() {
                         <div className="input-element">
                             <DropDownListComponent
                                 id="noBranchDirection"
-                                index={1}
                                 ref={(dropdown) => (noBranchDirection = dropdown)}
+                                index={1}
                                 change={noBranchDirectionChange}
                                 dataSource={[{ text: 'Left in flow', value: 'LeftInFlow' }, { text: 'Right in flow', value: 'RightInFlow' }, { text: 'Same as flow', value: 'SameAsFlow' }]}
                             />
@@ -278,18 +278,13 @@ function yesBranchDirectionChange(args: ChangeEventArgs) {
 function noBranchDirectionChange(args: ChangeEventArgs) {
     let value: string = args.value as string;
     let noValue: BranchDirection = value === 'Same as flow' ? 'SameAsFlow' : value === 'Right in flow' ? 'RightInFlow' : 'LeftInFlow';
-    let flowchartLayoutSettings = diagramInstance.layout.flowchartLayoutSettings;
-    if (!flowchartLayoutSettings) {
-        return;
-    }
-    flowchartLayoutSettings.noBranchDirection = noValue;
-    if (noValue !== 'SameAsFlow' && flowchartLayoutSettings.yesBranchDirection === noValue) {
+    diagramInstance.layout.flowchartLayoutSettings.noBranchDirection = noValue;
+    if (noValue !== 'SameAsFlow' && diagramInstance.layout.flowchartLayoutSettings.yesBranchDirection === noValue) {
         let flippedValue: BranchDirection = noValue === 'LeftInFlow' ? 'RightInFlow' : 'LeftInFlow';
-        flowchartLayoutSettings.yesBranchDirection = flippedValue;
+        diagramInstance.layout.flowchartLayoutSettings.yesBranchDirection = flippedValue;
         yesBranchDirection.index = flippedValue === 'LeftInFlow' ? 0 : 1;
     }
     diagramInstance.doLayout();
-
 }
 
 function horizontalSpacingChange(args: ChangeEventArgs) {

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import './email-composer.css';
-import { RichTextEditorUIComponent, Inject, SlashCommand } from '@syncfusion/ej2-react-richtexteditor-ui';
+import { RichTextEditorUIComponent, basicExtension, slashCommandExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, calloutExtension, checklistExtension, collapsibleExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { MultiSelectComponent } from '@syncfusion/ej2-react-dropdowns';
 import { ToastComponent } from '@syncfusion/ej2-react-notifications';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
@@ -189,7 +189,7 @@ const EmailComposer: React.FC = () => {
                             <RichTextEditorUIComponent
                                 ref={rteRef}
                                 placeholder="Compose your email..."
-                                slashCommandSettings={{ enable: true }}
+                                dialogSettings={{ target: 'body' }}
                                 toolbarSettings={{
                                     items: [
                                         'Undo', 'Redo', '|',
@@ -197,14 +197,13 @@ const EmailComposer: React.FC = () => {
                                         'FontColor', 'BackgroundColor', '|',
                                         'Formats', 'Alignment', '|',
                                         'FontName', 'FontSize', '|',
-                                        'NumberFormatList', 'BulletFormatList', '|',
+                                        'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
                                         'Table', 'Image', 'Link', '|',
                                         'Subscript', 'Superscript'
                                     ]
                                 }}
-                            >
-                                <Inject services={[SlashCommand]} />
-                            </RichTextEditorUIComponent>
+                                extensions={[basicExtension, slashCommandExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, calloutExtension, checklistExtension, collapsibleExtension]}
+                            />
                         </div>
                     </div>
                 </div>
@@ -273,6 +272,11 @@ const EmailComposer: React.FC = () => {
                     </li>
                     <li>
                         <code>Discard</code> - Clear the recipients, subject, and editor content without sending the email.
+                    </li>
+                    <li>
+                        <code>dialogSettings.target</code> - Set to <code>'body'</code> to host the built-in dialogs on
+                        <code>document.body</code> instead of inside the editor container, so that the insert image and table
+                        dialogs are not clipped by the composer layout.
                     </li>
                 </ul>
             </div>

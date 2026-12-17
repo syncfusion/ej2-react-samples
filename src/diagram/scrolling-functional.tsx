@@ -11,7 +11,7 @@ import {
     SymbolPaletteComponent,
     Connector,
     IDragEnterEventArgs,
-    ConnectorModel
+    ConnectorModel,
   } from '@syncfusion/ej2-react-diagrams';
 import { updateSampleSection } from "../common/sample-base";
 import "./font-icons.css";
@@ -225,6 +225,29 @@ function ScrollingSample() {
     { text: 'Diagram', value: 'Diagram' },
     { text: 'Limited', value: 'Limited' },
   ];
+
+  //Default order processing flowchart
+  let flowNodes: NodeModel[] = [
+    { id: 'start', offsetX: 300, offsetY: 60, width: 120, height: 40, shape: { type: 'Flow', shape: 'Terminator' }, annotations: [{ content: 'Order Received' }] },
+    { id: 'inventory', offsetX: 300, offsetY: 160, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Check Inventory' }] },
+    { id: 'decision', offsetX: 300, offsetY: 270, width: 130, height: 70, shape: { type: 'Flow', shape: 'Decision' }, annotations: [{ content: 'Item Available?' }] },
+    { id: 'pack', offsetX: 180, offsetY: 390, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Pack Order' }] },
+    { id: 'backorder', offsetX: 420, offsetY: 390, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Backorder Item' }] },
+    { id: 'end', offsetX: 300, offsetY: 500, width: 120, height: 40, shape: { type: 'Flow', shape: 'Terminator' }, annotations: [{ content: 'Order Fulfilled' }] },
+  ];
+  let flowConnectors: ConnectorModel[] = [
+    { id: 'c1', sourceID: 'start', targetID: 'inventory', type: 'Orthogonal' },
+    { id: 'c2', sourceID: 'inventory', targetID: 'decision', type: 'Orthogonal' },
+    { id: 'c3', sourceID: 'decision', targetID: 'pack', type: 'Orthogonal', annotations: [{ content: 'Yes' }] },
+    { id: 'c4', sourceID: 'decision', targetID: 'backorder', type: 'Orthogonal', annotations: [{ content: 'No' }] },
+    { id: 'c5', sourceID: 'pack', targetID: 'end', type: 'Orthogonal' },
+    { id: 'c6', sourceID: 'backorder', targetID: 'end', type: 'Orthogonal' },
+  ];
+  let rulerUnitDatasource: any = [
+    { text: 'Pixel', value: 'Pixel' }, { text: 'Point', value: 'Point' }, { text: 'Inch', value: 'Inch' },
+    { text: 'Centimeter', value: 'Centimeter' }, { text: 'Millimeter', value: 'Millimeter' }
+  ];
+
   let scrollableArea:any = new Rect(0, 0, 1500, 1500);
   let isMobile: boolean;
 //To enhance the functionality of a webpage for mobile devices by adding a click event listener 
@@ -257,6 +280,22 @@ function ScrollingSample() {
     connector.targetDecorator.style.fill = color;
     connector.targetDecorator.style.strokeColor = color;
   }
+ function getNodeDefaults() {
+      var obj: NodeModel= {}
+      if (obj.width === undefined) {
+        obj.width = 145;
+      } else {
+        let ratio = 100 / obj.width;
+        obj.width = 100;
+        if (obj.height) {
+          obj.height *= ratio;
+        }
+      }
+      obj.style = { fill: "#357BD2", strokeColor: "white" };
+      obj.annotations = [{ style: { color: "white", fill: "transparent" } }];
+    
+      return obj;
+    }
   return (
 <div className="control-pane diagram-scroll">
 <style>{sample_css}</style>
@@ -343,7 +382,9 @@ function ScrollingSample() {
                 ref={(diagram) => (diagramInstance = diagram)}
                 width={'100%'}
                 height={'700px'}
-                rulerSettings={{ showRulers: true }}
+                rulerSettings={{ showRulers: true, measurementUnit: 'Pixel' }}
+                nodes={flowNodes}
+                connectors={flowConnectors}
                 pageSettings={{ width: 1500, height: 1500 }}
                 scrollSettings={{
                   scrollLimit: 'Infinity',
@@ -355,7 +396,9 @@ function ScrollingSample() {
                 created={() => {
                   let scrollElement:any = scrollableDivInstance;
                   scrollElement.className = 'disabledbutton';
+                  diagramInstance.fitToPage({ region: 'Content' });
                 }}
+                 getNodeDefaults = {getNodeDefaults}
                 //Sets the node style for DragEnter element.
                 dragEnter={(args:IDragEnterEventArgs) => {
                   let obj:any = args.element;
@@ -379,6 +422,44 @@ function ScrollingSample() {
             </div>
             <div id="properties" className ="sb-mobile-property-panel" style={{ width: '20%', float: 'right' }}>
             <div className="property-panel-header">Properties</div>
+            <div className="row db-prop-row" style={{ marginTop: '10px' }}>
+              <div className="col-xs-7 db-col-left">
+                <div style={{ marginTop: '5px' }}>
+                  <span>Restrict Negative Axis Drag</span>
+                </div>
+              </div>
+              <div className="col-xs-5 db-col-right">
+                <div className="db-text-input">
+                  <CheckBoxComponent
+                    id="restrictNegativeAxis"
+                    checked={false}
+                    change={(args:any) => {
+                      diagramInstance.scrollSettings.restrictNegativeAxis = args.checked;
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+            <div>
+              <div className="row db-prop-row">
+                  <div className="col-xs-5 db-col-right db-prop-text-style" style={{ paddingTop: '10px' }}>
+                  <span className="db-prop-text-style db-spacing-text">Ruler Unit</span>
+                       </div>
+                  <div className="col-xs-7 db-col-left" style={{ paddingTop: '5px', paddingRight: '0px' }}>
+                    <div className="db-text-input">
+                      <DropDownListComponent
+                        id="rulerUnit"
+                        dataSource={rulerUnitDatasource}
+                        fields={fields}
+                        value={'Pixel'}
+                        change={(args:any) => {
+                          diagramInstance.rulerSettings.measurementUnit = args.value;
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+            </div>
             <div className="row db-prop-row">
               <div
                 className="col-xs-5 db-col-right db-prop-text-style"
@@ -667,7 +748,7 @@ function ScrollingSample() {
         </div>
         <div id="action-description">
             <p>
-                This example illustrates how to scroll a diagram using vertical and horizontal scrollbars. The scroll limit property helps limit the scrolling area.
+                This example illustrates how to scroll a diagram using vertical and horizontal scrollbars. The scroll limit property helps limit the scrolling area. The Restrict Negative Axis Drag option prevents panning into negative coordinates, and the Ruler Unit option changes the ruler measurement unit.
             </p>
         </div>
         <div id="description">
@@ -676,6 +757,12 @@ function ScrollingSample() {
             </p>
             <p> 
                 The scrollSettings <code>scrollLimit</code> property allows you to define the scrollable region of a Diagram. You may scroll inside the designated region if the scrollLimit is set to <code>limited</code>. When the scrollLimit is set to <code>Diagram</code>, you can scroll within the Diagram content. When the scrollLimit is set to <code>Infinity</code>, it allows infinite scrolling.
+            </p>
+            <p>
+                The scrollSettings <code>restrictNegativeAxis</code> property prevents the diagram from being dragged into negative axis coordinates. Enable the <b>Restrict Negative Axis Drag</b> checkbox to toggle it at runtime.
+            </p>
+            <p>
+                The rulerSettings <code>measurementUnit</code> property defines the unit used by the rulers. Use the <b>Ruler Unit</b> dropdown to switch between <code>Pixel</code>, <code>Point</code>, <code>Inch</code>, <code>Centimeter</code>, and <code>Millimeter</code>.
             </p>
             <p>
                 The scrollSettings <code>autoScrollBorder</code> property is used to specify the distance from the edge of a control at which auto-scrolling should occur. 

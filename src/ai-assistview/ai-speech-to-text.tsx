@@ -3,8 +3,8 @@ import { SpeechToTextComponent } from '@syncfusion/ej2-react-inputs';
 import * as React from 'react';
 import './ai-speech-to-text.css';
 import { SampleBase } from '../common/sample-base';
-import { getAIResponse } from '../common/ai-service';
-import { AIAssistViewComponent, PromptRequestEventArgs, ToolbarItemClickedEventArgs, ToolbarSettingsModel, FooterToolbarSettingsModel, AttachmentSettingsModel, SpeechToTextSettingsModel } from '@syncfusion/ej2-react-interactive-chat';
+import { getOpenAIModelAssistview } from '../common/ai-service';
+import { AIAssistViewComponent, PromptRequestEventArgs, AttachmentSettingsModel, SpeechToTextSettingsModel } from '@syncfusion/ej2-react-interactive-chat';
 
 export class SpeechToText extends SampleBase<{}, {}> {
 
@@ -14,20 +14,6 @@ export class SpeechToText extends SampleBase<{}, {}> {
 
     constructor(props: {}) {
         super(props);
-    }
-
-    public toolbarSettings: ToolbarSettingsModel = {
-        items: [{ iconCss: 'e-icons e-refresh', align: 'Right' }],
-        itemClicked: (args) => this.toolbarItemClicked(args)
-    };
-
-    public footerToolbarSettings: FooterToolbarSettingsModel= {
-        toolbarPosition: 'Bottom',
-        items: [
-            { iconCss: 'e-icons e-assist-send', align: 'Right' },
-            { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left', tooltip: 'Attach File' },
-            { iconCss: 'e-icons e-assist-speech-to-text', align: 'Left'}
-        ]
     }
 
     public enableAttachments: boolean = true;
@@ -43,7 +29,7 @@ export class SpeechToText extends SampleBase<{}, {}> {
         return (<div className="banner-info">
             <div className="e-icons e-listen-icon"></div>
             <h3>Speech To Text</h3>
-            <i>Click the below mic-button to convert your voice to text.</i>
+            <p>Click the below mic-button to convert your voice to text.</p>
         </div>)
         }
 
@@ -51,7 +37,11 @@ export class SpeechToText extends SampleBase<{}, {}> {
         if (!args?.prompt?.trim() || !this.aiAssistViewObj) return;
         this.abortController = new AbortController();
         try {
-            const response = await getAIResponse(args as any, this.abortController);
+            const result = await getOpenAIModelAssistview(args as any, this.abortController);
+            if (!result) {
+                return;
+            }
+            const response = result.response;
             if (response && typeof response === 'string') {
                 this.aiAssistViewObj.addPromptResponse(response);
             }
@@ -69,54 +59,26 @@ export class SpeechToText extends SampleBase<{}, {}> {
         }
     }
 
-    public toolbarItemClicked = (args: ToolbarItemClickedEventArgs) => {
-        if (args.item.iconCss === 'e-icons e-refresh') {
-            this.aiAssistViewObj.prompts = [];
-            this.stopResponse();
-        }
-    }
-
     render() {
         return (
             <div className='control-pane'>
                 <div className="control-section">
                     <div className="integration-speech-to-text-assist-section">
-                        <AIAssistViewComponent id="aiAssistView" ref={(assistview) => { this.aiAssistViewObj = assistview }} promptRequest={this.onPromptRequest} stopRespondingClick={this.stopResponse} bannerTemplate={this.bannerTemplate} enableStreaming={true} toolbarSettings={this.toolbarSettings} footerToolbarSettings={this.footerToolbarSettings} enableAttachments={this.enableAttachments} attachmentSettings={this.attachmentSettings} speechToTextSettings={this.speechToTextSettings}></AIAssistViewComponent>
+                        <AIAssistViewComponent conversationStorage="Memory" id="aiAssistView" ref={(assistview) => { this.aiAssistViewObj = assistview }} promptRequest={this.onPromptRequest} stopRespondingClick={this.stopResponse} bannerTemplate={this.bannerTemplate} enableAttachments={this.enableAttachments} attachmentSettings={this.attachmentSettings} speechToTextSettings={this.speechToTextSettings} showConversationHistory={true}></AIAssistViewComponent>
                     </div>
                 </div>
                 <div id="action-description">
-                    <p>
-                        This sample demonstrates the integration of <code>Speech-to-Text</code> functionality with the AI AssistView component. It allows users to convert spoken input into text using the device's microphone and the browser's <code>SpeechRecognition</code> API.
-                    </p>
+                    <p>This sample demonstrates speech-to-text in AI AssistView. Use the microphone to turn speech into the prompt, attach files, and stop the streamed response while it is generating.</p>
                 </div>
                 <div id="description">
-                    <p>
-                        In this example, the AI AssistView component is integrated with the built-in <code>SpeechToText</code> component to enable voice-based interaction.
-                    </p>
-                    <p>
-                        The sample demonstrates the following features:
-                    </p>
+                    <p>In this example, the sample demonstrates the following:</p>
                     <ul>
-                        <li>
-                            The <code>footerToolbarSettings</code> to customize the footer options with speech to text, attachments and a send icon.
-                        </li>
-                        <li>
-                            The <code>speechToTextSettings</code> adds the speech to text button at the footer to captures voice input and transcribes it into text.
-                        </li>
-                        <li>
-                            The <code>attachmentSettings</code> to allow file uploads for the attached files.
-                        </li>
-                        <li>
-                            The <code>toolbarSettings</code> adds a right-aligned <code>Refresh</code> button to clear previous prompts.
-                        </li>
-                        <li>
-                            Responses are streamed dynamically using the <code>addPromptResponse</code> method for a real-time experience.
-                        </li>
-                        <li>
-                            Markdown content in the response is rendered using the <code>Marked</code> plugin.
-                        </li>
+                    <li><code>speechToTextSettings</code> enables the microphone button so spoken input is transcribed into the prompt.</li>
+                    <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal.</li>
+                    <li><code>footerToolbarSettings</code> places the footer toolbar at the bottom. <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds a right-aligned Refresh button that clears the prompts.</li>
+                    <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles the prompt. <code>enableStreaming</code> streams the answer through <code>addPromptResponse</code>, and <code>stopRespondingClick</code> aborts it. The Marked library is loaded for Markdown in the response.</li>
                     </ul>
-                </div>
+                                </div>
             </div>
         );
     }

@@ -6,7 +6,7 @@ import { SampleBase } from '../common/sample-base';
 const SAMPLE_CSS = `
      .control-fluid {
          padding: 0px !important;
-    }
+     }
 
     @media only screen and (max-width: 767px) {
         #steps-counter-annotation {

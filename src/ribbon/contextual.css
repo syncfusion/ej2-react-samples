@@ -112,6 +112,7 @@ body[class*="high"] #contextual-ribbonPlaceHolder {
 
 #header_footer .e-ribbon-group-overflow-ddb {
   min-width: 10ch;
+  height: 85px;
 }
 
 @font-face {

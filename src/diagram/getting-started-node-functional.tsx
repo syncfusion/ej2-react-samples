@@ -107,6 +107,7 @@ interface SdlcNodeModel extends NodeModel {
 }
 // Functional component for rendering the diagram and properties panel
 function GettingStartedNodes() {
+  const [diagramCreated, setCreated] = React.useState(false);
   // useEffect hook to call updateSampleSection and rendereComplete functions on component mount
   React.useEffect(() => {
     updateSampleSection();
@@ -325,6 +326,14 @@ function GettingStartedNodes() {
               }
             }
           }}
+            created={() => {
+              setCreated(true);
+            }}
+            load={() => {
+              if (diagramCreated) {
+                diagramInstance.fitToPage();
+              }
+            }}
           >
             <Inject services={[UndoRedo]} />
           </DiagramComponent>

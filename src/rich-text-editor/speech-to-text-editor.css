@@ -1,0 +1,10 @@
+#defaultRTE .e-speech-to-text:focus-visible {
+  box-shadow: none !important;
+}
+
+#defaultRTE .e-toolbar .e-toolbar-item .e-tbar-btn.e-speech-to-text:focus {
+  box-shadow: none !important;
+}
+#defaultRTE .e-speech-to-text:hover:not(:focus) {
+    box-shadow: none !important;
+}

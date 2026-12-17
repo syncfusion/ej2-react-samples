@@ -127,6 +127,14 @@ export class ShapeGallery extends SampleBase<{}, {}> {
                             getNodeDefaults={(obj: Node, diagram: Diagram) => {
                                 return obj;
                             }}
+                            created={() => {
+                                (this as any).diagramCreated = true;
+                            }}
+                            load={() => {
+                                if ((this as any).diagramCreated) {
+                                    diagramInstance.fitToPage();
+                                }
+                            }}
                         >
                             <Inject services={[DataBinding, BpmnDiagrams]} />
                         </DiagramComponent>

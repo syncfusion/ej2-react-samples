@@ -1,6 +1,6 @@
 .template-aiassistview {
-    height: 650px;
-    width: 65vw;
+    height: 620px;
+    width: 70vw;
     margin: 0 auto;
 }
 
@@ -15,25 +15,8 @@
     margin-left: 10px;
 }
 
-.template-aiassistview .banner-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    align-items: center;
-    padding: 10px;
-    width: 65%;
-    margin: 0 auto;
-}
-
 .template-aiassistview .e-carousel.e-partial .e-carousel-slide-container {
     padding: 0 50px;
-}
-
-.template-aiassistview .banner-content h3 {
-    display: flex;
-    margin: 20px 0px;
-    font-size: 25px;
 }
 
 .template-aiassistview .banner-content .carousel-template {
@@ -80,7 +63,7 @@
     border-radius: 5px;
 }
 
-.template-aiassistview .suggestion-item .assist-suggestion-content {
+.template-aiassistview .suggestion-item .content {
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
@@ -95,6 +78,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    white-space: nowrap;
 }
 
 .template-aiassistview .promptItemContent {
@@ -104,10 +88,6 @@
 
 .template-aiassistview .e-response-item-template .e-toolbar-items {
     margin-left: 35px;
-}
-
-.template-aiassistview .responseItemContent {
-    margin-left: 20px
 }
 
 .template-aiassistview .promptItemContent .prompt-header,
@@ -131,12 +111,10 @@
     margin-left: 10px;
 }
 
-.template-aiassistview .promptItemContent .assist-prompt-content {
+.template-aiassistview .promptItemContent .content {
     margin-right: 35px;
-}
-
-.template-aiassistview .responseItemContent .assist-response-content {
-    margin-left: 35px;
+    align-items: flex-end;
+    text-wrap: wrap;
 }
 
 .template-aiassistview .e-carousel .e-carousel-navigators .e-next .e-next-button,
@@ -172,15 +150,13 @@ body[class*="high"] .template-aiassistview .e-carousel .e-carousel-navigators .e
 }
 
 @media only screen and (max-width: 840px) {
-    .template-aiassistview,
-    .template-aiassistview .banner-content {
+    .template-aiassistview {
         width: 100%;
     }
 }
 
 .assistview-loading-status {
     display: flex;
-    align-items: center;
     gap: 10px;
     color: #666;
     font-family: "Segoe UI", system-ui, sans-serif;

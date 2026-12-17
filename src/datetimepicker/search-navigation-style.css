@@ -1,0 +1,15 @@
+.datetimepicker-control-section {
+    max-width: 246px;
+    margin: 30px auto;
+    padding-top: 50px;
+    text-align: center;
+}
+
+.searchStatus {
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+.property-section {
+    padding-bottom: 15px;
+}

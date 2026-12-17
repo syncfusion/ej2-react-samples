@@ -1,7 +1,7 @@
 import * as React from 'react';
 import './html-preview.css';
 import { Browser } from '@syncfusion/ej2-base';
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-react-richtexteditor-ui';
+import { RichTextEditorUIComponent, basicExtension, fontFamilyExtension, fontSizeExtension, indentOutdentExtension, backgroundColorExtension, fontColorExtension, imageExtension, tableExtension, checklistExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { Splitter } from '@syncfusion/ej2-react-layouts';
 import { updateSampleSection } from '../common/sample-base';
 
@@ -124,7 +124,7 @@ function HtmlPreview() {
                                 value={initialValue}
                                 saveInterval={1}
                                 created={syncEditorToCodeMirror}
-                                actionComplete={syncEditorToCodeMirror}
+                                commandExecuted={syncEditorToCodeMirror}
                                 change={syncEditorToCodeMirror}
                                 toolbarSettings={{
                                     enableFloating: false,
@@ -133,9 +133,11 @@ function HtmlPreview() {
                                         'FontName', 'FontSize', 'FontColor', 'BackgroundColor',
                                         'Formats',
                                         'Outdent', 'Indent',
-                                        'Link', 'Image', 'Table', '|', 'Undo', 'Redo'
+                                        'Link', 'Image', 'Table', '|',
+                                        'NumberedList', 'BulletList', 'Checklist', '|', 'Undo', 'Redo'
                                     ]
                                 }}
+                                extensions={[basicExtension, fontFamilyExtension, fontSizeExtension, indentOutdentExtension, backgroundColorExtension, fontColorExtension, imageExtension, tableExtension, checklistExtension]}
                             />
                         </div>
                     </div>
@@ -172,7 +174,7 @@ function HtmlPreview() {
                 <p>
                     The Rich Text Editor UI lets users author content in a
                     familiar What-You-See-Is-What-You-Get (WYSIWYG) editor.
-                    The <code>actionComplete</code> and <code>change</code>{' '}
+                    The <code>commandExecuted</code> and <code>change</code>{' '}
                     events sync the latest HTML markup to a CodeMirror
                     instance on the right. Editing the source view updates
                     the editor through the <code>value</code> binding,

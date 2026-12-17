@@ -669,10 +669,9 @@ export function checkApiTableDataSource(): void {
 
     }
 }
-
 export class Content extends React.Component<{}, {}>{
 
-    public tabContentToolbar: Element;
+    public tabContentToolbar: Element;  
     public componentDidMount(): void {
 
         /**
@@ -797,6 +796,8 @@ export class Content extends React.Component<{}, {}>{
         renderDescription();
         renderActionDescription();
     }
+
+    
 
     render(): any {
         return (

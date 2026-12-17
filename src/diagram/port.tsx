@@ -208,6 +208,14 @@ export class Port extends SampleBase<{}, {}> {
                         connectors={connectors}
                         selectionChange={onSelectionChange}
                         snapSettings={{ constraints: 0 }}
+                        created={() => {
+                            (this as any).diagramCreated = true;
+                        }}
+                        load={() => {
+                            if ((this as any).diagramCreated) {
+                                diagramInstance.fitToPage();
+                            }
+                        }}
                         // Sets default properties for nodes, including shape, size, and style.
                         getNodeDefaults={(node: Node) => {
                             // Initialize shape based on node ID.

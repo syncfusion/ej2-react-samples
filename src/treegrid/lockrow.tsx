@@ -204,7 +204,7 @@ export class LockRow extends SampleBase<{}, {}> {
                     </td>
                     <td style={{ width: '100%' }}>
                       <div className="Multiselectlockrow" style={{ paddingLeft: '10px' }}>
-                        <MultiSelectComponent width="150px" id="lockrows" mode="CheckBox" value={this.rowValues}
+                        <MultiSelectComponent width="170px" id="lockrows" mode="CheckBox" value={this.rowValues}
                           dataSource={lockRowDropDownData} showDropDownIcon={true} popupHeight='350px'
                           select={this.select.bind(this)} removed={this.removed.bind(this)}
                           ref={multiselect => this.multiselectObj = multiselect} aria-label="Select Rows to Disable">

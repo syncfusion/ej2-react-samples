@@ -296,6 +296,7 @@ const SAMPLE_CSS = `
 
 function PurchaseApprovalWorkflow(): JSX.Element {
     const diagramRef = React.useRef<DiagramComponent | null>(null);
+    const [diagramCreated, setCreated] = React.useState(false);
     const [workflowSubmitted, setWorkflowSubmitted] = React.useState(false);
     const stageRef = React.useRef<Stage>('draft');
     const rejectionReasonRef = React.useRef<'budget' | 'manager' | undefined>(undefined);
@@ -602,6 +603,12 @@ function PurchaseApprovalWorkflow(): JSX.Element {
                                     diagram().fitToPage();
                                     refreshAllContent();
                                     resetWorkflow();
+                                    setCreated(true);
+                                }}
+                                load={() => {
+                                    if (diagramCreated) {
+                                        diagram().fitToPage();
+                                    }
                                 }}
                                 selectionChange={() => window.setTimeout(updateManagerHandles, 0)}
                                 getNodeDefaults={(node: NodeModel) => {

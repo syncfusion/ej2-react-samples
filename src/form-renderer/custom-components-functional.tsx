@@ -80,6 +80,26 @@ const SAMPLE_CSS = `
 	#form-renderer-control .form-group {
 		margin-bottom: 0px;
 	}
+
+	.fluent2 #form-renderer-control-message:focus,
+    .fluent2-dark #form-renderer-control-message:focus,
+    .fluent2-highcontrast #form-renderer-control-message:focus {
+        border-bottom-width: calc(var(--e-border) * 0.125);
+    }
+
+    .custom-checkbox {
+        display: inline-flex;
+        gap: 8px;
+        line-height: 1.5;
+        font-weight: normal;
+    }
+
+    .custom-checkbox input[type="checkbox"] {
+        flex: 0 0 16px;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+    }
 `;
 
 const CustomComponents = () => {

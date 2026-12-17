@@ -1,11 +1,12 @@
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import { useEffect } from 'react';
-import { ScheduleComponent, ResourcesDirective, ResourceDirective, ViewsDirective, ViewDirective, ResourceDetails, Inject, TimelineViews, Resize, DragAndDrop, TimelineMonth, Day } from '@syncfusion/ej2-react-schedule';
+import { ScheduleComponent, ResourcesDirective, ResourceDirective, ViewsDirective, ViewDirective, Inject, TimelineViews, Resize, DragAndDrop, TimelineMonth, Day } from '@syncfusion/ej2-react-schedule';
 import './block-events.css';
 import { extend } from '@syncfusion/ej2-base';
 import { updateSampleSection } from '../common/sample-base';
 import * as dataSource from './datasource.json';
+import { getEmployeeDesignation, getEmployeeImage, getEmployeeName } from './helper';
 /**
  * schedule block events sample
  */
@@ -23,18 +24,6 @@ const BlockEvents = () => {
         { Text: 'Laura', Id: 5, GroupId: 1, Color: '#bbdc00', Designation: 'Human Resource' },
         { Text: 'Margaret', Id: 6, GroupId: 2, Color: '#9e5fff', Designation: 'Content Analyst' }
     ];
-
-    const getEmployeeName = (value: ResourceDetails): string => {
-        return (value as ResourceDetails).resourceData[(value as ResourceDetails).resource.textField] as string;
-    }
-
-    const getEmployeeImage = (value: ResourceDetails): string => {
-        return getEmployeeName(value).toLowerCase();
-    }
-
-    const getEmployeeDesignation = (value: ResourceDetails): string => {
-        return (value as ResourceDetails).resourceData.Designation as string;
-    }
 
     const resourceHeaderTemplate = (props: any) => {
         return (

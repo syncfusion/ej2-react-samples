@@ -160,6 +160,14 @@ export class ComplexHierarchicalModel extends SampleBase<{}, {}> {
                                 DiagramTools.ZoomPan //Disables all interactions except zoom/pan
                             }
                             snapSettings={{ constraints: 0 }}
+                            created={() => {
+                                (this as any).diagramCreated = true;
+                            }}
+                            load={() => {
+                                if ((this as any).diagramCreated) {
+                                    diagramInstance.fitToPage();
+                                }
+                            }}
                         >
                             <Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
                         </DiagramComponent>

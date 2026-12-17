@@ -64,7 +64,8 @@
             "code39": "Code39",
             "code39Extd": "Code 39 Extended",
             "qrcode": "QR Code",
-            "datamatrix": "Data Matrix"
+            "datamatrix": "Data Matrix",
+            "pdf417": "PDF417"
         }
     },
     "block-editor": {
@@ -418,7 +419,10 @@
     "Workflow Designer": {
         "ControlName": "Workflow Designer",
         "Samples": {
-            "default": "Default Functionalities"
+            "default-functionalities": "Default Functionalities",
+            "expense-approval": "Expense Approval",
+            "invoice-match": "Invoice Match",
+            "onboarding": "Employee Onboarding"
         }
     },
     "dialog": {
@@ -957,15 +961,28 @@
             "basic-editing": "Basic Editing",
             "full-featured-editing": "Full-Featured Editing",
             "inline-editing": "Inline Editing",
+            "markdown-editor": "Markdown Editor",
+            "ai-assistant": "AI Assistant",
+            "comments": "Comments & Review",
+            "find-replace": "Find and Replace",
+            "word-import-export": "Word Import & Export",
+            "html-import-export": "HTML Import & Export",
+            "markdown-import-export": "Markdown Import & Export",
+            "pdf-export": "PDF Export",
+            "insert-media": "Insert Media",
+            "insert-special-characters": "Insert Special Characters",
             "toolbar": "Toolbar",
+            "resizable-editor": "Resizable Editor",
             "slash-commands": "Slash Commands",
             "properties": "Properties",
             "methods": "Methods",
             "events": "Events",
             "email-composer": "Email Composer",
             "forum-discussion": "Forum Post Editor",
+            "form-validation": "Form Validation",
             "html-preview": "HTML Preview",
-            "editing-in-dialog": "Editor in Dialog",
+            "custom-extension": "Custom Extensions",
+            "editor-in-dialog": "Editor in Dialog",
             "chat-ui": "Chat UI",
             "tab": "Tab"
         }
@@ -1327,6 +1344,14 @@
             "default": "Default Functionalities",
             "use-case": "Use Case",
             "integration": "Ai-Assistview"
+        }
+    },
+    "emoji-picker": {
+        "ControlName": "Emoji Picker",
+        "Samples": {
+            "overview": "Overview",
+            "chat-ui": "Chat UI",
+            "api": "API"
         }
     }
 }

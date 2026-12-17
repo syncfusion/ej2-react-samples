@@ -127,6 +127,7 @@ function Overview() {
         } else {
             rteContainer.classList.add('e-rte-code-mirror-enabled');
             rteContainer.classList.remove('e-source-code-enabled');
+            rteContainer.classList.remove('e-count-enabled');
             const editorVlaue: string = (editor.element.querySelector('.e-rte-srctextarea') as HTMLTextAreaElement).value;
             if (!mirrorView) {
                 mirrorView = createElement('div', { className: 'rte-code-mirror', id: id, styles: 'display: none;' });

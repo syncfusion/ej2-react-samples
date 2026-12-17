@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { AIAssistViewComponent, PromptRequestEventArgs, ToolbarItemClickedEventArgs, ToolbarSettingsModel, FooterToolbarSettingsModel, ResponseToolbarSettingsModel, ViewsDirective, ViewDirective } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs, ConversationEventArgs, ToolbarItemClickedEventArgs, ToolbarSettingsModel, FooterToolbarSettingsModel, ResponseToolbarSettingsModel, ViewsDirective, ViewDirective } from '@syncfusion/ej2-react-interactive-chat';
 import { FabComponent } from '@syncfusion/ej2-react-buttons';
 import { DialogComponent } from '@syncfusion/ej2-react-popups';
 import { DropDownButton, MenuEventArgs } from '@syncfusion/ej2-splitbuttons';
@@ -14,7 +14,6 @@ import { MarkdownConverter } from '@syncfusion/ej2-markdown-converter';
 interface ChatSession {
   id: string;
   title: string;
-  prompts: any[];
 }
 
 export class AskAIAssistant extends SampleBase<{}, {}> {
@@ -30,7 +29,6 @@ export class AskAIAssistant extends SampleBase<{}, {}> {
 
   private sessionChats: ChatSession[] = [];
   private activeSessionId: string | null = null;
-  private isFirstSessionAdded: boolean = false;
   private currentMode: string = 'Sidebar';
 
   private notionSuggestions: string[] = data["notionSuggestions"];
@@ -69,7 +67,7 @@ export class AskAIAssistant extends SampleBase<{}, {}> {
   };
 
   private toggleIconClass = (selectorIconClass: string, replaceIconClass: string): void => {
-    const icon = (this.assistInstance.current as any)?.toolbarHeader?.querySelector(`.${selectorIconClass}`);
+    const icon = (this.assistInstance.current as any)?.element?.querySelector(`.e-assist-header-toolbar .${selectorIconClass}`);
     if (icon) {
       icon.className = `e-icons ${replaceIconClass}`;
     }
@@ -86,72 +84,45 @@ export class AskAIAssistant extends SampleBase<{}, {}> {
     }
   };
 
-  private persistActiveSession = (): void => {
-    if (!this.activeSessionId || !this.assistInstance.current) return;
-    const session = this.sessionChats.find((s) => s.id === this.activeSessionId);
-    if (session) session.prompts = this.assistInstance.current.prompts;
-  };
-
-  private createNewSession = (isAuto: boolean = false): void => {
-    const prompts = this.assistInstance.current?.prompts;
-    if (!prompts || prompts.length === 0) {
-      this.activeSessionId = null;
-      if (this.assistInstance.current) {
-        this.assistInstance.current.prompts = [];
-        this.assistInstance.current.dataBind();
-      }
-      return;
-    }
-    if (this.activeSessionId) {
-      this.persistActiveSession();
+  // The component reports each conversation here after every prompt and answer, so the list follows its conversations.
+  private onConversationSave = (args: ConversationEventArgs): void => {
+    const title: string = args.title || 'New chat';
+    const session = this.sessionChats.find((s) => s.id === args.conversationId);
+    if (session) {
+      session.title = title;
     } else {
-      const session: ChatSession = {
-        id: String(Date.now()),
-        title: prompts[0] ? prompts[0].prompt : 'New Chat',
-        prompts
-      };
-      this.sessionChats.push(session);
-      this.activeSessionId = session.id;
-      this.updateHistoryDropdown(this.sessionChats);
+      this.sessionChats.push({ id: args.conversationId, title: title });
     }
-    if (!isAuto) {
-      this.activeSessionId = null;
-      if (this.assistInstance.current) {
-        this.assistInstance.current.prompts = [];
-        this.assistInstance.current.dataBind();
-      }
+    this.activeSessionId = args.conversationId;
+    this.updateHistoryDropdown(this.sessionChats);
+  };
+
+  private onConversationChanged = (args: ConversationEventArgs): void => {
+    if (args.action === 'selected' || args.action === 'created') {
+      this.activeSessionId = args.conversationId;
     }
   };
 
-  private ensureCurrentChatIsSaved = (): void => {
-    const prompts = this.assistInstance.current?.prompts;
-    if (!prompts || prompts.length === 0) return;
-    if (this.activeSessionId) {
-      this.persistActiveSession();
-      return;
-    }
-    const session: ChatSession = {
-      id: String(Date.now()),
-      title: prompts[0] ? prompts[0].prompt : 'New Chat',
-      prompts
-    };
-    this.sessionChats.push(session);
-    this.updateHistoryDropdown(this.sessionChats);
+  // The prompts property is not updated as the user chats, so rebuild the pairs from the live messages.
+  private getPrompts = (): any[] => {
+    const result: any[] = [];
+    const messages = this.assistInstance.current?.getMessages() || [];
+    messages.forEach((m) => {
+      if (m.role === 'user') {
+        result.push({ prompt: m.content, response: '' });
+      } else if (m.role === 'assistant' && result.length) {
+        result[result.length - 1].response = m.content;
+      }
+    });
+    return result;
   };
 
   private loadSession = (sessionId: string): void => {
     if (sessionId === this.activeSessionId) return;
-    this.ensureCurrentChatIsSaved();
-    const session = this.sessionChats.find((s) => s.id === sessionId);
-    if (!session || !this.assistInstance.current) return;
-    this.activeSessionId = sessionId;
-    this.assistInstance.current.prompts = session.prompts;
-    this.assistInstance.current.promptSuggestions = [];
-    this.assistInstance.current.dataBind();
+    this.assistInstance.current?.selectConversation(sessionId);
   };
 
   private onPromptRequest = (args: PromptRequestEventArgs): void => {
-    if (this.assistInstance.current) this.assistInstance.current.promptSuggestions = [];
     getUserID().then((userID: string) => {
       try {
         this.abortController = new AbortController();
@@ -258,11 +229,6 @@ export class AskAIAssistant extends SampleBase<{}, {}> {
             }
               if (this.assistInstance.current) {
                 this.assistInstance.current.addPromptResponse(aiResponse);
-                if (!this.isFirstSessionAdded && !this.activeSessionId) {
-                  this.createNewSession(true);
-                  this.isFirstSessionAdded = true;
-                }
-                this.assistInstance.current.promptSuggestions = [];
               }
             }
           })
@@ -275,11 +241,6 @@ export class AskAIAssistant extends SampleBase<{}, {}> {
               const fallbackResponse: string = 'We could not reach the AI service; please try again later.';
               if (this.assistInstance.current) {
                 this.assistInstance.current.addPromptResponse(fallbackResponse);
-                if (!this.isFirstSessionAdded && !this.activeSessionId) {
-                  this.createNewSession(true);
-                  this.isFirstSessionAdded = true;
-                }
-                this.assistInstance.current.promptSuggestions = [];
               }
             }, 1000);
           });
@@ -341,10 +302,7 @@ export class AskAIAssistant extends SampleBase<{}, {}> {
   };
 
   private toolbarItemClicked = (args: ToolbarItemClickedEventArgs): void => {
-    if (args.item.iconCss === 'e-icons e-edit-notes') {
-      this.createNewSession();
-      if (this.assistInstance.current) this.assistInstance.current.promptSuggestions = this.notionSuggestions;
-    } else if (args.item.iconCss === 'e-icons e-horizontal-line') {
+    if (args.item.iconCss === 'e-icons e-horizontal-line') {
       // Move wrapper back to dialogElem before hiding
       const dialogElem = document.querySelector('#dialogElem');
       const wrapper = document.getElementById('assistviewWrapper');
@@ -360,7 +318,7 @@ export class AskAIAssistant extends SampleBase<{}, {}> {
     if (args.item.iconCss === 'e-icons e-block-add-icon') {
       const dataIndex = (args as any).dataIndex;
       if (dataIndex !== undefined && dataIndex !== null && this.assistInstance.current) {
-        const prompts = this.assistInstance.current.prompts;
+        const prompts = this.getPrompts();
         if (prompts && prompts[dataIndex]) {
           const response = prompts[dataIndex].response || "We could not reach the AI service; please try again later.";
           const currentPrompt: string = prompts[dataIndex].prompt as string;
@@ -392,14 +350,14 @@ export class AskAIAssistant extends SampleBase<{}, {}> {
   };
 
   private bannerTemplate: string = `<div class="banner-content">
-    <div class="e-icons e-assistview-icon"></div>
+    <div class="e-icons e-ai-chat"></div>
     <h3>How can I help you today ?</h3>
   </div>`;
 
   private assistViewToolbarSettings: ToolbarSettingsModel = {
     items: [
       { iconCss: 'e-icons e-history',         align: 'Right', tooltip: 'Chat History',     cssClass: 'history-icon' },
-      { iconCss: 'e-icons e-edit-notes',      align: 'Right', tooltip: 'Start New chat' },
+      { iconCss: 'e-icons e-assist-edit',     align: 'Right', tooltip: 'Start New chat' },
       { iconCss: 'e-icons e-resize',          align: 'Right', tooltip: 'Switch Chat Mode', cssClass: 'screen-resizer' },
       { iconCss: 'e-icons e-horizontal-line', align: 'Right', tooltip: 'Hide Chat' }
     ],
@@ -407,12 +365,7 @@ export class AskAIAssistant extends SampleBase<{}, {}> {
   };
 
   private footerToolbarSettings: FooterToolbarSettingsModel = {
-    toolbarPosition: 'Bottom',
-    items: [
-      { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left',  tooltip: 'Attach File' },
-      { iconCss: 'e-icons e-assist-speech-to-text',  align: 'Right' },
-      { iconCss: 'e-icons e-assist-send',            align: 'Right' }
-    ]
+    toolbarPosition: 'Bottom'
   };
 
   private responseToolbarSettings: ResponseToolbarSettingsModel = {
@@ -467,9 +420,12 @@ export class AskAIAssistant extends SampleBase<{}, {}> {
               <AIAssistViewComponent
                 id="aiAssistView"
                 enableStreaming={true}
+                showConversationHistory={false}
                 promptSuggestions={this.notionSuggestions}
                 promptSuggestionItemTemplate={this.suggestionItemContent}
                 promptRequest={this.onPromptRequest}
+                conversationSave={this.onConversationSave}
+                conversationChanged={this.onConversationChanged}
                 bannerTemplate={this.bannerTemplate}
                 toolbarSettings={this.assistViewToolbarSettings}
                 footerToolbarSettings={this.footerToolbarSettings}

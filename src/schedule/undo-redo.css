@@ -1,0 +1,96 @@
+.undo-redo-toolbar-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 12px 18px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    gap: 12px;
+}
+
+#scheduleUndoRedo .undo-redo-action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#scheduleUndoRedo .undo-redo-separator {
+    width: 1px;
+    height: 24px;
+    background-color: #e5e7eb;
+    margin: 0 6px;
+}
+
+#scheduleUndoRedo .undo-redo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 6px 14px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+
+
+#scheduleUndoRedo .undo-redo-btn:disabled {
+    cursor: not-allowed;
+}
+
+#scheduleUndoRedo .undo-redo-btn.e-flat {
+    border-color: #e5e7eb;
+}
+
+.fluent-dark .undo-redo-toolbar-container,
+.bootstrap5-dark .undo-redo-toolbar-container,
+.bootstrap5\.3-dark .undo-redo-toolbar-container,
+.tailwind-dark .undo-redo-toolbar-container,
+.tailwind3-dark .undo-redo-toolbar-container,
+.material-dark .undo-redo-toolbar-container,
+.material3-dark .undo-redo-toolbar-container,
+.fluent2-dark .undo-redo-toolbar-container {
+    background: #1f2937;
+    border-color: #374151;
+}
+
+.highcontrast .undo-redo-toolbar-container,
+.fluent2-highcontrast .undo-redo-toolbar-container {
+    background: #000;
+    border-color: #fff;
+}
+
+.fluent-dark #scheduleUndoRedo .undo-redo-separator,
+.bootstrap5-dark #scheduleUndoRedo .undo-redo-separator,
+.bootstrap5\.3-dark #scheduleUndoRedo .undo-redo-separator,
+.tailwind-dark #scheduleUndoRedo .undo-redo-separator,
+.tailwind3-dark #scheduleUndoRedo .undo-redo-separator,
+.material-dark #scheduleUndoRedo .undo-redo-separator,
+.material3-dark #scheduleUndoRedo .undo-redo-separator,
+.fluent2-dark #scheduleUndoRedo .undo-redo-separator {
+    background-color: #374151;
+}
+
+.highcontrast #scheduleUndoRedo .undo-redo-separator,
+.fluent2-highcontrast #scheduleUndoRedo .undo-redo-separator {
+    background-color: #fff;
+}
+
+.fluent-dark #scheduleUndoRedo .undo-redo-btn.e-flat,
+.bootstrap5-dark #scheduleUndoRedo .undo-redo-btn.e-flat,
+.bootstrap5\.3-dark #scheduleUndoRedo .undo-redo-btn.e-flat,
+.tailwind-dark #scheduleUndoRedo .undo-redo-btn.e-flat,
+.tailwind3-dark #scheduleUndoRedo .undo-redo-btn.e-flat,
+.material-dark #scheduleUndoRedo .undo-redo-btn.e-flat,
+.material3-dark #scheduleUndoRedo .undo-redo-btn.e-flat,
+.fluent2-dark #scheduleUndoRedo .undo-redo-btn.e-flat {
+    border-color: #374151;
+}
+
+.highcontrast #scheduleUndoRedo .undo-redo-btn.e-flat,
+.fluent2-highcontrast #scheduleUndoRedo .undo-redo-btn.e-flat {
+    border-color: #fff;
+}

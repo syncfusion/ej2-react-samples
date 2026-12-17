@@ -95,7 +95,7 @@ export class API extends SampleBase<{}, {}> {
                                 <ColumnDirective headerText="Done" keyField="Close" />
                             </ColumnsDirective>
                         </KanbanComponent>
-                        <DialogComponent id="dialog" ref={dialog => this.dialogInstance = dialog} showCloseIcon={true} isModal={true} visible={false} width={'350px'} header='Validation' buttons={this.buttons}>
+                        <DialogComponent id="dialogKanban" ref={dialog => this.dialogInstance = dialog} showCloseIcon={true} isModal={true} visible={false} width={'350px'} header='Validation' buttons={this.buttons}>
                         </DialogComponent>
                     </div>
                 </div>

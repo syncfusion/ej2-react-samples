@@ -5,10 +5,10 @@ import { SampleBase } from '../common/sample-base';
 import { dragData } from './data';
 export class DragAndDropBetween extends SampleBase<{}, {}> {
     public data: Object[] = dragData;
-    public rowDropSettings: Object = { targetID: 'DestGrid' };
+    public rowDropSettings: Object = { targetID: ['DestGrid'] };
     public srcSelectionSettings: Object = { type: 'Multiple' };
     public destSelectionSettings: Object = { type: 'Multiple' };
-    public rowDropSettings2: Object = { targetID: 'TreeGrid' };
+    public rowDropSettings2: Object = { targetID: ['TreeGrid'] };
     render() {
         return (
             <div className='control-pane'>
@@ -54,7 +54,7 @@ export class DragAndDropBetween extends SampleBase<{}, {}> {
             </a></code> component's <code>
                 <a target="_blank" 
                 href="https://ej2.syncfusion.com/react/documentation/api/treegrid/rowDropSettings/#targetid">
-                targetID </a></code> property specifies the target onto which the Tree Grid rows should be dropped.</p>
+                targetID </a></code> property accepts an array of TreeGrid IDs. This demo uses <code>['destTree']</code> as its target; additional IDs can be provided to support multiple drop targets.</p>
           <p>For the row drag and drop feature to function correctly, it's essential to have a primary key column. To define this primary key, ensure that <code><a target="_blank" 
             href="https://ej2.syncfusion.com/react/documentation/api/treegrid/column/#isprimarykey">
             isPrimaryKey

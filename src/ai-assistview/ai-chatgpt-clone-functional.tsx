@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
-import { AIAssistViewComponent, FooterToolbarSettingsModel, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
+import { FooterToolbarSettingsModel } from '@syncfusion/ej2-interactive-chat';
 import { updateSampleSection } from '../common/sample-base';
 import { getAIResponse } from '../common/ai-service';
 import * as data from './promptResponseData.json';
@@ -25,14 +26,6 @@ const ChatGPTClone = () => {
 
   const speechToTextSettings = { enable: true };
 
-  const footerToolbarSettings: FooterToolbarSettingsModel = {
-    toolbarPosition: 'Inline',
-    items: [
-      { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left' },
-      { iconCss: 'e-icons e-assist-speech-to-text', align: 'Right' }
-    ]
-  };
-
   const promptRequest = async (args: PromptRequestEventArgs): Promise<void> => {
     if (isFirstPrompt.current && chatgptContainer.current) {
       chatgptContainer.current.classList.remove('middle-footer');
@@ -53,7 +46,7 @@ const ChatGPTClone = () => {
     <div className="control-pane">
       <div className="control-section chatgpt-clone">
         <div className="chatgpt-aiassist" id="chatgptContainer" ref={chatgptContainer}>
-          <AIAssistViewComponent
+          <AIAssistViewComponent footerToolbarSettings={{ toolbarPosition: 'Bottom' } as FooterToolbarSettingsModel}
             id="chatgpt_aiassistview"
             promptRequest={promptRequest}
             stopRespondingClick={stopResponse}
@@ -62,31 +55,23 @@ const ChatGPTClone = () => {
             enableAttachments={true}
             speechToTextSettings={speechToTextSettings}
             bannerTemplate={`<div class="banner-content"><div class="chatgpt-header"><h3>Where should we begin?</h3></div></div>`}
-            footerToolbarSettings={footerToolbarSettings}
             attachmentSettings={attachmentSettings}
-            ref={assistInstance}
-          />
+            ref={assistInstance} showConversationHistory={true} />
         </div>
       </div>
 
       <div id="action-description">
-          <p> This sample demonstrates a ChatGPT-inspired AI AssistView with a compact, distraction-free layout, attachment support, speech-to-text input, and a simulated AI response flow.</p>
+          <p>This sample demonstrates a ChatGPT-like AI AssistView. The prompt starts centered, then moves to the bottom after the first message. Attach files or speak a prompt, and stop the response while it is generating.</p>
       </div>
       <div id="description">
-          <p>
-              The AI AssistView in this sample showcases how a branded, lightweight assistant interface can be created using Syncfusion’s <code>AIAssistView</code> control while offering essential interaction features and UI customization options:
-          </p>
+          <p>In this example, the sample demonstrates the following:</p>
           <ul>
-            <li>Configured the <code>footerToolbarSettings</code> property to add footer toolbar items on both the left and right sides of the footer.</li>
-              <li>Custom banner template that displays the welcoming "Where should we begin?" message.</li>
-              <li>Simulated AI response handling using the <code>promptRequest</code> event.</li>
-              <li>Attachment support with configurable save and remove endpoints.</li>
-              <li>Speech-to-text input for hands-free interaction.</li>
+          <li><code>showHeader</code> is <code>false</code>, and <code>promptPlaceholder</code> is set to "Ask anything".</li>
+          <li><code>bannerTemplate</code> shows the greeting. The footer starts centered and moves to the bottom on the first prompt.</li>
+          <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal. <code>speechToTextSettings</code> enables the microphone.</li>
+          <li><code>footerToolbarSettings</code> places the footer toolbar at the bottom. <code>promptRequest</code> adds the answer with <code>addPromptResponse</code>, and <code>stopRespondingClick</code> aborts the request.</li>
           </ul>
-          <p>
-              This example serves as a foundation for integrating real LLM services and building branded conversational interfaces with modular UI controls.
-          </p>
-      </div>
+            </div>
     </div>
   );
 };

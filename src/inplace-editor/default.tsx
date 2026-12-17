@@ -109,42 +109,44 @@ export class Default extends SampleBase<{}, {}> {
                 <div className="col-lg-8 control-section inplace-control-section default_layout">
                     <div className="control_wrapper">
                         <table>
-                            <thead>
+                            <tbody>
+                                <thead>
+                                    <tr>
+                                    <th></th>
+                                    <th></th>
+                                    </tr>
+                                </thead>
                                 <tr>
-                                <th></th>
-                                <th></th>
+                                    <td>
+                                        <label className="control-label" style={{ textAlign: 'left', fontSize: '14px', fontWeight: 400 }}>
+                                            TextBox </label>
+                                    </td>
+                                    <td>
+                                        <InPlaceEditorComponent ref={(text) => { this.textObj = text }} id='textboxEle' mode='Inline' type='Text' value='Andrew' model={this.textModel} popupSettings={this.popupSettings} >
+                                        </InPlaceEditorComponent>
+                                    </td>
                                 </tr>
-                            </thead>
-                            <tr>
-                                <td>
-                                    <label className="control-label" style={{ textAlign: 'left', fontSize: '14px', fontWeight: 400 }}>
-                                        TextBox </label>
-                                </td>
-                                <td>
-                                    <InPlaceEditorComponent ref={(text) => { this.textObj = text }} id='textboxEle' mode='Inline' type='Text' value='Andrew' model={this.textModel} popupSettings={this.popupSettings} >
-                                    </InPlaceEditorComponent>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <label className="control-label" style={{ textAlign: 'left', fontSize: '14px', fontWeight: 400 }}>
-                                        NumericTextBox </label>
-                                </td>
-                                <td>
-                                    <InPlaceEditorComponent ref={(numeric) => { this.numericObj = numeric }} id='numericTextBoxEle' mode='Inline' type='Numeric' value='$100.00' model={this.numericModel}  >
-                                    </InPlaceEditorComponent>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <label className="control-label" style={{ textAlign: 'left', fontSize: '14px', fontWeight: 400 }}>
-                                        MaskedTextBox </label>
-                                </td>
-                                <td>
-                                    <InPlaceEditorComponent ref={(mask) => { this.maskObj = mask }} id='maskedTextBoxEle' mode='Inline' type='Mask' value='012-345-6789' model={this.maskModel}  >
-                                    </InPlaceEditorComponent>
-                                </td>
-                            </tr>
+                                <tr>
+                                    <td>
+                                        <label className="control-label" style={{ textAlign: 'left', fontSize: '14px', fontWeight: 400 }}>
+                                            NumericTextBox </label>
+                                    </td>
+                                    <td>
+                                        <InPlaceEditorComponent ref={(numeric) => { this.numericObj = numeric }} id='numericTextBoxEle' mode='Inline' type='Numeric' value='$100.00' model={this.numericModel}  >
+                                        </InPlaceEditorComponent>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label className="control-label" style={{ textAlign: 'left', fontSize: '14px', fontWeight: 400 }}>
+                                            MaskedTextBox </label>
+                                    </td>
+                                    <td>
+                                        <InPlaceEditorComponent ref={(mask) => { this.maskObj = mask }} id='maskedTextBoxEle' mode='Inline' type='Mask' value='012-345-6789' model={this.maskModel}  >
+                                        </InPlaceEditorComponent>
+                                    </td>
+                                </tr>
+                            </tbody>
                         </table>
                     </div>
                 </div>
@@ -217,18 +219,16 @@ export class Default extends SampleBase<{}, {}> {
                         <code>In-place Editor</code> modes can be switched by selecting the appropriate values provided in a drop-down.
                         The applicable editor positions are as follows:
                     </p>
-                    <p>
-                        <ul>
-                            <li>
-                                <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/inplace-editor/#mode">
-                                    Inline</a>
-                            </li>
-                            <li>
-                                <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/inplace-editor/#mode">
-                                    Pop-up</a>
-                            </li>
-                        </ul>
-                    </p>
+                    <ul>
+                        <li>
+                            <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/inplace-editor/#mode">
+                                Inline</a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/inplace-editor/#mode">
+                                Pop-up</a>
+                        </li>
+                    </ul>
                     <p>
                         The edit on modes of In-place editor can be switched by selecting the appropriate values provided in a
                         drop-down. The applicable modes are as follows:

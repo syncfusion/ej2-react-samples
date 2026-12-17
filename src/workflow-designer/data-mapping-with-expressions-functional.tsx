@@ -1,0 +1,42 @@
+import * as React from 'react';
+import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-designer';
+import { dataMappingWorkflow } from './data-source';
+import { updateSampleSection } from '../common/sample-base';
+import './workflow-sample-layout.css';
+
+/**
+ * Data Mapping with Expressions workflow designer sample
+ */
+function DataMappingWithExpressions() {
+    const workflowInstance = React.useRef<WorkflowDesignerComponent>(null);
+
+    function onCreated(): void {
+        workflowInstance.current!.loadWorkflow(dataMappingWorkflow());
+    }
+
+    React.useEffect(() => {
+        onCreated();
+        updateSampleSection();
+    }, []);
+
+    return (
+        <div className='control-pane'>
+            <div className='col-lg-12 control-section'>
+                <WorkflowDesignerComponent
+                    style={{ border: "1px solid #e5e7eb" }}
+                    ref={workflowInstance}
+                    id='workflow'
+                    height='700px'
+                />
+            </div>
+            <div id="action-description">
+                <p>This sample demonstrates how to pass data between steps with expressions in the React Workflow Designer. Products from a catalog API are filtered, sorted and priced into an order total.</p>
+            </div>
+            <div id="description">
+                <p>Expressions access data produced by earlier workflow steps. Use <code>{`{{$.nodes["stepId"].response}}`}</code> for the output of any earlier step, including the trigger, and <code>{'{{$.loop.currentItem}}'}</code> for the current loop item. The variable picker in the Properties panel inserts these expressions automatically.</p>
+                <p>Select <strong>Execute</strong> to run the workflow. The <strong>API Request</strong> step retrieves the products, <strong>Filter</strong> keeps the top-rated products, <strong>Sort</strong> arranges them by price, <strong>Loop</strong> then processes each product, and the <strong>Formatter</strong> step displays the details of the current product. Two <strong>Set Variable</strong> steps calculate the subtotal and the total with tax. Finally, the <strong>Formatter</strong> step displays the total price of the products. Select any step, open the <strong>Properties</strong> panel, and use the variable picker to insert data from earlier steps.</p>
+            </div>
+        </div>
+    );
+}
+export default DataMappingWithExpressions;

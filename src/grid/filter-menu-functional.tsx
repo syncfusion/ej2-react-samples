@@ -60,7 +60,7 @@ function FilterMenu() {
                     <div style={{ padding: '14px', display: 'inline-block' }}>
                         <DropDownListComponent id="ddlelement" dataSource={filterType} fields={fields} change={onChange.bind(this)} index={0} popupHeight="150px" width="200px" />
                     </div>
-                    <div style={{ display: 'flex', gap: '6px' }}>
+                    <div style={{ display: 'flex', gap: '15px' }}>
                         <CheckBoxComponent ref={checkBox => checkBoxInstance = checkBox} label='Enable OnDemand ' labelPosition='Before' disabled={true} change={checkboxOnChange.bind(this)}></CheckBoxComponent> 
                         <CheckBoxComponent ref={checkBox => immediateCheckBoxInstance = checkBox} label='Enable Immediate Filter ' labelPosition='Before' disabled={true} change={immediateCheckboxOnChange.bind(this)}></CheckBoxComponent>
                     </div>
@@ -71,6 +71,8 @@ function FilterMenu() {
                         <ColumnDirective field='EmployeeID' headerText='Employee ID' width='120' textAlign='Right'></ColumnDirective>
                         <ColumnDirective field='Employees' headerText='Employee Name' width='150'></ColumnDirective>
                         <ColumnDirective field='Designation' headerText='Designation' width='130' textAlign='Right' />
+                        <ColumnDirective field="JoinedDate" headerText="Joined Date" width="130" textAlign="Right" format="yMd" filter={{ dateRanges: { enablePresets: true } }} />
+                        <ColumnDirective field="ContractDate" headerText="Contract Date" width="130" textAlign="Right" format="yMd" filter={{ dateRanges: { enablePresets: true } }} />
                         <ColumnDirective field='CurrentSalary' headerText='CurrentSalary' width='120' format='C2' textAlign='Right'/>
                     </ColumnsDirective>
                     <Inject services={[Filter, Page, Sort]} />
@@ -78,14 +80,14 @@ function FilterMenu() {
             </div>
             <div id="action-description">
                 <p>
-                    This sample demonstrates the filtering capabilities of the Grid using multiple filter types. It shows how users can interact with different filtering options to refine and view data efficiently.
+                    This sample demonstrates the filtering capabilities of the Data Grid using multiple filter types. It shows how users can interact with different filtering options to refine and view data efficiently.
                 </p>
             </div>
 
             <div id='description'>
                 The filtering feature allows users to display only the matching records based on filter criteria. To enable filtering, set the <code><a target="_blank" className="code"
                     href="https://ej2.syncfusion.com/react/documentation/api/grid#allowfiltering">allowFiltering</a></code> property to <code>true</code>.
-                The Grid supports the following filter types:
+                The Data Grid supports the following filter types:
                 <ul>
                     <li><code><a target="_blank" className="code"
                         href="https://ej2.syncfusion.com/react/documentation/grid/filtering/filter-menu">Menu</a></code></li>
@@ -97,7 +99,7 @@ function FilterMenu() {
                 <p>
                     These can be configured using the <code><a target="_blank" className="code"
                         href="https://ej2.syncfusion.com/react/documentation/api/grid/filterSettings/#type">filterSettings.type</a></code> property. In this sample, the Menu filter is enabled by default, and you can switch to "CheckBox" or "Excel" filters using the dropdown.
-                    When using "CheckBox" or "Excel" filters, the Grid provides two enhancements:
+                    When using "CheckBox" or "Excel" filters, the Data Grid provides two enhancements:
                 </p>
                 <ul>
                     <li><strong>On-demand loading (Performance)</strong> loads data only when needed, improving speed and efficiency with large datasets. This can be enabled by setting <code><a target="_blank" className="code"
@@ -106,10 +108,26 @@ function FilterMenu() {
                         href="https://ej2.syncfusion.com/react/documentation/api/grid/filterSettings/#mode">filterSettings.mode</a></code> property to <code>Immediate</code>.</li>
                 </ul>
                 <p>
+                    The "Joined Date" and "Contract Date" columns are configured with date range filtering and
+                    support the <code>Between</code> operator. Preset date ranges are enabled to help users quickly filter records using
+                    commonly used date selections. The date range filter supports different <code>presetMode</code> options:
+                </p>
+
+                <ul>
+                    <li><strong>Default</strong> - Displays the built-in preset date ranges.</li>
+                    <li><strong>Custom</strong> - Displays custom preset date ranges.</li>
+                    <li><strong>Both</strong> - Displays both built-in and custom preset date ranges.</li>
+                </ul>
+
+                <p>
+                    In this sample, the <code>Default</code> preset mode is used for the "Joined Date" and "Contract Date" columns,
+                    allowing users to quickly filter records using predefined date ranges.
+                </p>
+                <p>
                     <strong>Injecting Module:</strong>
                 </p>
                 <p>
-                    Features of the Grid component are organized into individual, feature-specific modules. To use filtering functionality, inject the required modules <code>Filter</code> into the <code>services</code>.
+                    Features of the Data Grid component are organized into individual, feature-specific modules. To use filtering functionality, inject the required modules <code>Filter</code> into the <code>services</code>.
                 </p>
                 <p>
                     More information on the filter configuration can be found in the

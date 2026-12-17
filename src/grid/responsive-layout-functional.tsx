@@ -7,7 +7,7 @@ import { createSalesDataSource, salesDataSource } from './data';
 import { updateSampleSection } from '../common/sample-base';
 
 // custom code end
-function Responsive() {
+function ResponsiveLayout() {
   React.useEffect(() => {
     updateSampleSection();
   }, [])
@@ -212,4 +212,4 @@ function Responsive() {
       </div>
   )
 }
-export default Responsive;
+export default ResponsiveLayout;

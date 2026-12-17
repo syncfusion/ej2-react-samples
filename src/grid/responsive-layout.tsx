@@ -2,7 +2,6 @@ import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import { GridComponent, ColumnsDirective, ColumnDirective, Inject, Filter, Sort, Edit, Toolbar, InfiniteScroll, ColumnChooser } from '@syncfusion/ej2-react-grids';
 import { CheckBoxComponent, ChangeEventArgs } from '@syncfusion/ej2-react-buttons';
-import { Browser } from "@syncfusion/ej2-base";
 import { createSalesDataSource, salesDataSource } from './data';
 import { SampleBase } from '../common/sample-base';
 
@@ -108,6 +107,13 @@ export class ResponsiveLayout extends SampleBase<{}, ResponsiveLayoutState> {
   public productNameRules: Object = { required: true, number: true };
   public priceRules: Object = { required: true, number: true };
   public filterOptions: any = { type: 'CheckBox', enableInfiniteScrolling: true};
+  constructor(props) {
+    super(props);
+    this.state = {
+        isMobileLayout: false,
+        salesData: []
+    };
+  }
   public onChange(e: ChangeEventArgs): void {
     this.setState({
       isMobileLayout: e.checked as boolean

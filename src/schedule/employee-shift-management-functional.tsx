@@ -257,12 +257,6 @@ const EmployeeShiftManagement = () => {
     if (!eventsData || !appointmnet) {
       return;
     }
-    const tooltipData = tooltipRootsMapRef.current.get(appointmnet);
-    if (tooltipData) {
-      tooltipData.root.unmount();
-      tooltipData.container.remove();
-      tooltipRootsMapRef.current.delete(appointmnet);
-    }
     const eventDetails: Record<string, any> = scheduleRef.current!.getEventDetails(appointmnet);
     if (!eventDetails) {
       return;

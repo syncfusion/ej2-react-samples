@@ -189,10 +189,9 @@ const ShowHideColumn = () => {
                           resize: "none",
                           height: "65px",
                           width: "100%",
-                          backgroundColor: "#fff",
                           padding: "6px",
                         }}
-                        className="form-control"
+                        className="e-input"
                       ></textarea>
                     </div>
                   </td>

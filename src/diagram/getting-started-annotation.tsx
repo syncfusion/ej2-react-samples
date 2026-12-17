@@ -256,6 +256,14 @@ export class GettingStartedAnnotation extends SampleBase<{}, {}> {
             height={"565px"}
             nodes={nodes}
             connectors={connectors}
+            created={() => {
+              (this as any).diagramCreated = true;
+            }}
+            load={() => {
+              if ((this as any).diagramCreated) {
+                diagramInstance.fitToPage();
+              }
+            }}
             selectionChange={(arg: ISelectionChangeEventArgs) => {
               if (arg.state === "Changed") {
                 let selectedElement: HTMLCollection = document.getElementsByClassName(

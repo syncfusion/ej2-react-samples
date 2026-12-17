@@ -79,7 +79,7 @@ function DOMVirtualGrid() {
           enableVirtualization={true}
           enableDomVirtualization={true}
           pageSettings={{ pageSize: 100 }}
-          domVirtualizationSettings={{ rowBuffer: 10 }}
+          domVirtualizationSettings={{ rowBuffer: 10, columnBuffer: 5, virtualDomType: 'Both' }}
           clipMode='EllipsisWithTooltip'
           allowSorting={true}
           allowFiltering={true}
@@ -94,29 +94,44 @@ function DOMVirtualGrid() {
             <ColumnDirective field='CurrentSalary' headerText='Current Salary' width='160' format='C2' textAlign='Right'></ColumnDirective>
             <ColumnDirective field='Location' headerText='Location' width='160'></ColumnDirective>
             <ColumnDirective field='Address' headerText='Address' width='240'></ColumnDirective>
+            <ColumnDirective field='Department' headerText='Department' width='160'></ColumnDirective>
+            <ColumnDirective field='Phone' headerText='Phone' width='150'></ColumnDirective>
+            <ColumnDirective field='Experience' headerText='Experience' textAlign='Right' width='130'></ColumnDirective>
+            <ColumnDirective field='Project' headerText='Project' width='180'></ColumnDirective>
+            <ColumnDirective field='Manager' headerText='Manager' width='170'></ColumnDirective>
+            <ColumnDirective field='Team' headerText='Team' width='150'></ColumnDirective>
+            <ColumnDirective field='Shift' headerText='Shift' width='130'></ColumnDirective>
+            <ColumnDirective field='WorkMode' headerText='Work Mode' width='140'></ColumnDirective>
+            <ColumnDirective field='Bonus' headerText='Bonus' format='C2' textAlign='Right' width='140'></ColumnDirective>
+            <ColumnDirective field='PerformanceScore' headerText='Performance' textAlign='Right' width='170'></ColumnDirective>
+            <ColumnDirective field='Skills' headerText='Skills' width='200'></ColumnDirective>
+            <ColumnDirective field='Certification' headerText='Certification' width='180'></ColumnDirective>
+            <ColumnDirective field='Language' headerText='Language' width='140'></ColumnDirective>
+            <ColumnDirective field='CountryCode' headerText='Country Code' width='140'></ColumnDirective>
+            <ColumnDirective field='PostalCode' headerText='Postal Code' width='140'></ColumnDirective>
+            <ColumnDirective field='City' headerText='City' width='150'></ColumnDirective>
+            <ColumnDirective field='State' headerText='State' width='150'></ColumnDirective>
+            <ColumnDirective field='EmploymentType' headerText='Employee Type' width='160'></ColumnDirective>
           </ColumnsDirective>
 
           <Inject services={[Sort, Filter, Selection, VirtualScroll, DomVirtualization]} />
         </GridComponent>
       </div>
       <div id="action-description">
-        <p>This demo showcases the DOM Virtualization feature in the Grid, enabling efficient handling of large datasets. Instead of rendering all records at once, the Grid intelligently displays only the rows visible within the viewport, ensuring smooth scrolling and responsive performance.</p>
+        <p>This demo showcases the DOM Virtualization feature in the Data Grid, enabling efficient handling of large datasets with many columns. Instead of rendering all rows and columns at once, the Data Grid displays only the rows and columns visible within the viewport, ensuring smooth scrolling and responsive performance.</p>
       </div>
       <div id='description'>
         <p>
-          DOM virtualization is a performance optimization feature that renders only the visible rows within the Grid viewport instead of rendering the entire dataset. This significantly improves performance when working with large volumes of data.
+          DOM virtualization renders only visible rows and columns, adding or removing them during vertical or horizontal scrolling. The <code>rowBuffer</code> and <code>columnBuffer</code> settings control how many extra rows and columns are rendered beyond the viewport, reducing DOM size and improving performance for large datasets.
         </p>
         <p>
-          With this feature enabled, the Grid calculates the content height and renders only the necessary <code>tr</code> elements required for the visible portion of the Grid. As the user scrolls, previously rendered rows are replaced with newly required rows, ensuring that only a minimal number of DOM elements are maintained at any time. This behavior improves both rendering speed and memory usage, making the Grid highly efficient for large datasets.
-        </p>
-        <p>
-          DOM virtualization can be enabled by setting the <code>enableDomVirtualization</code> property to <code>true</code>. In this demo, the Grid is loaded with "100k" records using both DOM virtualization and row virtualization features. Row virtualization is enabled using the <code>enableVirtualization</code> property.
+          Enable DOM virtualization with <code>enableDomVirtualization</code> and choose rows, columns, or <code>Both</code> using <code>virtualDomType</code> in <code>domVirtualizationSettings</code>. This demo virtualizes both dimensions across 100,000 records and 25 columns, with row virtualization enabled through <code>enableVirtualization</code>.
         </p>
         <p>
           <strong>Injecting Module:</strong>
         </p>
         <p>
-          Features of the Grid component are organized into individual, feature-specific modules. To use DOM virtualization, inject the required modules <code>DomVirtualization</code> into the <code>services</code>.
+          Features of the Data Grid component are organized into individual, feature-specific modules. To use DOM virtualization, inject the required modules <code>DomVirtualization</code> into the <code>services</code>.
         </p>
         <p>
           More information on DOM virtualization can be found in this

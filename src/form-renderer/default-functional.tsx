@@ -15,6 +15,9 @@ const SAMPLE_CSS = `
     #form-renderer-panel .property-panel-section {
         padding-left: 0px !important;
     }
+    .e-form-renderer .form-title h1 {
+        font-size: 36px;
+    }
     `;
 
 const Default = () => {

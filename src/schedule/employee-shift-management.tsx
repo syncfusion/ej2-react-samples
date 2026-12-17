@@ -290,12 +290,6 @@ export class EmployeeShiftManagement extends SampleBase<{}, EmployeeShiftManagem
     if (!eventsData || !appointmnet) {
       return;
     }
-    const tooltipData = this.tooltipRootsMapRef.current?.get(appointmnet);
-    if (tooltipData) {
-      tooltipData.root.unmount();
-      tooltipData.container.remove();
-      this.tooltipRootsMapRef.current?.delete(appointmnet);
-    }
     const eventDetails: Record<string, any> = this.scheduleRef.getEventDetails(appointmnet);
     if (!eventDetails) {
       return;

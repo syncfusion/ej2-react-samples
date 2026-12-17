@@ -20,7 +20,7 @@ export const BlockEditorSampleOrder: Object = [
       'description':'This demo covers important API pasteSettings of the JS Block Editor includes deniedTags, allowedStyles, keepFormat and plainText .',
       'order': '01',
       'category': 'Block Editor',
-      'api': '{ "BlockEditorComponent": [ "blocks", "pasteSettings" ] }',
+      'api':'{ "BlockEditorComponent": [ "blocks", "pasteSettings" ] }',
       'sourceFiles': [
         { 'displayName': 'paste-settings.tsx', 'path':'src/block-editor/pasteSettings.tsx' },
         { 'displayName': 'paste-settings.jsx', 'path':'src/block-editor/pasteSettings.jsx' },

@@ -5,6 +5,7 @@ import {
     ColumnDirective,
     Inject,
     DomVirtualization,
+    Filter,
     Sort
 } from '@syncfusion/ej2-react-treegrid';
 
@@ -257,6 +258,8 @@ case 'India':
                 enableDomVirtualization={true}
                 domVirtualizationSettings={{ rowBuffer: 20 }}
                 pageSettings={{ pageSize: 100 }}
+                allowFiltering={true}
+                filterSettings={{ type: 'CheckBox' }}
                 allowSorting={true}
                 enableVirtualization={true}
                 height="400"
@@ -322,7 +325,7 @@ case 'India':
 
                 </ColumnsDirective>
 
-                <Inject services={[DomVirtualization, Sort]} />
+                <Inject services={[DomVirtualization, Filter, Sort]} />
 
             </TreeGridComponent>
             

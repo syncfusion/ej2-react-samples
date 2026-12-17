@@ -3,8 +3,8 @@ import * as React from 'react';
 import { useEffect, useRef } from 'react';
 import { updateSampleSection } from '../common/sample-base';
 import './ai-default.css';
-import { AIAssistViewComponent, PromptModel, PromptRequestEventArgs, ToolbarSettingsModel } from '@syncfusion/ej2-react-interactive-chat';
-import { getAIResponse } from '../common/ai-service';
+import { AIAssistViewComponent, PromptModel, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import * as data from './promptResponseData.json';
 
 const Default = () => {
@@ -22,23 +22,10 @@ const Default = () => {
 
     const suggestion: string[] = data["defaultSuggestions"];
 
-    const toolbarItemClicked = (args) => {
-        if (args.item.iconCss === 'e-icons e-refresh') {
-            assistInstance.current.prompts = [];
-            assistInstance.current.promptSuggestions = suggestion;
-            stopResponse();
-        }
-    };
-
-    const assistViewToolbarSettings: ToolbarSettingsModel = {
-        items: [{ iconCss: 'e-icons e-refresh', align: 'Right' }],
-        itemClicked: toolbarItemClicked
-    };
-
     const bannerTemplate: string = `<div class="banner-content">
         <div class="e-icons e-assistview-icon"></div>
         <h3>AI Assistance</h3>
-        <i>To get started, provide input or choose a suggestion.</i>
+        <p>To get started, provide input or choose a suggestion.</p>
     </div>`;
 
     const assistInstance = useRef<AIAssistViewComponent>(null);
@@ -46,8 +33,11 @@ const Default = () => {
     const promptRequest = async (args: PromptRequestEventArgs) => {
         abortControllerRef.current = new AbortController();
         const foundPrompt = prompts.find((promptObj) => promptObj.prompt === args.prompt);
-        const response = await getAIResponse(args as any, abortControllerRef.current);
-        assistInstance.current.addPromptResponse(response as string);
+        const result = await getOpenAIModelAssistview(args as any, abortControllerRef.current);
+        if (!result) {
+            return;
+        }
+        assistInstance.current.addPromptResponse(result.response);
         assistInstance.current.promptSuggestions = (foundPrompt?.suggestions as string[]) || suggestion;
     };
     const stopResponse = () => {
@@ -59,16 +49,22 @@ const Default = () => {
         <div className='control-pane'>
             <div className="control-section">
                 <div className="default-aiassistview">
-                    <AIAssistViewComponent id="aiAssistView" promptSuggestions={suggestion} toolbarSettings={assistViewToolbarSettings} enableStreaming={true} promptRequest={promptRequest} stopRespondingClick={stopResponse} ref={assistInstance} bannerTemplate={bannerTemplate}></AIAssistViewComponent>
+                    <AIAssistViewComponent conversationStorage="Memory" id="aiAssistView" promptSuggestions={suggestion} promptRequest={promptRequest} stopRespondingClick={stopResponse} ref={assistInstance} bannerTemplate={bannerTemplate} showConversationHistory={true}></AIAssistViewComponent>
                 </div>
             </div>
 
             <div id="action-description">
-                <p>This sample demonstrates the default functionalities of the AI AssistView component. The AI AssistView creates an interface through which users can interact with AI-driven suggestions and prompts.</p>
+                <p>This sample demonstrates the default AI AssistView. Type a prompt or choose a suggestion, watch the answer stream in, and stop the response while it is generating.</p>
             </div>
             <div id="description">
-                <p>In this example, the  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner content, and  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds custom toolbar items like a right-aligned <code>Refresh</code> button. The  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> provides AI prompt suggestions, and  <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles prompt requests when triggered.</p>
-            </div>
+                <p>In this example, the sample demonstrates the following:</p>
+                <ul>
+                <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner shown before the first prompt.</li>
+                <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> lists suggested prompts, and <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles the selected or typed prompt.</li>
+                <li><code>enableStreaming</code> streams the answer through <code>addPromptResponse</code>. <code>stopRespondingClick</code> aborts the request.</li>
+                <li><code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the current session.</li>
+                </ul>
+                        </div>
         </div>
     );
 }

@@ -339,7 +339,7 @@ export class Code39 extends SampleBase<{}, {}> {
         </div>
         <div id="description">
           <p>
-          This sample shows how to create the Code 39 self-checking symbology type barcode image. The <code>type</code> property can be used to set the barcode type as <code>Code32</code>.
+          This sample shows how to create the Code 39 self-checking symbology type barcode image. The <code>type</code> property can be used to set the barcode type as <code>Code39</code>.
           </p>
 
           <br />

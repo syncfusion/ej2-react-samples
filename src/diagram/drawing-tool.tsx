@@ -331,7 +331,8 @@ export class DrawingTools extends SampleBase<{}, {}> {
                 id="text"
                 style={{
                   backgroundImage:
-                    "url('src/diagram/Images/drawingTool/DrawingTool_9.png')"
+                    "url('src/diagram/Images/drawingTool/DrawingTool_9.png')",
+                  marginRight: "3px"
                 }}
               />
             </div>

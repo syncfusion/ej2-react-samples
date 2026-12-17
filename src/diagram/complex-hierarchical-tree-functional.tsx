@@ -76,6 +76,7 @@ let diagramInstance: DiagramComponent;
 let propertyPanelInstance: HTMLElement;
 
 function ComplexHierarchicalModel() {
+    const [diagramCreated, setCreated] = React.useState(false);
     React.useEffect(() => {
         updateSampleSection();
         rendereComplete();
@@ -210,6 +211,14 @@ function ComplexHierarchicalModel() {
                             DiagramTools.ZoomPan //Disables all interactions except zoom/pan
                         }
                         snapSettings={{ constraints: 0 }}
+                        created={() => {
+                            setCreated(true);
+                        }}
+                        load={() => {
+                            if (diagramCreated) {
+                                diagramInstance.fitToPage();
+                            }
+                        }}
                     >
                         <Inject services={[DataBinding, ComplexHierarchicalTree, LineDistribution]} />
                     </DiagramComponent>

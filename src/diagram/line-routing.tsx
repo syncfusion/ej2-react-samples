@@ -151,6 +151,14 @@ export class LineRoutingSample extends SampleBase<{}, {}> {
               connectors={connectors}
               getConnectorDefaults={getConnectorDefaults}
               getNodeDefaults={getNodeDefaults}
+              created={() => {
+                (this as any).diagramCreated = true;
+              }}
+              load={() => {
+                if ((this as any).diagramCreated) {
+                  diagramInstance.fitToPage();
+                }
+              }}
             >
               <Inject services={[LineRouting, ConnectorBridging]} />
             </DiagramComponent>

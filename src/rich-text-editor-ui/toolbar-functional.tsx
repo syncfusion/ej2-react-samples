@@ -1,6 +1,6 @@
 import * as React from 'react';
 import './toolbar.css';
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-react-richtexteditor-ui';
+import { RichTextEditorUIComponent, basicExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, clearFormatExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, checklistExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { DropDownListComponent, ChangeEventArgs } from '@syncfusion/ej2-react-dropdowns';
 import {
     CheckBoxComponent,
@@ -35,7 +35,7 @@ function ToolbarConfiguration() {
         'Formats', 'Alignment', '|',
         'Table', 'Image', 'Link', '|',
         'FontName', 'FontSize', '|',
-        'NumberFormatList', 'BulletFormatList', '|',
+        'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
         'Subscript', 'Superscript', '|',
         'ClearFormat'
     ];
@@ -80,6 +80,7 @@ function ToolbarConfiguration() {
                                 type: 'Expanded',
                                 position: 'Top'
                             }}
+                            extensions={[basicExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, clearFormatExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, checklistExtension]}
                         />
                     </div>
                 </div>

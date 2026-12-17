@@ -173,6 +173,14 @@ export class HistoryManager extends SampleBase<{}, {}> {
                                 obj.annotations[0].style.color = '#717171';
                                 return obj;
                             }}
+                            created={() => {
+                                (this as any).diagramCreated = true;
+                            }}
+                            load={() => {
+                                if ((this as any).diagramCreated) {
+                                    diagramInstance.fitToPage();
+                                }
+                            }}
                         >
                             <Inject services={[UndoRedo]} />
                         </DiagramComponent>

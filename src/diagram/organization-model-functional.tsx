@@ -380,7 +380,7 @@ function OrganizationModel() {
                   id="righttoleft"
                   style={{
                     backgroundImage:
-                      "url('https://ej2.syncfusion.com/react/demos/src/diagram/Images/common-orientation/righttoleft.png')",
+                      "url('https://ej2.syncfusion.com/react/demos/src/diagram/Images/common-orientation/righttoleft.png')"
                   }}
                 />
               </div>

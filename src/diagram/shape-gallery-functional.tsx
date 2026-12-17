@@ -105,6 +105,7 @@ const allShapeModels: NodeModel[] = [
 let diagramInstance: DiagramComponent;
 
 function ShapeGallery() {
+    const [diagramCreated, setCreated] = React.useState(false);
     React.useEffect(() => {
         updateSampleSection();
         rendereComplete();
@@ -193,6 +194,14 @@ function ShapeGallery() {
                         //Defines the default node and connector properties.
                         getNodeDefaults={(obj: Node, diagram: Diagram) => {
                             return obj;
+                        }}
+                        created={() => {
+                            setCreated(true);
+                        }}
+                        load={() => {
+                            if (diagramCreated) {
+                                diagramInstance.fitToPage();
+                            }
                         }}
                     >
                         <Inject services={[DataBinding, BpmnDiagrams]} />

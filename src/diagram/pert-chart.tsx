@@ -127,6 +127,14 @@ export class PertChart extends SampleBase<{}, {}> {
                 return getNodeTemplate(node);
               }}
               tool={DiagramTools.ZoomPan}
+              created={() => {
+                (this as any).diagramCreated = true;
+              }}
+              load={() => {
+                if ((this as any).diagramCreated) {
+                  diagramInstance.fitToPage();
+                }
+              }}
             >
               <Inject
                 services={[

@@ -246,11 +246,7 @@ color:white;
     border: unset;
 }
 
-.fluent2-highcontrast .sf-axe-msg.e-message {
-    background-color: #1C1B1F;
-    border: 2px solid #FFFFFF;
-}
 
-.sdk-wrapper {
+.fluent2-highcontrast .sdk-wrapper {
     background:none;
 }

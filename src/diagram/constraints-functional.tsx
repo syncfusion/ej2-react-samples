@@ -290,6 +290,7 @@ let handles:UserHandleModel[]  = [
   ];
 
 function ConstraintsSample() {
+  const [diagramCreated, setCreated] = React.useState(false);
    // React useEffect hook to run once on component mount
   React.useEffect(() => {
     updateSampleSection();
@@ -469,7 +470,13 @@ function ConstraintsSample() {
           getNodeDefaults={getNodeDefaults}
           getConnectorDefaults={getConnectorDefaults}
           getCustomTool={getTool}
+          load={() => {
+            if (diagramCreated) {
+              diagramInstance.fitToPage();
+            }
+          }}
           created={() => {
+            setCreated(true);
             for (let i = 0; i < diagramInstance.connectors.length; i++) {
               if (diagramInstance.connectors[i].id === 'endThumb') {
                 diagramInstance.connectors[i].constraints =

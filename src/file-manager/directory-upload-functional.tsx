@@ -86,6 +86,7 @@ const DirectoryUpload = () => {
                     <li> NodeJS provider</li>
                     <li> Azure provider</li>
                     <li> Amazon S3 provider</li>
+                    <li> OneDrive provider</li>
                 </ul>
                 <p>
                     <b>Note: </b>File Manager's upload functionality is restricted in the online demos for security reasons. If you need to test upload functionality, please install 

@@ -1,13 +1,156 @@
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
-import { AIAssistViewComponent, PromptRequestEventArgs, ToolbarItemClickedEventArgs, ToolbarSettingsModel } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent } from '@syncfusion/ej2-react-interactive-chat';
 import { updateSampleSection } from '../common/sample-base';
-import { Browser } from '@syncfusion/ej2/base';
-import { ChartComponent, SeriesCollectionDirective, SeriesDirective, Inject as ChartInject, LineSeries, DateTime, Legend, Tooltip, Category, StackingColumnSeries, Selection, Highlight } from '@syncfusion/ej2-react-charts';
-import { GridComponent, ColumnsDirective, ColumnDirective, Page, Inject } from '@syncfusion/ej2-react-grids';
 import * as data from './promptResponseData.json';
-import { getAIResponse } from '../common/ai-service';
 import './ai-generative-ui.css';
+import { getOpenAIModelAssistview } from '../common/ai-service';
+import { Chart, LineSeries, ColumnSeries, BarSeries, AreaSeries, SplineSeries, ScatterSeries, Category, Legend, Tooltip, Selection, Highlight } from '@syncfusion/ej2-charts';
+import { Grid, Page } from '@syncfusion/ej2-grids';
+
+Chart.Inject(LineSeries, ColumnSeries, BarSeries, AreaSeries, SplineSeries, ScatterSeries, Category, Legend, Tooltip, Selection, Highlight);
+Grid.Inject(Page);
+
+/*
+ * AI AssistView re-parses the markup a uiTemplate produces, so a component rendered inside the template would lose its DOM.
+ * The templates emit a host element (data-ui-type / data-ui-id) and the chart or grid is created on it afterwards.
+ */
+const uiData: { [id: string]: any } = {};
+
+function setUiData(uiId: string, data: any): void {
+  uiData[uiId] = data;
+}
+
+const chartToolTemplate: string = '<div class="chartContainer" data-ui-type="chart-tool" data-ui-id="${part.uiId}"></div>';
+const gridToolTemplate: string = '<div class="gridContainer" data-ui-type="grid-tool" data-ui-id="${part.uiId}"></div>';
+const weatherCardTemplate: string = `<div tabindex="0" class="e-card" id="weather_card" role="button">
+  <div class="e-card-header">
+    <div class="e-card-header-caption">
+      <div class="e-card-header-title">\${data.location}</div>
+      <div class="e-card-sub-title">\${data.condition}</div>
+    </div>
+  </div>
+  <div class="e-card-header weather_report">
+    <div class="e-card-header-image"></div>
+    <div class="e-card-header-caption">
+      <div class="e-card-header-title">\${data.temperature}</div>
+      <div class="e-card-sub-title">Humidity: \${data.humidity}</div>
+      <div class="e-card-sub-title">Wind: \${data.windSpeed}</div>
+    </div>
+  </div>
+</div>`;
+
+const weatherCardDefaults: any = {
+  location: 'Unknown Location',
+  temperature: '--',
+  condition: '--',
+  humidity: '--',
+  windSpeed: '--'
+};
+
+function mountGenerativeChart(host: HTMLElement, args: any): void {
+  let chartType: string = args.chartType || args.type || 'Line';
+  if (chartType === 'Pie' || chartType === 'Doughnut') {
+    chartType = 'Line';
+  }
+  const xField: string = args.xField || args.xName;
+  const yField: string = args.yField || args.yName;
+  new Chart({
+    title: args.title || '',
+    primaryXAxis: { valueType: 'Category', title: args.xAxisTitle || xField, labelIntersectAction: 'Rotate45' },
+    primaryYAxis: { title: args.yAxisTitle || yField },
+    tooltip: { enable: args.enableTooltip !== false },
+    legendSettings: { visible: args.enableLegend !== false },
+    series: [{
+      type: chartType as any,
+      dataSource: args.dataSource || args.data || [],
+      xName: xField,
+      yName: yField,
+      marker: { visible: true }
+    }]
+  }, host);
+}
+
+function mountGrid(host: HTMLElement, args: any): void {
+  const rows: any[] = args.data || args.dataSource || args.gridData || [];
+  const columns = args.columns || (rows.length ? Object.keys(rows[0]).map((field: string) => ({
+    field: field,
+    headerText: field,
+    width: 150
+  })) : []);
+  new Grid({
+    dataSource: rows,
+    columns: columns,
+    allowPaging: false,
+    pageSettings: { pageSize: 8 },
+    width: 'fit-content'
+  }, host);
+}
+
+const mounters: { [type: string]: (host: HTMLElement, args: any) => void } = {
+  'chart-tool': mountGenerativeChart,
+  'grid-tool': mountGrid
+};
+
+function mountPending(root: HTMLElement): void {
+  const hosts = root.querySelectorAll('[data-ui-id]:not([data-rendered])');
+  for (let i = 0; i < hosts.length; i++) {
+    const host = hosts[i] as HTMLElement;
+    const mount = mounters[host.getAttribute('data-ui-type')];
+    if (!mount) { continue; }
+    host.setAttribute('data-rendered', 'true');
+    mount(host, uiData[host.getAttribute('data-ui-id')] || {});
+  }
+}
+
+export function watchUi(root: HTMLElement): void {
+  if (!root || (root as any).uiWatcher) { return; }
+  (root as any).uiWatcher = new MutationObserver(() => mountPending(root));
+  (root as any).uiWatcher.observe(root, { childList: true, subtree: true });
+  mountPending(root);
+}
+
+function showTools(view: any, blocks: any[]): void {
+  const tool = (blocks || []).filter((block: any) => block && block.blockType === 'tool')[0];
+  const state = view && view.runtime && view.runtime.getState && view.runtime.getState();
+  const threads = state && state.threads;
+  const thread = threads && (threads[state.activeThreadId] || threads[Object.keys(threads)[0]]);
+  if (!tool || !thread) {
+    return;
+  }
+  Object.keys(thread.messages || {}).forEach((id: string) => {
+    const node = thread.messages[id];
+    if (!node || node.role !== 'assistant') {
+      return;
+    }
+    node.parts = node.parts || [];
+    if (node.parts.some((part: any) => part.type === 'ui')) {
+      return;
+    }
+    const textIndex = node.parts.findIndex((part: any) => part.type === 'text');
+    const specData = tool.toolName === 'weather-card' ? Object.assign({}, weatherCardDefaults, tool.props || {}) : (tool.props || {});
+    setUiData(tool.toolName + '-' + id, specData);
+    node.parts.splice(textIndex < 0 ? node.parts.length : textIndex + 1, 0, {
+      type: 'ui',
+      uiId: tool.toolName + '-' + id,
+      status: 'submitted',
+      spec: {
+        type: tool.toolName,
+        title: (tool.props && tool.props.title) || tool.toolName,
+        data: specData
+      }
+    });
+  });
+  if (view.threadView && view.threadView.refresh) {
+    view.threadView.refresh();
+  }
+}
+
+const uiTemplates = {
+  'weather-card': weatherCardTemplate,
+  'chart-tool': chartToolTemplate,
+  'grid-tool': gridToolTemplate
+};
 
 const GenerativeUI = () => {
   useEffect(() => {
@@ -15,214 +158,38 @@ const GenerativeUI = () => {
   }, []);
 
   const generativeSuggestions: string[] = data["generativeSuggestions"];
-  const toolSystemPrompt: any = data["toolSystemPrompt"];
   const promptsData: any = data["promptsData"];
-  const currentChartConfig = useRef<any>({});
-  const currentGridConfig = useRef<any>({});
 
   const assistInstance = useRef<AIAssistViewComponent>(null);
   const abortControllerRef = useRef<AbortController | undefined>();
 
-  const toolbarItemClicked = (args: ToolbarItemClickedEventArgs) => {
-    if (args.item.iconCss === 'e-icons e-refresh') {
-      assistInstance.current.prompts = [];
-      assistInstance.current.promptSuggestions = generativeSuggestions;
-      stopResponse();
-    }
-  };
-
-  const assistViewToolbarSettings: ToolbarSettingsModel = {
-    items: [{ iconCss: 'e-icons e-refresh', align: 'Right' }],
-    itemClicked: toolbarItemClicked
-  };
-
   const bannerTemplate: string = `<div class="banner-content">
     <div class="e-icons e-assistview-icon"></div>
     <h3>AI Assistance Generative UI</h3>
-    <i>Render interactive tools such as weather cards, charts, data grids etc directly inside AI responses.</i>
+    <p>Render interactive tools such as weather cards, charts, data grids etc directly inside AI responses.</p>
   </div>`;
 
-  const processChartConfig = (args: any): void => {
-    const chartConfig = {
-      dataSource: args.dataSource || args.data || [],
-      xField: args.xField || args.xName,
-      yField: args.yField || args.yName,
-      chartType: args.chartType || args.type || 'Line',
-      title: args.title || '',
-      xAxisTitle: args.xAxisTitle,
-      yAxisTitle: args.yAxisTitle,
-      enableTooltip: args.enableTooltip,
-      enableLegend: args.enableLegend
-    };
-
-    if (chartConfig.chartType === 'Pie' || chartConfig.chartType === 'Doughnut') {
-      chartConfig.chartType = 'Line';
-    }
-
-    currentChartConfig.current = chartConfig;
-  };
-
-  const processGridConfig = (args: any): void => {
-    const data = args.data || [];
-    const gridConfig = {
-      data: data,
-      columns: args.columns || (
-        data.length
-          ? Object.keys(data[0]).map((field: string) => ({
-              field: field,
-              headerText: field,
-              width: 150
-            }))
-          : []
-      )
-    };
-
-    currentGridConfig.current = gridConfig;
-  };
-
-  const ChartTemplate = (args: any) => (
-    <ChartComponent
-      id="generativeChart"
-      primaryXAxis={{
-        valueType: 'Category',
-        title: currentChartConfig.current.xAxisTitle || currentChartConfig.current.xField,
-        labelIntersectAction: 'Rotate45',
-      }}
-      primaryYAxis={{
-        title: currentChartConfig.current.yAxisTitle || currentChartConfig.current.yField,
-      }}
-      tooltip={{
-        enable: currentChartConfig.current.enableTooltip !== false
-      }}
-      legendSettings={{
-        visible: currentChartConfig.current.enableLegend !== false
-      }}
-      title={currentChartConfig.current.title}
-    >
-      <ChartInject services={[LineSeries, DateTime, Legend, Tooltip, StackingColumnSeries, Category, Selection, Highlight]} />
-      <SeriesCollectionDirective>
-        <SeriesDirective
-          dataSource={currentChartConfig.current.dataSource}
-          xName={currentChartConfig.current.xField}
-          yName={currentChartConfig.current.yField}
-          type={currentChartConfig.current.chartType}
-          marker={{ visible: true }}
-        />
-      </SeriesCollectionDirective>
-    </ChartComponent>
-  );
-
-  const GridTemplate = (args: any) => (
-    <GridComponent
-      dataSource={currentGridConfig.current.data}
-      allowPaging={false}
-      pageSettings={{ pageSize: 8 }}
-      width="fit-content"
-    >
-      <ColumnsDirective>
-        {currentGridConfig.current.columns?.map((column: any, index: number) => (
-          <ColumnDirective
-            key={index}
-            field={column.field}
-            headerText={column.headerText}
-            width={column.width}
-            textAlign={column.textAlign}
-          />
-        ))}
-      </ColumnsDirective>
-      <Inject services={[Page]} />
-    </GridComponent>
-  );
-
-  const WeatherTemplate = (args: any): any => {
-    const defaults = {
-      location: 'Unknown Location',
-      temperature: '--',
-      condition: '--',
-      humidity: '--',
-      windSpeed: '--'
-    };
-
-    const data = Object.assign({}, defaults, args);
-
-    return (<div tabIndex={0} className="e-card" id="weather_card" role="button">
-      <div className="e-card-header">
-        <div className="e-card-header-caption">
-          <div className="e-card-header-title">{data.location}</div>
-          <div className="e-card-sub-title">{data.condition}</div>
-        </div>
-      </div>
-
-      <div className="e-card-header weather_report">
-        <div className="e-card-header-image"></div>
-
-        <div className="e-card-header-caption">
-          <div className="e-card-header-title">{data.temperature}</div>
-          <div className="e-card-sub-title">
-            Humidity: {data.humidity}
-          </div>
-          <div className="e-card-sub-title">
-            Wind: {data.windSpeed}
-          </div>
-        </div>
-      </div>
-    </div>);
-  };
-
-  const registerToolUIs = (): void => {
-    assistInstance.current.registerToolUI({
-      toolName: 'weather-card',
-      template: WeatherTemplate,
-    });
-
-    assistInstance.current.registerToolUI({
-      toolName: 'chart-tool',
-      template: ChartTemplate,
-      handler: (container: HTMLElement, args: any) => {
-        processChartConfig(args);
-      }
-    });
-
-    assistInstance.current.registerToolUI({
-      toolName: 'grid-tool',
-      template: GridTemplate,
-      handler: (container: HTMLElement, args: any) => {
-        processGridConfig(args);
-      }
-    });
-  };
-
   const onCreated = (): void => {
-    registerToolUIs();
-    assistInstance.current.prompts = promptsData;
+    if (assistInstance.current) { watchUi(assistInstance.current.element); }
+    if (promptsData && promptsData.length && assistInstance.current) {
+      showTools(assistInstance.current, promptsData[0].blocks || []);
+    }
   };
 
-  const promptRequest = async (args: PromptRequestEventArgs): Promise<void> => {
+  const promptRequest = async (args: any): Promise<void> => {
     abortControllerRef.current = new AbortController();
     try {
-      const aiArgs = {
-        prompt: args.prompt,
-        systemPrompt: toolSystemPrompt
-      };
-    
-      const reply = await getAIResponse(aiArgs, abortControllerRef.current);
-    
-      const jsonText =
-        reply.response ||
-        '{}';
-    
-      const aiData = JSON.parse(jsonText);
-    
-      assistInstance.current.addPromptResponse({
-        blocks: aiData.blocks || [{
-          blockType: 'text',
-          content: 'We could not reach the AI service; please try again later.'
-        }]
-      });
+      const aiArgs = { prompt: args.prompt, systemPrompt: data["toolSystemPrompt"] };
+      const reply = await getOpenAIModelAssistview(aiArgs, abortControllerRef.current);
+      if (!reply) {
+        return;
+      }
+      const aiData = JSON.parse(reply.response || '{}');
+      const blocks = aiData.blocks || [{ blockType: 'text', content: 'We could not reach the AI service; please try again later.' }];
+      assistInstance.current?.addPromptResponse({ blocks: blocks } as any);
+      showTools(assistInstance.current, blocks);
     } catch (error) {
-      assistInstance.current.addPromptResponse(
-        'We could not reach the AI service; please try again later.'
-      );
+      assistInstance.current?.addPromptResponse('We could not reach the AI service; please try again later.');
     }
   };
 
@@ -239,33 +206,29 @@ const GenerativeUI = () => {
           <AIAssistViewComponent
             id="aiAssistView"
             bannerTemplate={bannerTemplate}
-            promptSuggestionsHeader="Suggested Prompts"
+            prompts={promptsData}
             promptSuggestions={generativeSuggestions}
-            enableStreaming={true}
             showClearButton={true}
-            toolbarSettings={assistViewToolbarSettings}
             promptRequest={promptRequest}
+            uiTemplates={uiTemplates}
             stopRespondingClick={stopResponse}
             created={onCreated}
-            ref={assistInstance}
-          />
+            ref={assistInstance} showConversationHistory={true} />
         </div>
       </div>
 
       <div id="action-description">
-        <p>This sample demonstrates rendering interactive UI tools like weather cards, charts, and grids within AI responses for enhanced data visualization.</p>
+        <p>This sample demonstrates generative UI responses in AI AssistView. Ask for weather, a chart, or sales data and the answer renders a card, chart, or grid inside the conversation.</p>
       </div>
       <div id="description">
-        <p>This sample demonstrates registering custom UI tools like weather cards, charts, and grids in responses.</p>
-        <ul>
-          <li>The <code>addPromptResponse</code> method adds AI responses to the AIAssistView by accepting a blocks array that defines content structure. Tools are registered using <code>registerToolUI()</code>, which defines a template and handler function for rendering.</li>
-          <li>Tool registration - Three registered tools deliver rich content: <code>weather-card</code> for forecast displays, <code>chart-tool</code> for GDP growth visualization, and <code>sales-grid</code> for regional performance data.</li>
-          <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> - Customizes the initial banner content with icon and heading.</li>
-          <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> - Provides predefined prompts for weather forecasts, sales analysis, and economic trend data.</li>
-          <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> - Handles prompt execution and dynamically renders custom tools.</li>
-          <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#enablestreaming">enableStreaming</a> - Enables real-time response streaming with simulated delay.</li>
-        </ul>
-      </div>
+          <p>In this example, the sample demonstrates the following:</p>
+          <ul>
+          <li><code>uiTemplates</code> renders <code>weather-card</code>, <code>chart-tool</code>, and <code>grid-tool</code>. The template is selected by <code>UiSpec.type</code>.</li>
+          <li><code>addPromptResponse</code> adds the streamed answer. <code>enableStreaming</code> turns streaming on, and <code>stopRespondingClick</code> aborts the request.</li>
+          <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner. <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers weather, chart, and sales prompts.</li>
+          <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds a right-aligned Refresh button that clears the prompts.</li>
+          </ul>
+            </div>
     </div>
   );
 };

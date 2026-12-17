@@ -1,6 +1,6 @@
 import * as React from 'react';
 import './properties.css';
-import { RichTextEditorUIComponent, ValueFormat } from '@syncfusion/ej2-react-richtexteditor-ui';
+import { RichTextEditorUIComponent, ValueFormat, basicExtension, fullScreenExtension, markdownExtension, backgroundColorExtension, fontColorExtension, imageExtension, videoExtension, tableExtension, checklistExtension, audioExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { DropDownListComponent, ChangeEventArgs as DropDownChangeEventArgs } from '@syncfusion/ej2-react-dropdowns';
 import { CheckBoxComponent, ChangeEventArgs } from '@syncfusion/ej2-react-buttons';
 import { SampleBase } from '../common/sample-base';
@@ -11,7 +11,13 @@ export class Properties extends SampleBase<{}, {}> {
 
     private valueFormatData = [
         { text: 'HTML', value: 'html' },
-        { text: 'JSON', value: 'json' }
+        { text: 'JSON', value: 'json' },
+        { text: 'MARKDOWN', value: 'markdown' }
+    ];
+
+    private fullScreenModeData = [
+        { text: 'Full View', value: 'fullView' },
+        { text: 'Document', value: 'document' }
     ];
 
     private log = (value: unknown): void => {
@@ -36,15 +42,22 @@ export class Properties extends SampleBase<{}, {}> {
         }
     }
 
+    private fullScreenModeChange(args: DropDownChangeEventArgs): void {
+        if (this.editorObj) {
+            this.editorObj.fullScreenMode = args.value as any;
+            this.editorObj.dataBind();
+        }
+    }
+
     private enableChange(args: ChangeEventArgs): void {
         if (this.editorObj) {
-            this.editorObj.enable = args.checked as boolean;
+            this.editorObj.enabled = args.checked as boolean;
         }
     }
 
     private readonlyChange(args: ChangeEventArgs): void {
         if (this.editorObj) {
-            this.editorObj.readonly = args.checked as boolean;
+            this.editorObj.readOnly = args.checked as boolean;
         }
     }
 
@@ -75,10 +88,13 @@ export class Properties extends SampleBase<{}, {}> {
                                 ref={(scope) => (this.editorObj = scope)}
                                 value="<p>Welcome to Rich Text Editor</p>"
                                 valueFormat="html"
+                                fullScreenMode="fullView"
+                                toolbarSettings={{ items: ['Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'FontColor', 'BackgroundColor',  '|', 'Formats', 'BulletList', 'NumberedList', 'Checklist', '|', 'Link', 'Image', 'Video', 'Audio', 'Table', '|', 'Undo', 'Redo', 'FullScreen'] }}
                                 enablePersistence={true}
                                 saveInterval={100}
                                 change={() => this.log(this.editorObj ? this.editorObj.value : '')}
                                 created={this.onEditorCreated}
+                                extensions={[basicExtension, fullScreenExtension, markdownExtension, backgroundColorExtension, fontColorExtension, imageExtension, videoExtension, audioExtension, tableExtension, checklistExtension]}
                             />
                         </div>
                         <div id="value-format-output-panel" className="e-rte-api-methods">
@@ -112,12 +128,29 @@ export class Properties extends SampleBase<{}, {}> {
                                 </tr>
                                 <tr>
                                     <td style={{ padding: '8px', width: '50%' }}>
-                                        <div>Enable</div>
+                                        <div>Full Screen Mode</div>
+                                    </td>
+                                    <td>
+                                        <div style={{ paddingLeft: '10px' }}>
+                                            <DropDownListComponent
+                                                id="fullScreenMode"
+                                                dataSource={this.fullScreenModeData}
+                                                fields={{ text: 'text', value: 'value' }}
+                                                value="fullView"
+                                                popupHeight="150px"
+                                                change={this.fullScreenModeChange.bind(this)}
+                                            />
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style={{ padding: '8px', width: '50%' }}>
+                                        <div>Enabled</div>
                                     </td>
                                     <td>
                                         <div style={{ paddingLeft: '10px' }}>
                                             <CheckBoxComponent
-                                                id="enable"
+                                                id="enabled"
                                                 checked={true}
                                                 change={this.enableChange.bind(this)}
                                             />
@@ -126,12 +159,12 @@ export class Properties extends SampleBase<{}, {}> {
                                 </tr>
                                 <tr>
                                     <td style={{ padding: '8px', width: '50%' }}>
-                                        <div>Readonly</div>
+                                        <div>ReadOnly</div>
                                     </td>
                                     <td>
                                         <div style={{ paddingLeft: '10px' }}>
                                             <CheckBoxComponent
-                                                id="readonly"
+                                                id="readOnly"
                                                 checked={false}
                                                 change={this.readonlyChange.bind(this)}
                                             />
@@ -179,7 +212,7 @@ export class Properties extends SampleBase<{}, {}> {
 
                 <div id="description">
                     <p>
-                        The Rich Text Editor UI component demonstrates value format,
+                        The Rich Text Editor UI component demonstrates value format, full screen mode,
                         enabled state, read-only mode, RTL support, and persistence options.
                     </p>
                 </div>

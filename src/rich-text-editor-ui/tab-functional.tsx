@@ -1,7 +1,7 @@
 import * as React from 'react';
 import './tab.css';
 import { TabComponent, TabItemsDirective, TabItemDirective } from '@syncfusion/ej2-react-navigations';
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI, basicExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, sourceCodeExtension, checklistExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
 import { updateSampleSection } from '../common/sample-base';
 
 function Tab() {
@@ -21,7 +21,20 @@ function Tab() {
             rteRef.current.destroy();
             rteRef.current = null;
         }
-        rteRef.current = new RichTextEditorUI({ placeholder: 'Type something' });
+        rteRef.current = new RichTextEditorUI({ 
+            placeholder: 'Type something',
+            toolbarSettings: {
+                items: [
+                    'Undo', 'Redo', '|',
+                    'Bold', 'Italic', 'Underline', 'Strikethrough', 'Subscript', 'Superscript', '|',
+                    'FontColor', 'BackgroundColor', '|',
+                    'Formats', 'Alignment', '|',
+                    'Link', 'Image', 'Table', '|',
+                    'NumberedList', 'BulletList', 'Checklist', '|',
+                    'Quote', 'SourceCode'
+                ]
+            },
+            extensions: [basicExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, sourceCodeExtension, checklistExtension] });
         rteRef.current.appendTo('#rte-container');
     };
     const onTabSelecting = (): void => {

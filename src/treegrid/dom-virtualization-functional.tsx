@@ -6,6 +6,7 @@ import {
     ColumnDirective,
     Inject,
     Sort,
+    Filter,
     DomVirtualization
 } from '@syncfusion/ej2-react-treegrid';
 import { domVirtualizationData, domVirtualizationDataSource } from './data';
@@ -236,7 +237,6 @@ const domVirtualization = () => {
      if (domVirtualizationData.length === 0) {
             domVirtualizationDataSource();
         }
-    
     return (
         <div className='control-pane'>
             <div className='control-section'>
@@ -250,7 +250,9 @@ const domVirtualization = () => {
                     domVirtualizationSettings={{ rowBuffer: 20 }}
                     enableVirtualization={true}
                     pageSettings={{ pageSize: 100 }}
+                    allowFiltering={true}
                     allowSorting={true}
+                    filterSettings={{ type: 'CheckBox' }}
                     height='400'
                     rowHeight={50}
                     clipMode='EllipsisWithTooltip'
@@ -316,7 +318,7 @@ const domVirtualization = () => {
 
                     </ColumnsDirective>
 
-                    <Inject services={[DomVirtualization, Sort]} />
+                    <Inject services={[DomVirtualization, Sort, Filter]} />
 
                 </TreeGridComponent>
 

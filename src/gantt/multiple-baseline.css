@@ -1,0 +1,11 @@
+.multiple-baseline-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.multiple-baseline-toolbar label {
+  margin-left: 4px;
+}

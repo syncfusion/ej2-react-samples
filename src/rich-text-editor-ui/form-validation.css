@@ -1,0 +1,40 @@
+.e-rte-ui-form-validation-wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px;
+    border: 1px solid var(--color-sf-border, rgb(var(--color-sf-outline-variant, 196, 199, 197)));
+    border-radius: 8px;
+    background: var(--color-sf-content-bg-color, rgb(var(--color-sf-surface, 255, 255, 255)));
+}
+
+.e-rte-ui-form-validation-wrapper .form-title {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-sf-content-text-color, rgb(var(--color-sf-on-surface, 28, 27, 31)));
+}
+
+.e-rte-ui-form-validation-wrapper .form-subtitle {
+    margin: 0 0 20px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-sf-content-text-color-alt2, rgb(var(--color-sf-on-surface-variant, 73, 69, 78)));
+}
+
+.e-rte-ui-feedback-form .form-group {
+    margin-bottom: 18px;
+}
+
+.e-rte-ui-feedback-form .form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-sf-content-text-color, rgb(var(--color-sf-on-surface, 28, 27, 31)));
+}
+
+.e-rte-ui-feedback-form .form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}

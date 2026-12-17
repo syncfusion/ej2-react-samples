@@ -1,7 +1,7 @@
 import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import { PropertyPane } from '../common/property-pane';
-import { PivotViewComponent, IDataOptions, IDataSet, FieldList, ExcelExport, ExcelExportProperties, PdfExportProperties, ConditionalFormatting, PDFExport } from '@syncfusion/ej2-react-pivotview';
+import { PivotViewComponent, IDataOptions, IDataSet, FieldList, ExcelExport, ExcelExportProperties, PdfExportProperties, ConditionalFormatting, PDFExport, Toolbar, HtmlExport, ImageExportType } from '@syncfusion/ej2-react-pivotview';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
 import { DropDownListComponent, Inject } from '@syncfusion/ej2-react-dropdowns';
 import { ChangeEventArgs as Args } from '@syncfusion/ej2-buttons';
@@ -117,7 +117,11 @@ export class Exporting extends SampleBase<{}, {}> {
     private exportType: { [key: string]: Object }[] = [
         { value: 'pdf', text: 'PDF' },
         { value: 'excel', text: 'Excel' },
-        { value: 'csv', text: 'CSV' }
+        { value: 'csv', text: 'CSV' },
+        { value: 'html', text: 'HTML' },
+        { value: 'png', text: 'PNG' },
+        { value: 'jpeg', text: 'JPEG' },
+        { value: 'svg', text: 'SVG' }
     ];
     private expandMode: { [key: string]: Object }[] = [
         { value: 'false', text: 'False' },
@@ -149,6 +153,10 @@ export class Exporting extends SampleBase<{}, {}> {
             this.pivotObj.excelExport(excelExportProperties);
         } else if (this.mode.value === 'csv') {
             this.pivotObj.csvExport();
+        } else if (this.mode.value === 'html') {
+            this.pivotObj.exportToHTML();
+        } else if (['png', 'jpeg', 'svg'].indexOf(this.mode.value as string) > -1) {
+            this.pivotObj.exportToImage((this.mode.value as string).toUpperCase() as ImageExportType);
         } else {
             let pdfExportProperties: PdfExportProperties = {
                 header: {
@@ -209,8 +217,8 @@ export class Exporting extends SampleBase<{}, {}> {
             <div className='control-pane'>
                 <div className='control-section'>
                     <div className='col-lg-8 adaptive'>
-                        <PivotViewComponent id='PivotView' ref={(pivotview) => { this.pivotObj = pivotview }} dataSourceSettings={dataSourceSettings} allowExcelExport={true} allowPdfExport={true} showFieldList={true} width={'100%'} height={'350'} gridSettings={{ columnWidth: 140 }} allowConditionalFormatting={true}>
-                            <Inject services={[FieldList, ExcelExport, ConditionalFormatting, PDFExport]} />
+                        <PivotViewComponent id='PivotView' ref={(pivotview) => { this.pivotObj = pivotview }} dataSourceSettings={dataSourceSettings} allowExcelExport={true} allowPdfExport={true} allowHtmlExport={true} allowImageExport={true} showToolbar={true} toolbar={['Export', 'FieldList']} showFieldList={true} width={'100%'} height={'350'} gridSettings={{ columnWidth: 140 }} allowConditionalFormatting={true}>
+                            <Inject services={[FieldList, ExcelExport, ConditionalFormatting, PDFExport, Toolbar, HtmlExport]} />
                         </PivotViewComponent>
                     </div>
                     <div className='col-lg-4 property-section' style={{ paddingRight: 0 }}>
@@ -242,15 +250,17 @@ export class Exporting extends SampleBase<{}, {}> {
                     </div>
                 </div>
                 <div id="action-description">
-                    <p>This sample demonstrates client-side exporting of the pivot table to Excel, CSV and PDF formats.</p>
+                    <p>This sample demonstrates client-side exporting of the pivot table to Excel, CSV, PDF, HTML and image (PNG, JPEG, SVG) formats.</p>
                 </div>
                 <div id="description">
                     <p>
-                        The pivot table supports client-side exporting and allows data to be exported in Excel, CSV, and PDF formats
+                        The pivot table supports client-side exporting and allows data to be exported in Excel, CSV, PDF, HTML, and image (PNG, JPEG, SVG) formats
                         using the
                         <code>excelExport</code>,
-                        <code>csvExport</code>, and
-                        <code>pdfExport</code> methods.
+                        <code>csvExport</code>,
+                        <code>pdfExport</code>,
+                        <code>exportToHTML</code>, and
+                        <code>exportToImage</code> methods.
                         To perform an export, the desired document type can be selected from the dropdown list in the property panel,
                         followed by clicking the "Export" button.
                     </p>

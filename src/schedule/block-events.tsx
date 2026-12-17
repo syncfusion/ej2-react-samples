@@ -2,12 +2,13 @@ import * as ReactDOM from 'react-dom';
 import * as React from 'react';
 import {
     ScheduleComponent, ResourcesDirective, ResourceDirective, ViewsDirective, ViewDirective,
-    ResourceDetails, Inject, TimelineViews, Resize, DragAndDrop, TimelineMonth, Day
+    Inject, TimelineViews, Resize, DragAndDrop, TimelineMonth, Day
 } from '@syncfusion/ej2-react-schedule';
 import './block-events.css';
 import { extend } from '@syncfusion/ej2-base';
 import { SampleBase } from '../common/sample-base';
 import * as dataSource from './datasource.json';
+import { getEmployeeDesignation, getEmployeeImage, getEmployeeName } from './helper';
 /**
  * schedule block events sample
  */
@@ -23,21 +24,9 @@ export class BlockEvents extends SampleBase<{}, {}> {
         { Text: 'Margaret', Id: 6, GroupId: 2, Color: '#9e5fff', Designation: 'Content Analyst' }
     ];
 
-    private getEmployeeName(value: ResourceDetails): string {
-        return (value as ResourceDetails).resourceData[(value as ResourceDetails).resource.textField] as string;
-    }
-
-    private getEmployeeImage(value: ResourceDetails): string {
-        return this.getEmployeeName(value).toLowerCase();
-    }
-
-    private getEmployeeDesignation(value: ResourceDetails): string {
-        return (value as ResourceDetails).resourceData.Designation as string;
-    }
-
     private resourceHeaderTemplate(props: any): JSX.Element {
-        return (<div className="template-wrap"><div className="employee-category"><div className={"employee-image " + this.getEmployeeImage(props)}></div><div className="employee-name">
-            {this.getEmployeeName(props)}</div><div className="employee-designation">{this.getEmployeeDesignation(props)}</div></div></div>);
+        return (<div className="template-wrap"><div className="employee-category"><div className={"employee-image " + getEmployeeImage(props)}></div><div className="employee-name">
+            {getEmployeeName(props)}</div><div className="employee-designation">{getEmployeeDesignation(props)}</div></div></div>);
     }
 
     render() {

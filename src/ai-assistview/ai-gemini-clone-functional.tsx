@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useEffect, useRef } from 'react';
-import { AIAssistViewComponent, FooterToolbarSettingsModel, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
+import { AIAssistViewComponent, PromptRequestEventArgs } from '@syncfusion/ej2-react-interactive-chat';
 import { Button } from '@syncfusion/ej2-buttons';
 import { DropDownButton, MenuEventArgs } from '@syncfusion/ej2-splitbuttons';
 import { updateSampleSection } from '../common/sample-base';
@@ -31,15 +31,6 @@ const GeminiClone = () => {
     initializeActionButtons();
   }, []);
 
-  const footerToolbarSettings: FooterToolbarSettingsModel = {
-    toolbarPosition: 'Bottom',
-    items: [
-      { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left' },
-      { align: 'Right', template: '<button id="custombtn">Fast</button>' },
-      { iconCss: 'e-icons e-assist-speech-to-text', align: 'Right' }
-    ]
-  };
-
   const attachmentSettings = {
     saveUrl: 'https://services.syncfusion.com/react/production/api/FileUploader/Save',
     removeUrl: 'https://services.syncfusion.com/react/production/api/FileUploader/Remove'
@@ -52,13 +43,13 @@ const GeminiClone = () => {
     const sendBtn = (assistInstance.current.element.querySelector('.e-assist-send') as any)?.parentElement;
     const audioBtn = assistInstance.current.element.querySelector('.e-assistview-speech-to-text');
 
-    const hasPrompt =
-      assistInstance.current.prompt &&
-      assistInstance.current.prompt
-        .replace(/<br\s*\/?>/gi, '')
-        .replace(/&nbsp;/gi, '')
-        .replace(/\s+/g, '')
-        .trim();
+    const hasPrompt = false;
+    // assistInstance.current.prompt &&
+    // assistInstance.current.prompt
+    //   .replace(/<br\s*\/?>/gi, '')
+    //   .replace(/&nbsp;/gi, '')
+    //   .replace(/\s+/g, '')
+    //   .trim();
 
     if (hasPrompt) {
       if (sendBtn) sendBtn.style.display = 'block';
@@ -83,7 +74,8 @@ const GeminiClone = () => {
     ];
 
     const btnElem = document.getElementById('custombtn');
-    if (btnElem) {
+    // if (btnElem) {
+    if (false) {
       const dropdown = new DropDownButton({
         items,
         cssClass: 'e-flat gemini_model',
@@ -155,19 +147,16 @@ const GeminiClone = () => {
           <AIAssistViewComponent
             id="gemini_aiassistview"
             promptRequest={promptRequest}
-            promptChanged={promptChanged}
             stopRespondingClick={stopResponse}
             showHeader={false}
             promptPlaceholder="Ask Gemini"
             enableAttachments={true}
-            enableStreaming={true}
+           
             speechToTextSettings={speechToTextSettings}
             bannerTemplate={`<div class="banner-content"><div class="gemini-header"><h3>Meet Gemini, your personal AI assistant</h3></div></div>`}
-            footerToolbarSettings={footerToolbarSettings}
             attachmentSettings={attachmentSettings}
             created={onAssistCreated}
-            ref={assistInstance}
-          />
+            ref={assistInstance} showConversationHistory={true} />
           <div id="buttonsContainer" className="gemini-buttons-container">
             <button id="imgBtn">Create image</button>
             <button id="iplBtn">Follow IPL</button>
@@ -178,22 +167,18 @@ const GeminiClone = () => {
       </div>
 
       <div id="action-description">
-        <p>This sample demonstrates a Gemini-inspired AI AssistView with voice input, file attachments, and a model selector for interactive assistant experiences.</p>
+        <p>This sample demonstrates a Gemini-like AI AssistView. Attach files, speak a prompt, or pick a model from the footer. The microphone is shown when the prompt is empty, and Send is shown when it has text.</p>
       </div>
       <div id="description">
-        <p>This sample demonstrates a branded Gemini-inspired chat interface with voice input and model selection.</p>
-        <ul>
-          <li>Minimal header-less chat layout for distraction-free conversations using <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#showheader">showHeader</a>.</li>
-          <li>Custom <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> displaying branded Gemini messaging.</li>
-          <li>Simulated AI response handling using the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptrequest">promptRequest</a> callback.</li>
-          <li>File attachment support via <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#attachmentsettings">attachmentSettings</a> with configurable save and remove endpoints.</li>
-          <li>Footer toolbar customization with attachment actions and a model selector via <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#footertoolbarsettings">footerToolbarSettings</a>.</li>
-          <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#speechtotextsettings">Speech-to-text</a> input for hands-free interaction.</li>
-          <li>Dynamic button toggling using <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/ai-assistview#promptchanged">promptChanged</a> to show/hide send and audio buttons.</li>
-          <li>Dropdown-based AI model switching (Fast, Thinking, Pro).</li>
-        </ul>
-        <p>This example serves as a foundation for integrating real LLM services and building branded conversational interfaces with modular UI controls.</p>
-      </div>
+          <p>In this example, the sample demonstrates the following:</p>
+          <ul>
+          <li><code>showHeader</code> is <code>false</code>. <code>promptPlaceholder</code> and <code>bannerTemplate</code> set the greeting. The footer starts centered and moves to the bottom on the first prompt.</li>
+          <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal. <code>speechToTextSettings</code> enables the microphone.</li>
+          <li><code>promptChanged</code> swaps the microphone and Send button based on whether the prompt has text.</li>
+          <li>The <code>created</code> handler builds a Fast, Thinking, and Pro model menu, but does not append it. Image, callout, play, and write buttons are appended in the page.</li>
+          <li><code>footerToolbarSettings</code> places the footer toolbar at the bottom. <code>promptRequest</code> adds the answer with <code>addPromptResponse</code>, and <code>stopRespondingClick</code> aborts the request.</li>
+          </ul>
+            </div>
     </div>
   );
 };

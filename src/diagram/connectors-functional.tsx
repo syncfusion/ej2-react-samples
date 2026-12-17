@@ -169,6 +169,7 @@ const SAMPLE_CSS = `
     
 
 function Connectors() {
+  const [diagramCreated, setCreated] = React.useState(false);
   React.useEffect(() => {
     updateSampleSection();
     rendereComplete();
@@ -511,6 +512,14 @@ function segmentDecoratorSizeChange(args: any) {
                 return setNodeTemplate();
               }
               return null;
+            }}
+            created={() => {
+              setCreated(true);
+            }}
+            load={() => {
+              if (diagramCreated) {
+                diagramInstance.fitToPage();
+              }
             }}
           >
             <Inject services={[HierarchicalTree]} />

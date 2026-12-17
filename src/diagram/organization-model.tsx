@@ -362,7 +362,7 @@ export class OrganizationModel extends SampleBase<{}, {}> {
                     style={{
                       backgroundImage:
                         "url('https://ej2.syncfusion.com/react/demos/src/diagram/patternimages/Pattern_5.png')",
-                      margin: "0px 3px"
+                      marginLeft: "3px"
                     }}
                   />
                 </div>

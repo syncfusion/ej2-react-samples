@@ -4,3 +4,7 @@
 #apiKanbanProperty .property-panel-header {
     padding-bottom: 0px;
 }
+
+#dialogKanban {
+    max-height: 500px !important;
+}
